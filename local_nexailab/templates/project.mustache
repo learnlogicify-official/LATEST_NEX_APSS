@@ -1,0 +1,58 @@
+{{!
+    @template local_nexailab/project
+}}
+<div class="nxa-app" data-region="nxa-project">
+    {{> local_nexailab/header}}
+    {{> local_nexailab/nav}}
+
+    <div class="nxa-status">
+        <a class="nxa-btn nxa-btn--ghost nxa-btn--small" href="{{{trackurl}}}">&larr; {{#str}}track_title, local_nexailab{{/str}}</a>
+        <span class="nxa-pill {{statusclass}}">{{statuslabel}}</span>
+    </div>
+
+    {{#needsrevision}}
+    <div class="nxa-lock">
+        <div>
+            <b>{{#str}}status_needsrevision, local_nexailab{{/str}}.</b>
+            {{#hasfeedback}}<div class="nxa-longtext" style="margin-top:0.5rem">{{feedback}}</div>{{/hasfeedback}}
+        </div>
+    </div>
+    {{/needsrevision}}
+
+    {{#waiting}}<div class="nxa-lock">{{#str}}project_locked, local_nexailab{{/str}}</div>{{/waiting}}
+
+    {{#reviewed}}
+    <div class="nxa-panel">
+        <h3 class="nxa-panel__title">{{#str}}finalscore, local_nexailab{{/str}}</h3>
+        <div class="nxa-score {{#score}}nxa-score--pass{{/score}}">
+            <span class="nxa-score__num">{{score}}%</span>
+            <span class="nxa-score__bar"><span class="nxa-score__fill" style="width: {{score}}%"></span></span>
+            <span class="nxa-pill">{{reviewedon}}</span>
+        </div>
+        <table class="nxa-rubric">
+            <thead><tr><th>{{#str}}criterion, local_nexailab{{/str}}</th><th>{{#str}}weight, local_nexailab{{/str}}</th><th>{{#str}}score, local_nexailab{{/str}}</th></tr></thead>
+            <tbody>
+                {{#rubricrows}}
+                <tr>
+                    <td>{{label}}{{#comment}}<span class="nxa-rubric__hint">{{comment}}</span>{{/comment}}</td>
+                    <td>{{weight}}%</td>
+                    <td>{{score}}</td>
+                </tr>
+                {{/rubricrows}}
+            </tbody>
+        </table>
+        {{#hasfeedback}}
+        <p class="nxa-label" style="margin-top:0.9rem">{{#str}}yourfeedback, local_nexailab{{/str}}</p>
+        <pre class="nxa-longtext">{{feedback}}</pre>
+        {{/hasfeedback}}
+    </div>
+    {{/reviewed}}
+
+    {{#editable}}
+    <div class="nxa-formwrap">{{{formhtml}}}</div>
+    {{/editable}}
+
+    {{#readonly}}
+    {{> local_nexailab/project_evidence}}
+    {{/readonly}}
+</div>

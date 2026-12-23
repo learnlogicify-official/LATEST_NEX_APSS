@@ -1,0 +1,13 @@
+{{!
+    @template local_nexcontest/manage_nav
+    Lobby / Manage topnav for manage pages.
+}}
+<nav class="ll-topnav" aria-label="{{#str}}pluginname, local_nexcontest{{/str}}">
+    <a class="ll-topnav__item{{#navlobby}} is-active{{/navlobby}}" href="{{{lobbyurl}}}">
+        <span class="ll-ico ll-ico--trophy" aria-hidden="true"></span>
+        {{#str}}lobby, local_nexcontest{{/str}}
+    </a>
+    <a class="ll-topnav__item ll-topnav__item--right{{#navmanage}} is-active{{/navmanage}}" href="{{{manageurl}}}">
+        {{#str}}manage, local_nexcontest{{/str}}
+    </a>
+</nav>

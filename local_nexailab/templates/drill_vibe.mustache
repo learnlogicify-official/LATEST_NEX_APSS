@@ -1,0 +1,49 @@
+{{!
+    @template local_nexailab/drill_vibe
+}}
+<div class="nxa-app" data-region="nxa-drill" data-code="vibe">
+    {{> local_nexailab/header}}
+    {{> local_nexailab/nav}}
+
+    <p><a class="nxa-btn nxa-btn--ghost nxa-btn--small" href="{{{huburl}}}">&larr; {{#str}}backtohub, local_nexailab{{/str}}</a></p>
+
+    <div class="nxa-work">
+        <div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}thebrief, local_nexailab{{/str}}</h3>
+                <div class="nxa-prose">{{{brief}}}</div>
+            </div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}preview, local_nexailab{{/str}}</h3>
+                <div class="nxa-previewwrap">
+                    <div class="nxa-previewtoggle">
+                        <button type="button" class="nxa-btn nxa-btn--ghost nxa-btn--small" data-action="nxa-desktop">{{#str}}previewdesktop, local_nexailab{{/str}}</button>
+                        <button type="button" class="nxa-btn nxa-btn--ghost nxa-btn--small" data-action="nxa-mobile">{{#str}}previewmobile, local_nexailab{{/str}}</button>
+                        <button type="button" class="nxa-btn nxa-btn--ghost nxa-btn--small" data-action="nxa-refresh">{{#str}}refreshpreview, local_nexailab{{/str}}</button>
+                    </div>
+                    <iframe class="nxa-frame" data-region="nxa-frame" sandbox="allow-scripts"
+                        title="{{#str}}preview, local_nexailab{{/str}}"></iframe>
+                </div>
+                <p class="nxa-note">{{#str}}vibenote, local_nexailab{{/str}}</p>
+            </div>
+            {{> local_nexailab/drill_attempts}}
+        </div>
+
+        <div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}vibe_code_label, local_nexailab{{/str}}</h3>
+                <textarea class="nxa-textarea nxa-textarea--code" data-region="nxa-code" spellcheck="false" rows="22">{{starter}}</textarea>
+            </div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}vibe_notes_label, local_nexailab{{/str}}</h3>
+                <textarea class="nxa-textarea" data-region="nxa-notes" rows="6"
+                    placeholder="{{#str}}vibe_notes_placeholder, local_nexailab{{/str}}">{{notes}}</textarea>
+                <div class="nxa-actions">
+                    <button type="button" class="nxa-btn" data-action="nxa-run">{{#str}}submitaudit, local_nexailab{{/str}}</button>
+                    <span class="nxa-pill">{{#str}}passmarkis, local_nexailab, {{passmark}}{{/str}}</span>
+                </div>
+            </div>
+            {{> local_nexailab/drill_results}}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+{{!
+    @template local_nexailab/project_evidence
+    Read-only evidence view (learner locked state and reviewer page).
+}}
+<div class="nxa-panel">
+    <h3 class="nxa-panel__title">{{#str}}milestones_label, local_nexailab{{/str}}</h3>
+    <ul class="nxa-steps">
+        {{#evidence.milestones}}
+        <li class="{{#done}}is-done{{/done}}"><span class="nxa-steps__dot">{{#done}}&#10003;{{/done}}</span>{{label}}</li>
+        {{/evidence.milestones}}
+    </ul>
+</div>
+<div class="nxa-panel">
+    <h3 class="nxa-panel__title">{{#str}}promptlog, local_nexailab{{/str}}</h3>
+    <pre class="nxa-longtext">{{evidence.promptlog}}</pre>
+</div>
+<div class="nxa-panel">
+    <h3 class="nxa-panel__title">{{#str}}unhappyproof, local_nexailab{{/str}}</h3>
+    {{#evidence.tests}}
+    <p class="nxa-label">{{label}}</p>
+    <pre class="nxa-longtext">{{text}}</pre>
+    {{/evidence.tests}}
+    <p class="nxa-label" style="margin-top:0.8rem">{{#str}}unhappyfiles, local_nexailab{{/str}}</p>
+    {{#evidence.hasfiles}}
+    <div class="nxa-evidence">
+        {{#evidence.files}}<a href="{{{url}}}">{{name}}</a>{{/evidence.files}}
+    </div>
+    {{/evidence.hasfiles}}
+    {{^evidence.hasfiles}}<p class="nxa-note">{{#str}}nofiles, local_nexailab{{/str}}</p>{{/evidence.hasfiles}}
+</div>
+<div class="nxa-panel">
+    <h3 class="nxa-panel__title">{{#str}}std_walkthrough, local_nexailab{{/str}}</h3>
+    <div class="nxa-evidence">
+        {{#evidence.haswalkthrough}}<a href="{{{evidence.walkthroughurl}}}" target="_blank" rel="noopener noreferrer">{{#str}}walkthroughurl, local_nexailab{{/str}}</a>{{/evidence.haswalkthrough}}
+        {{#evidence.hasrepo}}<a href="{{{evidence.repourl}}}" target="_blank" rel="noopener noreferrer">{{#str}}repourl, local_nexailab{{/str}}</a>{{/evidence.hasrepo}}
+        {{#evidence.hasdemo}}<a href="{{{evidence.demourl}}}" target="_blank" rel="noopener noreferrer">{{#str}}demourl, local_nexailab{{/str}}</a>{{/evidence.hasdemo}}
+    </div>
+    {{#evidence.hasreadme}}
+    <p class="nxa-label" style="margin-top:0.8rem">{{#str}}readme, local_nexailab{{/str}}</p>
+    <pre class="nxa-longtext">{{evidence.readme}}</pre>
+    {{/evidence.hasreadme}}
+</div>

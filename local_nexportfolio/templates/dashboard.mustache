@@ -1,0 +1,40 @@
+{{!
+    @template local_nexportfolio/dashboard
+
+    Codolio-style portfolio dashboard with NexPractice chrome.
+}}
+<div id="np-dashboard" class="nxf-app nxf-app--bleed" data-region="nexportfolio-dashboard" data-tab="{{tab}}">
+    {{> local_nexportfolio/header }}
+
+    <div class="nxf-bar">
+        {{> local_nexportfolio/topnav }}
+        <div class="nxf-bar__actions">
+            <button type="button" class="nxf-btn" data-action="share-portfolio"
+                data-share-url="{{{shareurl}}}" title="{{#str}}share, local_nexportfolio{{/str}}">
+                {{#str}}share, local_nexportfolio{{/str}}
+            </button>
+            {{#canmanage}}
+                {{#issolving}}
+                    <a class="nxf-btn" href="{{{connecturl}}}">{{connectlabel}}</a>
+                    <button type="button" class="nxf-btn nxf-btn--primary" data-action="refresh-all" disabled>
+                        {{#str}} refreshall, local_nexportfolio {{/str}}
+                    </button>
+                {{/issolving}}
+                {{#isdev}}
+                    <a class="nxf-btn nxf-btn--primary" href="{{{connecturl}}}">
+                        {{#str}}githubconnect, local_nexportfolio{{/str}}
+                    </a>
+                {{/isdev}}
+            {{/canmanage}}
+        </div>
+    </div>
+
+    <div class="np-empty" data-region="empty" hidden>
+        <p data-region="empty-text">{{noconnections}}</p>
+        {{#canmanage}}
+            <a class="nxf-btn nxf-btn--primary" href="{{{connecturl}}}">{{connectlabel}}</a>
+        {{/canmanage}}
+    </div>
+
+    <div class="np-codolio" data-region="dash" hidden></div>
+</div>

@@ -1,0 +1,25 @@
+{{!
+    @template local_nexpass/success
+}}
+<div class="nxp-app">
+    <header class="nxp-hero">
+        <p class="nxp-hero__kicker">{{kicker}}</p>
+        <h1 class="nxp-hero__title">{{title}}</h1>
+        <p class="nxp-hero__sub">{{#str}}successpagesubtitle, local_nexpass{{/str}}</p>
+    </header>
+    <div class="nxp-success">
+        <h1>{{successheading}}</h1>
+        <p>{{message}}</p>
+        {{#hasgrants}}
+        <div class="nxp-success__grants">
+            <p class="nxp-success__grants-label">{{grantsheading}}</p>
+            <ul>
+                {{#grants}}
+                <li>{{label}}</li>
+                {{/grants}}
+            </ul>
+        </div>
+        {{/hasgrants}}
+        <a class="nxp-btn" href="{{{dashurl}}}">{{ctalabel}}</a>
+    </div>
+</div>

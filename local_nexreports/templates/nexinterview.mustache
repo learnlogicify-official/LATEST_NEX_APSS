@@ -1,0 +1,106 @@
+{{!
+    @template local_nexreports/nexinterview
+    NexInterview attempts report.
+}}
+<div class="nxr-app nxr-app--v2" data-region="nxr-interview"
+     data-label-nodata="{{#str}}nodata, local_nexreports{{/str}}"
+     data-label-loaderror="{{#str}}loaderror, local_nexreports{{/str}}"
+     data-label-choose="{{#str}}choosefilterstoshow, local_nexreports{{/str}}"
+     data-label-all-cohorts="{{#str}}allcohorts, local_nexreports{{/str}}"
+     data-label-all-colleges="{{#str}}allcolleges, local_nexreports{{/str}}"
+     data-label-all-years="{{#str}}allyears, local_nexreports{{/str}}"
+     data-label-all-departments="{{#str}}alldepartments, local_nexreports{{/str}}"
+     data-label-all-tracks="{{#str}}alltracks, local_nexreports{{/str}}"
+     data-label-all-statuses="{{#str}}allstatuses, local_nexreports{{/str}}"
+     data-label-status-completed="{{#str}}interviewstatuscompleted, local_nexreports{{/str}}"
+     data-label-status-inprogress="{{#str}}interviewstatusinprogress, local_nexreports{{/str}}"
+     data-label-firstname="{{#str}}firstname, local_nexreports{{/str}}"
+     data-label-lastname="{{#str}}lastname, local_nexreports{{/str}}"
+     data-label-username="{{#str}}username, local_nexreports{{/str}}"
+     data-label-institution="{{#str}}college, local_nexreports{{/str}}"
+     data-label-yearofpassing="{{#str}}yearofpassing, local_nexreports{{/str}}"
+     data-label-department="{{#str}}department, local_nexreports{{/str}}"
+     data-label-track="{{#str}}interviewtrack, local_nexreports{{/str}}"
+     data-label-status="{{#str}}interviewstatus, local_nexreports{{/str}}"
+     data-label-score="{{#str}}interviewscore, local_nexreports{{/str}}"
+     data-label-dimensions="{{#str}}interviewdimensions, local_nexreports{{/str}}"
+     data-label-started="{{#str}}interviewstarted, local_nexreports{{/str}}"
+     data-label-completed="{{#str}}interviewcompletedat, local_nexreports{{/str}}"
+     data-label-feedback="{{#str}}interviewfeedback, local_nexreports{{/str}}"
+     data-label-kpi-title="{{#str}}interviewkpititle, local_nexreports{{/str}}"
+     data-label-learners="{{#str}}interviewlearners, local_nexreports{{/str}}"
+     data-label-totalattempts="{{#str}}interviewtotalattempts, local_nexreports{{/str}}"
+     data-label-completedcount="{{#str}}interviewcompleted, local_nexreports{{/str}}"
+     data-label-inprogress="{{#str}}interviewinprogress, local_nexreports{{/str}}"
+     data-label-avgscore="{{#str}}interviewavgscore, local_nexreports{{/str}}"
+     data-export-url="{{exporturl}}">
+
+    {{> local_nexreports/shell }}
+
+    <article class="nxr-card">
+        <header class="nxr-card__head">
+            <h2 class="nxr-card__title">{{#str}}interviewattempts, local_nexreports{{/str}}</h2>
+            {{> local_nexreports/table_export }}
+        </header>
+        <p class="nxr-card__hint">{{#str}}interviewattempts_help, local_nexreports{{/str}}</p>
+        <div class="nxr-report-filters">
+            {{#showcollege}}
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}college, local_nexreports{{/str}}</span>
+                <select data-filter="college" name="nxr_iv_college" autocomplete="off">
+                    <option value="" selected>{{#str}}allcolleges, local_nexreports{{/str}}</option>
+                </select>
+            </div>
+            {{/showcollege}}
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}yearofpassing, local_nexreports{{/str}}</span>
+                <select data-filter="year" name="nxr_iv_year" autocomplete="off">
+                    <option value="" selected>{{#str}}allyears, local_nexreports{{/str}}</option>
+                </select>
+            </div>
+            {{#showdepartment}}
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}department, local_nexreports{{/str}}</span>
+                <select data-filter="department" name="nxr_iv_department" autocomplete="off">
+                    <option value="" selected>{{#str}}alldepartments, local_nexreports{{/str}}</option>
+                </select>
+            </div>
+            {{/showdepartment}}
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}cohortfilter, local_nexreports{{/str}}</span>
+                <select data-filter="cohort">
+                    <option value="0">{{#str}}allcohorts, local_nexreports{{/str}}</option>
+                </select>
+            </div>
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}interviewtrack, local_nexreports{{/str}}</span>
+                <select data-filter="track" name="nxr_iv_track" autocomplete="off">
+                    <option value="" selected>{{#str}}alltracks, local_nexreports{{/str}}</option>
+                </select>
+            </div>
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}interviewstatus, local_nexreports{{/str}}</span>
+                <select data-filter="status" name="nxr_iv_status" autocomplete="off">
+                    <option value="all" selected>{{#str}}allstatuses, local_nexreports{{/str}}</option>
+                    <option value="completed">{{#str}}interviewstatuscompleted, local_nexreports{{/str}}</option>
+                    <option value="inprogress">{{#str}}interviewstatusinprogress, local_nexreports{{/str}}</option>
+                </select>
+            </div>
+            <label class="nxr-search">
+                <span class="nxr-search__icon" aria-hidden="true"></span>
+                <input type="search" data-filter="search" placeholder="{{#str}}searchbyuser, local_nexreports{{/str}}">
+            </label>
+            <div class="nxr-report-filter nxr-report-filter--action">
+                <button type="button" class="nxr-btn nxr-btn--primary" data-action="show-reports">
+                    {{#str}}showreports, local_nexreports{{/str}}
+                </button>
+            </div>
+        </div>
+
+        <div class="nxr-acs-kpis" data-region="interview-kpis" hidden></div>
+
+        <div data-region="interview-table">
+            <p class="nxr-empty nxr-empty--idle">{{#str}}choosefilterstoshow, local_nexreports{{/str}}</p>
+        </div>
+    </article>
+</div>

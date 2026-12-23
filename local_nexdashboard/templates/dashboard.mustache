@@ -1,0 +1,448 @@
+{{!
+    @template local_nexdashboard/dashboard
+    Student dashboard — original light card UI + skeleton loader.
+}}
+<div class="nxd-app is-loading" data-region="nxd-dashboard" aria-busy="true">
+    <div class="nxd-skeleton" data-region="skeleton" aria-hidden="false">
+        <section class="nxd-skel-welcome" aria-hidden="true">
+            <div class="nxd-skel-welcome__copy">
+                <div class="nxd-skel-bone nxd-skel-bone--title"></div>
+                <div class="nxd-skel-bone nxd-skel-bone--sub"></div>
+            </div>
+            <div class="nxd-skel-welcome__rings">
+                <div class="nxd-skel-wring">
+                    <div class="nxd-skel-bone nxd-skel-bone--ring"></div>
+                    <div class="nxd-skel-bone nxd-skel-bone--ringlabel"></div>
+                </div>
+                <div class="nxd-skel-wring">
+                    <div class="nxd-skel-bone nxd-skel-bone--ring"></div>
+                    <div class="nxd-skel-bone nxd-skel-bone--ringlabel"></div>
+                </div>
+                <div class="nxd-skel-wring">
+                    <div class="nxd-skel-bone nxd-skel-bone--ring"></div>
+                    <div class="nxd-skel-bone nxd-skel-bone--ringlabel"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="nxd-skel-layout">
+            <div class="nxd-skel-main">
+                <div class="nxd-skel-split nxd-skel-split--top">
+                    <div class="nxd-skel-panel nxd-skel-panel--continue">
+                        <div class="nxd-skel-panel__head">
+                            <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                            <div class="nxd-skel-bone nxd-skel-bone--link"></div>
+                        </div>
+                        <div class="nxd-skel-continue">
+                            <div class="nxd-skel-card"></div>
+                            <div class="nxd-skel-card"></div>
+                            <div class="nxd-skel-card"></div>
+                            <div class="nxd-skel-card"></div>
+                        </div>
+                    </div>
+                    <div class="nxd-skel-panel nxd-skel-panel--analytics">
+                        <div class="nxd-skel-panel__head">
+                            <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                            <div class="nxd-skel-bone nxd-skel-bone--filters"></div>
+                        </div>
+                        <div class="nxd-skel-metrics">
+                            <div class="nxd-skel-bone nxd-skel-bone--metric"></div>
+                            <div class="nxd-skel-bone nxd-skel-bone--metric"></div>
+                            <div class="nxd-skel-bone nxd-skel-bone--metric"></div>
+                        </div>
+                        <div class="nxd-skel-bone nxd-skel-bone--chart"></div>
+                    </div>
+                </div>
+
+                <div class="nxd-skel-split nxd-skel-split--triple">
+                    <div class="nxd-skel-panel">
+                        <div class="nxd-skel-panel__head">
+                            <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                            <div class="nxd-skel-bone nxd-skel-bone--link"></div>
+                        </div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                    </div>
+                    <div class="nxd-skel-panel">
+                        <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                    </div>
+                    <div class="nxd-skel-panel">
+                        <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                    </div>
+                </div>
+
+                <div class="nxd-skel-split">
+                    <div class="nxd-skel-panel">
+                        <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                    </div>
+                    <div class="nxd-skel-panel">
+                        <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--row"></div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="nxd-skel-aside">
+                <div class="nxd-skel-panel nxd-skel-panel--goals">
+                    <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                    <div class="nxd-skel-bone nxd-skel-bone--goaldial"></div>
+                    <div class="nxd-skel-bone nxd-skel-bone--md"></div>
+                    <div class="nxd-skel-bone nxd-skel-bone--sm"></div>
+                    <div class="nxd-skel-bone nxd-skel-bone--link"></div>
+                </div>
+                <div class="nxd-skel-panel nxd-skel-panel--streak">
+                    <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                    <div class="nxd-skel-streak-stats">
+                        <div class="nxd-skel-bone nxd-skel-bone--statblock"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--statblock"></div>
+                    </div>
+                    <div class="nxd-skel-cal">
+                        <span class="nxd-skel-bone"></span><span class="nxd-skel-bone"></span>
+                        <span class="nxd-skel-bone"></span><span class="nxd-skel-bone"></span>
+                        <span class="nxd-skel-bone"></span><span class="nxd-skel-bone"></span>
+                        <span class="nxd-skel-bone"></span>
+                    </div>
+                </div>
+                <div class="nxd-skel-panel">
+                    <div class="nxd-skel-bone nxd-skel-bone--heading"></div>
+                    <div class="nxd-skel-player">
+                        <div class="nxd-skel-bone nxd-skel-bone--metric"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--metric"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--metric"></div>
+                        <div class="nxd-skel-bone nxd-skel-bone--metric"></div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+        <span class="sr-only" data-label="loading">Loading dashboard…</span>
+    </div>
+
+    <div class="nxd-content" data-region="content" hidden>
+        <section class="nxd-welcome" data-region="nxd-welcome">
+            <div class="nxd-welcome__rays" aria-hidden="true"></div>
+            <div class="nxd-welcome__inner">
+                <div class="nxd-welcome__copy">
+                    <h1 class="nxd-welcome__title" data-region="welcome">Welcome back</h1>
+                    <p class="nxd-welcome__sub" data-region="welcome-sub">…</p>
+                </div>
+                <div class="nxd-welcome__rings">
+                    <div class="nxd-wring nxd-wring--streak">
+                        <div class="nxd-wring__dial" data-region="ring-streak" data-pct="0">
+                            <svg viewBox="0 0 100 100" aria-hidden="true">
+                                <circle class="nxd-wring__track" cx="50" cy="50" r="42"></circle>
+                                <circle class="nxd-wring__prog" cx="50" cy="50" r="42"></circle>
+                            </svg>
+                            <strong class="nxd-wring__value" data-region="hero-streak">0</strong>
+                        </div>
+                        <span class="nxd-wring__label" data-label="currentstreak">Current streak</span>
+                    </div>
+                    <div class="nxd-wring nxd-wring--hours">
+                        <div class="nxd-wring__dial" data-region="ring-hours" data-pct="0">
+                            <svg viewBox="0 0 100 100" aria-hidden="true">
+                                <circle class="nxd-wring__track" cx="50" cy="50" r="42"></circle>
+                                <circle class="nxd-wring__prog" cx="50" cy="50" r="42"></circle>
+                            </svg>
+                            <strong class="nxd-wring__value" data-region="learning-hours">—</strong>
+                        </div>
+                        <span class="nxd-wring__label" data-label="learninghours">Learning hours</span>
+                    </div>
+                    <div class="nxd-wring nxd-wring--xp">
+                        <div class="nxd-wring__dial" data-region="ring-xp" data-pct="0">
+                            <svg viewBox="0 0 100 100" aria-hidden="true">
+                                <circle class="nxd-wring__track" cx="50" cy="50" r="42"></circle>
+                                <circle class="nxd-wring__prog" cx="50" cy="50" r="42"></circle>
+                            </svg>
+                            <strong class="nxd-wring__value" data-region="hero-xp">0</strong>
+                        </div>
+                        <span class="nxd-wring__label" data-label="xppoints">XP points</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="nxd-layout">
+            <div class="nxd-main">
+                <div class="nxd-split nxd-split--top">
+                    <section class="nxd-card nxd-section nxd-section--continue">
+                        <header class="nxd-section__head nxd-continue-head">
+                            <h2 data-label="continuelearning">Continue Learning</h2>
+                            <div class="nxd-continue-nav">
+                                <button type="button" class="nxd-continue-nav__btn" data-region="continue-prev" aria-label="Previous" disabled>
+                                    <span aria-hidden="true">‹</span>
+                                </button>
+                                <button type="button" class="nxd-continue-nav__btn" data-region="continue-next" aria-label="Next" disabled>
+                                    <span aria-hidden="true">›</span>
+                                </button>
+                                <a class="nxd-link" data-region="view-all" href="#" data-label="viewall">View all</a>
+                            </div>
+                        </header>
+                        <div class="nxd-continue-grid" data-region="continue-grid" data-count="0"></div>
+                    </section>
+
+                    <section class="nxd-card nxd-analytics" data-region="analytics">
+                        <header class="nxd-analytics__head">
+                            <div class="nxd-analytics__title">
+                                <span class="nxd-analytics__icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                                <h2 data-label="learninganalytics">Learning Analytics</h2>
+                                <span class="nxd-analytics__clock" aria-hidden="true" title="Time-based">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                                </span>
+                            </div>
+                            <div class="nxd-analytics__filters">
+                                <label class="nxd-select">
+                                    <span class="sr-only" data-label="period">Period</span>
+                                    <select data-region="analytics-period" aria-label="Period">
+                                        <option value="daily" data-label="daily">Daily</option>
+                                        <option value="weekly" selected data-label="weekly">Weekly</option>
+                                        <option value="monthly" data-label="monthly">Monthly</option>
+                                    </select>
+                                </label>
+                                <label class="nxd-select">
+                                    <span class="sr-only" data-label="metric">Metric</span>
+                                    <select data-region="analytics-metric" aria-label="Metric">
+                                        <option value="xp" selected data-label="xpearned">XP Earned</option>
+                                        <option value="solved" data-label="problemssolved">Problems Solved</option>
+                                        <option value="time" data-label="timespent">Time Spent</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </header>
+                        <div class="nxd-analytics__metrics">
+                            <div class="nxd-metric nxd-metric--total" data-region="analytics-total-metric">
+                                <span data-region="total-metric-label" data-label="totalxpearned">Total XP Earned</span>
+                                <strong>
+                                    <i class="nxd-metric__ico" aria-hidden="true">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M7 10l5-5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </i>
+                                    <span data-region="total-xp">0</span>
+                                </strong>
+                                <em data-label="alltimelabel">All time</em>
+                            </div>
+                            <div class="nxd-metric nxd-metric--avg">
+                                <span data-label="average">Average</span>
+                                <strong>
+                                    <i class="nxd-metric__ico" aria-hidden="true">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l2.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                                    </i>
+                                    <span data-region="avg-xp">0</span>
+                                </strong>
+                                <em data-region="avg-label" data-label="perweek">Per week</em>
+                            </div>
+                            <div class="nxd-metric nxd-metric--trend">
+                                <span data-label="trend">Trend</span>
+                                <strong class="nxd-metric__trendline">
+                                    <span data-region="trend">0%</span>
+                                    <i class="nxd-metric__ico nxd-metric__ico--trail" aria-hidden="true">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M7 10l5-5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </i>
+                                    <em data-label="trendhint">vs previous avg</em>
+                                </strong>
+                            </div>
+                        </div>
+                        <div class="nxd-chart nxd-chart--bars" data-region="xp-chart" aria-label="Learning analytics chart"></div>
+                    </section>
+                </div>
+
+                <div class="nxd-split nxd-split--triple">
+                    <section class="nxd-card nxd-deadlines" data-region="deadlines-card">
+                        <header class="nxd-section__head nxd-deadlines__head">
+                            <div class="nxd-deadlines__title">
+                                <h2 data-label="deadlines">Upcoming deadlines</h2>
+                                <span class="nxd-deadlines__info" title="Upcoming deadlines" aria-hidden="true">i</span>
+                            </div>
+                            <a class="nxd-link" data-region="calendar-link" href="#" data-label="viewall">View all</a>
+                        </header>
+                        <div class="nxd-dtable-wrap" data-region="deadlines-list"></div>
+                    </section>
+
+                    <section class="nxd-card nxd-month" data-region="month-card">
+                        <header class="nxd-section__head">
+                            <h2 data-label="monthsummary">This month</h2>
+                            <button type="button" class="nxd-link nxd-link--btn" data-region="copy-summary" data-label="copysummary">Copy summary</button>
+                        </header>
+                        <p class="nxd-month__label" data-region="month-label"></p>
+                        <div class="nxd-month__grid nxd-month__grid--rich">
+                            <div>
+                                <span data-label="coursecodingsolved">NexCourse problems</span>
+                                <strong data-region="month-course-coding">0</strong>
+                            </div>
+                            <div>
+                                <span data-label="coursemcqcorrect">NexCourse MCQs</span>
+                                <strong data-region="month-course-mcq">0</strong>
+                            </div>
+                            <div>
+                                <span data-label="practicesolvedlabel">NexPractice solved</span>
+                                <strong data-region="month-practice">0</strong>
+                            </div>
+                            <div>
+                                <span data-label="battleswon">Battles won</span>
+                                <strong data-region="month-battles">0</strong>
+                            </div>
+                            <div>
+                                <span data-label="interviewscompleted">Interviews completed</span>
+                                <strong data-region="month-interviews">0</strong>
+                            </div>
+                            <div>
+                                <span data-label="totalxp">Total XP</span>
+                                <strong data-region="month-xp">0</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="nxd-card nxd-player">
+                        <h2 data-label="playerstats">Player stats</h2>
+                        <div class="nxd-player__grid nxd-player__grid--rich">
+                            <div class="nxd-player__cell nxd-player__cell--blue">
+                                <span data-label="coursecodingsolved">NexCourse problems</span>
+                                <strong data-region="stat-course-coding">0</strong>
+                            </div>
+                            <div class="nxd-player__cell nxd-player__cell--teal">
+                                <span data-label="coursemcqcorrect">NexCourse MCQs</span>
+                                <strong data-region="stat-course-mcq">0</strong>
+                            </div>
+                            <div class="nxd-player__cell nxd-player__cell--amber">
+                                <span data-label="practicesolvedlabel">NexPractice solved</span>
+                                <strong data-region="stat-practice">0</strong>
+                            </div>
+                            <div class="nxd-player__cell nxd-player__cell--rose">
+                                <span data-label="battleswon">Battles won</span>
+                                <strong data-region="stat-battles">0</strong>
+                            </div>
+                            <div class="nxd-player__cell nxd-player__cell--green">
+                                <span data-label="platformsconnected">Platforms connected</span>
+                                <strong data-region="stat-platforms">0 / 5</strong>
+                            </div>
+                            <div class="nxd-player__cell nxd-player__cell--slate">
+                                <span data-label="githubconnected">GitHub</span>
+                                <strong data-region="stat-github">No</strong>
+                            </div>
+                            <div class="nxd-player__cell nxd-player__cell--violet">
+                                <span data-label="interviewstaken">NexInterview taken</span>
+                                <strong data-region="stat-interviews">0</strong>
+                            </div>
+                            <div class="nxd-player__cell nxd-player__cell--indigo">
+                                <span data-label="currentstreak">Current streak</span>
+                                <strong data-region="stat-streak">0</strong>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="nxd-split">
+                    <section class="nxd-card nxd-skills" data-region="skills-card">
+                        <header class="nxd-section__head">
+                            <h2 data-label="skillmap">Skill focus</h2>
+                        </header>
+                        <div data-region="skills-list"></div>
+                    </section>
+                    <section class="nxd-card nxd-tracks" data-region="tracks-card">
+                        <header class="nxd-section__head">
+                            <h2 data-label="tracks">Mission tracks</h2>
+                            <p class="nxd-section__hint" data-label="tracks_hint">{{#str}}tracks_hint, local_nexdashboard{{/str}}</p>
+                        </header>
+                        <div data-region="tracks-list"></div>
+                    </section>
+                </div>
+
+                <section class="nxd-card nxd-activity-card" data-region="activity-card">
+                    <header class="nxd-section__head">
+                        <h2 data-label="recentactivity">Recent activity</h2>
+                    </header>
+                    <div data-region="activity-list"></div>
+                </section>
+            </div>
+
+            <aside class="nxd-aside">
+                <section class="nxd-goals" data-region="goal-card">
+                    <header class="nxd-goals__head">
+                        <h2 data-label="goalstitle">Goals</h2>
+                        <span class="nxd-goals__info" title="Weekly learning goal" aria-hidden="true">i</span>
+                    </header>
+                    <div class="nxd-goals__dial" data-region="goal-dial" data-pct="0">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="nxd-goals__track" cx="60" cy="60" r="48"></circle>
+                            <circle class="nxd-goals__prog" cx="60" cy="60" r="48"></circle>
+                        </svg>
+                        <span class="nxd-goals__rocket" aria-hidden="true"></span>
+                    </div>
+                    <p class="nxd-goals__status" data-region="goal-status">Weekly Goal: <strong data-region="goal-count">0/5 learning</strong></p>
+                    <div class="nxd-goals__divider" aria-hidden="true"></div>
+                    <p class="nxd-goals__streak">
+                        <span data-label="yourlongeststreak">Your Longest streak:</span>
+                        <strong data-region="goal-longest">0 Day</strong>
+                    </p>
+                    <p class="nxd-goals__range" data-region="goal-range"></p>
+                    <div class="nxd-goals__choices" data-region="goal-choices" role="group" aria-label="Goal target"></div>
+                </section>
+
+                <section class="nxd-card nxd-online" data-region="online-card" hidden>
+                    <header class="nxd-section__head">
+                        <h2 data-label="onlineusers">Online users</h2>
+                        <a class="nxd-link" data-region="online-link" href="#" data-label="browseusers">Browse</a>
+                    </header>
+                    <p class="nxd-online__meta">
+                        <strong data-region="online-count">0</strong>
+                        <span data-region="online-period" data-label="onlineperioddefault"></span>
+                    </p>
+                    <div class="nxd-online__list" data-region="online-list"></div>
+                </section>
+
+                <section class="nxd-card nxd-streak" id="nxd-streak-cal">
+                    <header class="nxd-streak__head">
+                        <div>
+                            <h2 data-label="streakcalendar">Streak Calendar</h2>
+                            <p class="nxd-streak__subtitle" data-label="streakcalendar_hint">Complete practical tasks every day to increase your streak</p>
+                        </div>
+                    </header>
+                    <div class="nxd-streak__stats">
+                        <div class="nxd-streak__stat">
+                            <span class="nxd-streak__flame nxd-streak__flame--muted" aria-hidden="true"></span>
+                            <div>
+                                <span class="nxd-streak__stat-label" data-label="currentstreak">Current streak</span>
+                                <strong class="nxd-streak__stat-value"><span data-region="streak-current">0</span> <span data-label="days">days</span></strong>
+                            </div>
+                        </div>
+                        <div class="nxd-streak__stat">
+                            <span class="nxd-streak__flame nxd-streak__flame--hot" aria-hidden="true"></span>
+                            <div>
+                                <span class="nxd-streak__stat-label" data-label="longeststreak">Longest streak</span>
+                                <strong class="nxd-streak__stat-value"><span data-region="streak-longest-val">0</span> <span data-label="days">days</span></strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nxd-streak__cal" data-region="streak-week"></div>
+                </section>
+
+                <section class="nxd-card nxd-stuck" data-region="stuck-card" hidden>
+                    <header class="nxd-section__head">
+                        <h2 data-label="needsattention">Needs attention</h2>
+                    </header>
+                    <div data-region="stuck-list"></div>
+                </section>
+
+                <section class="nxd-card nxd-peers" data-region="peers-card" hidden>
+                    <header class="nxd-section__head">
+                        <h2 data-region="peers-title" data-label="peers">Peer context</h2>
+                        <a class="nxd-link" data-region="peers-link" href="#" data-label="viewleaderboard">Full board</a>
+                    </header>
+                    <p class="nxd-peers__rank" data-region="peers-rank"></p>
+                    <div data-region="peers-list"></div>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <div class="nxd-error" data-region="error" hidden>
+        <p data-region="error-message"></p>
+        <button type="button" class="nxd-btn nxd-btn--primary" data-region="retry">Retry</button>
+    </div>
+</div>

@@ -1,0 +1,189 @@
+{{!
+    @template local_nexailab/drill_prompting
+
+    NexPractice-style problem IDE: topbar, vertical rail, statement | editor + console + run bar.
+    Two resizable panes, the editor sits on the right.
+}}
+<div class="nxa-np" data-region="nxa-drill" data-code="prompting">
+    <header class="nxa-np__topbar">
+        <div class="nxa-np__topbar-left">
+            <a class="nxa-np__logo" href="{{{huburl}}}" title="{{#str}}pluginname, local_nexailab{{/str}}">
+                <span class="nxa-np__logo-text">NexAiLab</span>
+            </a>
+            <a class="nxa-np__back" href="{{{huburl}}}" title="{{#str}}backtohub, local_nexailab{{/str}}" aria-label="{{#str}}backtohub, local_nexailab{{/str}}">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10.2 3.2 5.4 8l4.8 4.8"/>
+                </svg>
+            </a>
+            <div class="nxa-np__topmeta">
+                <h1 class="nxa-np__top-title">{{title}}</h1>
+                <div class="nxa-np__top-stats">
+                    <span class="nxa-np__chip nxa-np__chip--accent">{{#str}}idetag_prompting, local_nexailab{{/str}}</span>
+                    <span class="nxa-np__chip">{{#str}}passmarkis, local_nexailab, {{passmark}}{{/str}}</span>
+                    <span class="nxa-np__chip" data-region="best-chip" {{^hasattempts}}hidden{{/hasattempts}}>{{#str}}idebest, local_nexailab{{/str}} <strong data-region="best-score">{{bestscore}}%</strong></span>
+                </div>
+            </div>
+        </div>
+        <div class="nxa-np__topbar-right">
+            <button type="button" class="nxa-np__fsbtn" data-action="focus-page" aria-pressed="false">
+                <svg class="nxa-np__fs-enter" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M3 6.2V3h3.2M13 6.2V3h-3.2M3 9.8V13h3.2M13 9.8V13h-3.2"/>
+                </svg>
+                <svg class="nxa-np__fs-exit" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" hidden>
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M6.2 3v3.2H3M9.8 3v3.2H13M6.2 13V9.8H3M9.8 13V9.8H13"/>
+                </svg>
+                <span data-region="fs-label">{{#str}}fullscreen, local_nexailab{{/str}}</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="nxa-np__body">
+        <nav class="nxa-np__rail" data-region="rail" aria-label="{{#str}}pluginname, local_nexailab{{/str}}">
+            <button type="button" class="nxa-np__railbtn is-active" data-left="desc">
+                <span>{{#str}}problem, local_nexailab{{/str}}</span>
+            </button>
+            <button type="button" class="nxa-np__railbtn" data-left="subs">
+                <span>{{#str}}attemptstab, local_nexailab{{/str}}</span>
+            </button>
+        </nav>
+
+        <div class="nxa-np__workspace" data-region="split">
+            <section class="nxa-np__pane nxa-np__pane--desc" data-region="left-pane">
+                <div class="nxa-np__scroll" data-region="desc">
+                    <h2 class="nxa-np__title">{{title}}</h2>
+                    <div class="nxa-np__qtext">
+                        <div class="nxa-np__prose">{{{brief}}}</div>
+
+                        <h3 class="nxa-np__h">{{#str}}dataset, local_nexailab{{/str}}</h3>
+                        <table class="nxa-np__dataset">
+                            {{#dataset}}
+                            <tr><td>{{id}}</td><td>{{text}}</td></tr>
+                            {{/dataset}}
+                        </table>
+
+                        <h3 class="nxa-np__h">{{#str}}outputcontract, local_nexailab{{/str}}</h3>
+                        <pre>{{contract}}</pre>
+
+                        {{#visiblecases}}
+                        <h3 class="nxa-np__h">{{name}}</h3>
+                        <div class="nxa-np__example">
+                            <div class="nxa-np__example-label">{{#str}}userinput, local_nexailab{{/str}}</div>
+                            <pre>{{input}}</pre>
+                        </div>
+                        {{/visiblecases}}
+
+                        <p class="nxa-np__tip">{{#str}}promptingtip, local_nexailab{{/str}}</p>
+                    </div>
+                </div>
+
+                <div class="nxa-np__scroll" data-region="subs" hidden>
+                    <h2 class="nxa-np__title">{{#str}}yourattempts, local_nexailab{{/str}}</h2>
+                    <p class="nxa-np__muted" data-region="noattempts" {{#hasattempts}}hidden{{/hasattempts}}>{{#str}}noattemptsyet, local_nexailab{{/str}}</p>
+                    <ul class="nxa-np__attempts" data-region="attempt-list">
+                        {{#attempts}}
+                        <li>
+                            <span>{{date}}</span>
+                            <span class="nxa-np__chip {{#passed}}nxa-np__chip--ok{{/passed}}{{^passed}}nxa-np__chip--warn{{/passed}}">{{score}}%</span>
+                        </li>
+                        {{/attempts}}
+                    </ul>
+                </div>
+            </section>
+
+            <div class="nxa-np__vresizer" data-action="resize-col" role="separator" aria-orientation="vertical" tabindex="0">
+                <span class="nxa-np__grip" aria-hidden="true"></span>
+            </div>
+
+            <section class="nxa-np__pane nxa-np__pane--editor" data-region="right-pane">
+                <div class="nxa-np__editor-head">
+                    <div class="nxa-np__nex-brand" aria-label="{{#str}}nexeditor, local_nexailab{{/str}}">
+                        <span class="nxa-np__nex-mark" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" width="14" height="14" focusable="false">
+                                <path fill="currentColor" d="M4.2 3.2h3.1l5.4 9.2V3.2H16v13.6h-3.1L7.5 7.6v9.2H4.2V3.2z"/>
+                            </svg>
+                        </span>
+                        <span class="nxa-np__nex-name">{{#str}}nexeditor, local_nexailab{{/str}}</span>
+                    </div>
+                    <div class="nxa-np__editor-tools">
+                        <label class="nxa-np__langwrap nxa-np__langwrap--editor">
+                            <span class="nxa-np__lang-label">{{#str}}editormode, local_nexailab{{/str}}</span>
+                            <span class="nxa-np__lang nxa-np__lang--static">{{#str}}systemprompt, local_nexailab{{/str}}</span>
+                        </label>
+                        <button type="button" class="nxa-np__iconlink" data-action="reset-code" title="{{#str}}resetprompt, local_nexailab{{/str}}">
+                            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                                <path fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" d="M3.4 8A4.6 4.6 0 1 0 8 3.4"/>
+                                <path fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" d="M3.4 3.4v3.1H6.5"/>
+                            </svg>
+                        </button>
+                        <div class="nxa-np__morewrap nxa-np__morewrap--editor">
+                            <button type="button" class="nxa-np__iconlink" data-action="editor-more" title="{{#str}}editorsettings, local_nexailab{{/str}}" aria-expanded="false">
+                                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                                    <circle cx="8" cy="3.2" r="1.25" fill="currentColor"/>
+                                    <circle cx="8" cy="8" r="1.25" fill="currentColor"/>
+                                    <circle cx="8" cy="12.8" r="1.25" fill="currentColor"/>
+                                </svg>
+                            </button>
+                            <div class="nxa-np__settings" data-region="editor-settings" hidden>
+                                <div class="nxa-np__settings-row">
+                                    <span>{{#str}}editortheme, local_nexailab{{/str}}</span>
+                                    <div class="nxa-np__pills">
+                                        <button type="button" class="nxa-np__pill" data-theme-set="light">{{#str}}editorlight, local_nexailab{{/str}}</button>
+                                        <button type="button" class="nxa-np__pill" data-theme-set="dark">{{#str}}editordark, local_nexailab{{/str}}</button>
+                                    </div>
+                                </div>
+                                <div class="nxa-np__settings-row">
+                                    <span>{{#str}}wordwrap, local_nexailab{{/str}}</span>
+                                    <div class="nxa-np__pills">
+                                        <button type="button" class="nxa-np__pill" data-wrap="1">{{#str}}enable, local_nexailab{{/str}}</button>
+                                        <button type="button" class="nxa-np__pill is-on" data-wrap="0">{{#str}}disable, local_nexailab{{/str}}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nxa-np__editor-stack" data-region="editor-stack">
+                    <div class="nxa-np__ace-stage" data-region="editor-stage">
+                        <textarea id="nxa-ide-editor" class="nxa-np__textarea" data-region="nxa-input" spellcheck="false"
+                            data-initial="{{prefill}}"
+                            placeholder="{{#str}}prompt_placeholder, local_nexailab{{/str}}">{{prefill}}</textarea>
+                    </div>
+                </div>
+
+                <div class="nxa-np__hresizer" data-action="resize-row" role="separator" aria-orientation="horizontal" tabindex="0" hidden>
+                    <span class="nxa-np__grip nxa-np__grip--h" aria-hidden="true"></span>
+                </div>
+
+                <div class="nxa-np__console" data-region="console" hidden>
+                    <div class="nxa-np__console-bar">
+                        <span data-region="console-title">{{#str}}consoleresults, local_nexailab{{/str}}</span>
+                        <button type="button" class="nxa-np__iconlink" data-action="close-console" aria-label="Close">&times;</button>
+                    </div>
+                    <div class="nxa-np__console-body">
+                        <div class="nxa-np__loader" data-region="console-loader" hidden>
+                            <div class="nxa-np__spinner" aria-hidden="true"></div>
+                            <div class="nxa-np__loader-text">{{#str}}running, local_nexailab{{/str}}</div>
+                        </div>
+                        <p class="nxa-np__lc-error" data-region="nxa-error" hidden></p>
+                        <div data-region="results"></div>
+                    </div>
+                </div>
+
+                <footer class="nxa-np__runbar">
+                    <div class="nxa-np__runbar-left">
+                        <span class="nxa-np__muted" data-region="charcount">0 {{#str}}characters, local_nexailab{{/str}}</span>
+                    </div>
+                    <div class="nxa-np__runbar-right">
+                        <span class="nxa-np__cursor" data-region="cursor">Line: 1 Col: 1</span>
+                        <div class="nxa-np__runbtns">
+                            <button type="button" class="nxa-np__btn nxa-np__btn--submit" data-action="nxa-run">
+                                <span data-region="run-label">{{#str}}runchecks, local_nexailab{{/str}}</span>
+                            </button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+{{!
+    @template local_learnlogic/manage_nav
+    Primary + manage sub-navigation matching the NexPractice list chrome.
+}}
+<nav class="ll-topnav" aria-label="NexPractice">
+    <a class="ll-topnav__item" href="{{{listurl}}}">
+        <span class="ll-ico ll-ico--book" aria-hidden="true"></span>
+        {{#str}}problems, local_learnlogic{{/str}}
+    </a>
+    <a class="ll-topnav__item" href="{{{leaderboardurl}}}">
+        <span class="ll-ico ll-ico--trophy" aria-hidden="true"></span>
+        {{#str}}leaderboard, local_learnlogic{{/str}}
+    </a>
+    <a class="ll-topnav__item is-active ll-topnav__item--right" href="{{{manageurl}}}">{{#str}}manage, local_learnlogic{{/str}}</a>
+</nav>
+
+<nav class="ll-managenav" aria-label="{{#str}}manage, local_learnlogic{{/str}}">
+    <a class="ll-managenav__item{{#navmanage}} is-active{{/navmanage}}" href="{{{manageurl}}}">
+        {{#str}}manage_nav_problems, local_learnlogic{{/str}}
+    </a>
+    <a class="ll-managenav__item{{#navimport}} is-active{{/navimport}}" href="{{{importurl}}}">
+        {{#str}}importcoderunner, local_learnlogic{{/str}}
+    </a>
+    <a class="ll-managenav__item{{#navtags}} is-active{{/navtags}}" href="{{{tagsurl}}}">
+        {{#str}}managetags, local_learnlogic{{/str}}
+    </a>
+    <a class="ll-managenav__item{{#navxml}} is-active{{/navxml}}" href="{{{xmlurl}}}">
+        {{#str}}xmlimport, local_learnlogic{{/str}}
+    </a>
+    <a class="ll-managenav__item ll-managenav__item--cta{{#navcreate}} is-active{{/navcreate}}" href="{{{createurl}}}">
+        {{#str}}createproblem, local_learnlogic{{/str}}
+    </a>
+</nav>

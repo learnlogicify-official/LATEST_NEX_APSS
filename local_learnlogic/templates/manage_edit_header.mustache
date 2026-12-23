@@ -1,0 +1,40 @@
+{{!
+    @template local_learnlogic/manage_edit_header
+    Brand chrome + compact edit toolbar (page title lives here, not in the banner).
+}}
+{{> local_learnlogic/header }}
+{{> local_learnlogic/manage_nav }}
+
+<div class="ll-layout ll-layout--full">
+    <div class="ll-layout__main">
+        <section class="ll-panel ll-manage-edit-panel">
+            <header class="ll-manage-edit__toolbar">
+                <div class="ll-manage-edit__toolbar-main">
+                    <a class="ll-back ll-back--inline" href="{{{manageurl}}}">← {{#str}}manage_edit_back, local_learnlogic{{/str}}</a>
+                    <h2 class="ll-manage-edit__title">{{pagetitle}}</h2>
+                    {{#pagesubtitle}}
+                        <p class="ll-manage-edit__sub">{{pagesubtitle}}</p>
+                    {{/pagesubtitle}}
+                </div>
+                <div class="ll-manage-edit__toolbar-actions">
+                    {{#exporturl}}
+                        <a class="ll-btn ll-btn--secondary" href="{{{exporturl}}}">{{#str}}xmlexportone, local_learnlogic{{/str}}</a>
+                    {{/exporturl}}
+                    {{#showsolutionimport}}
+                        <div class="ll-manage-solution-import">
+                            <form method="post" action="{{{solutionimporturl}}}">
+                                <button type="submit" class="ll-btn ll-btn--secondary">{{#str}}solutionimport, local_learnlogic{{/str}}</button>
+                            </form>
+                            <form method="post" action="{{{solutionimportoverwriteurl}}}">
+                                <button type="submit" class="ll-btn ll-btn--secondary">{{#str}}solutionimportoverwrite, local_learnlogic{{/str}}</button>
+                            </form>
+                        </div>
+                    {{/showsolutionimport}}
+                </div>
+            </header>
+            {{#showimportednotice}}
+                <div class="ll-manage-alert ll-manage-alert--info">{{#str}}importfixmultilang, local_learnlogic{{/str}}</div>
+                {{#sourcelabel}}
+                    <p class="ll-manage-alert-meta">{{sourcelabel}}</p>
+                {{/sourcelabel}}
+            {{/showimportednotice}}

@@ -1,0 +1,17 @@
+{{!
+    @template local_nexcontest/contest_topnav
+    Contest hub / standings page tabs (Practice-style ll-topnav).
+}}
+<nav class="ll-topnav" aria-label="{{#str}}pluginname, local_nexcontest{{/str}}">
+    <a class="ll-topnav__item{{#navcontest}} is-active{{/navcontest}}" href="{{{huburl}}}">
+        <span class="ll-ico ll-ico--book" aria-hidden="true"></span>
+        {{#str}}contesttab, local_nexcontest{{/str}}
+    </a>
+    <a class="ll-topnav__item{{#navstandings}} is-active{{/navstandings}}" href="{{{standingsurl}}}">
+        <span class="ll-ico ll-ico--trophy" aria-hidden="true"></span>
+        {{#str}}standings, local_nexcontest{{/str}}
+    </a>
+    <a class="ll-topnav__item ll-topnav__item--right" href="{{{lobbyurl}}}">
+        {{#str}}backtolobby, local_nexcontest{{/str}}
+    </a>
+</nav>

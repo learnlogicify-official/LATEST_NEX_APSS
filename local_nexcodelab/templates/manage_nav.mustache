@@ -1,0 +1,30 @@
+{{!
+    @template local_nexcodelab/manage_nav
+    Primary + manage sub-navigation matching NexPractice manage chrome.
+}}
+<nav class="ncl-topnav" aria-label="NexCodeLab">
+    <a class="ncl-topnav__item" href="{{{listurl}}}">
+        <span class="ncl-ico ncl-ico--book" aria-hidden="true"></span>
+        {{#str}}catalog, local_nexcodelab{{/str}}
+    </a>
+    <a class="ncl-topnav__item" href="{{{leaderboardurl}}}">
+        <span class="ncl-ico ncl-ico--trophy" aria-hidden="true"></span>
+        {{#str}}leaderboard, local_nexcodelab{{/str}}
+    </a>
+    <a class="ncl-topnav__item is-active ncl-topnav__item--right" href="{{{manageurl}}}">{{#str}}manage, local_nexcodelab{{/str}}</a>
+</nav>
+
+<nav class="ncl-managenav" aria-label="{{#str}}manage, local_nexcodelab{{/str}}">
+    <a class="ncl-managenav__item{{#navmanage}} is-active{{/navmanage}}" href="{{{manageurl}}}">
+        {{#str}}manage_nav_missions, local_nexcodelab{{/str}}
+    </a>
+    <a class="ncl-managenav__item{{#navmissionimport}} is-active{{/navmissionimport}}" href="{{{missionimporturl}}}">
+        {{#str}}importmissions, local_nexcodelab{{/str}}
+    </a>
+    <a class="ncl-managenav__item{{#navimport}} is-active{{/navimport}}" href="{{{importurl}}}">
+        {{#str}}importcoderunner, local_nexcodelab{{/str}}
+    </a>
+    <a class="ncl-managenav__item ncl-managenav__item--cta{{#navcreate}} is-active{{/navcreate}}" href="{{{createmissionurl}}}">
+        {{#str}}createmission, local_nexcodelab{{/str}}
+    </a>
+</nav>

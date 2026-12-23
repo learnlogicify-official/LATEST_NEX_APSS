@@ -1,0 +1,1437 @@
+/* NexBattleGround — NexPractice / NexCourse soft-blue chrome */
+/* Fonts load only on nexbattleground pages via fonts.css (not a site-wide @import). */
+
+body.path-local-nexbattleground.nbg-fullwidth,
+body.nbg-fullwidth {
+  --nbg-bg: #eef1f6;
+  --nbg-card: #ffffff;
+  --nbg-surface: #ffffff;
+  --nbg-surface2: #f7f8fa;
+  --nbg-border: #e4e7ee;
+  --nbg-text: #0f172a;
+  --nbg-muted: #6b7280;
+  --nbg-ink: #111827;
+  --nbg-blue: #2563eb;
+  --nbg-primary: #2563eb;
+  --nbg-blue-soft: #dbeafe;
+  --nbg-primary-soft: #dbeafe;
+  --nbg-danger: #dc2626;
+  --nbg-success: #16a34a;
+  --nbg-done: #16a34a;
+  --nbg-progress: #f59e0b;
+  --nbg-font: 'Hind Siliguri', 'Segoe UI', system-ui, sans-serif;
+  --nbg-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --nbg-radius: 16px;
+  --nbg-radius-lg: 18px;
+  --nbg-shadow: 0 12px 32px rgba(37, 99, 235, 0.08);
+  --nbg-shadow-sm: 0 6px 18px rgba(37, 99, 235, 0.06);
+  background: var(--nbg-bg) !important;
+  background-color: var(--nbg-bg) !important;
+  color: var(--nbg-text);
+  font-family: var(--nbg-font);
+}
+
+/* Soft page shell — match NexPractice / NexPortfolio */
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle),
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #page,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #page.drawers,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #page-wrapper,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #page-content,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #topofscroll,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .main-inner,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #region-main-box,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #region-main {
+  background: var(--nbg-bg) !important;
+  background-color: var(--nbg-bg) !important;
+}
+
+/* Match NexPractice: do NOT zero #page / #page-wrapper — RemUI keeps
+   padding-top there to clear the fixed site navbar. */
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #page.drawers .main-inner,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #topofscroll,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #page-content,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #region-main-box,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .header-maxwidth,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .container,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .container-fluid,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .main-inner {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Hide RemUI page chrome so content sits flush under the site navbar */
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #page-header,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .secondary-navigation,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .page-context-header,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #page-navbar,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .breadcrumb-nav,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .drawer-toggles,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) .drawer-toggler {
+  display: none !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #region-main > .card,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #region-main > div.card,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #region-main > .card > .card-body,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #region-main .card-body,
+body.path-local-nexbattleground.nbg-fullwidth:not(.nbg-battle) #region-main > div {
+  display: contents !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+}
+
+.nbg {
+  --nbg-bg: #eef1f6;
+  --nbg-card: #ffffff;
+  --nbg-surface: #ffffff;
+  --nbg-surface2: #f7f8fa;
+  --nbg-border: #e4e7ee;
+  --nbg-text: #0f172a;
+  --nbg-muted: #6b7280;
+  --nbg-ink: #111827;
+  --nbg-blue: #2563eb;
+  --nbg-primary: #2563eb;
+  --nbg-blue-soft: #dbeafe;
+  --nbg-primary-soft: #dbeafe;
+  --nbg-danger: #dc2626;
+  --nbg-success: #16a34a;
+  --nbg-done: #16a34a;
+  --nbg-progress: #f59e0b;
+  --nbg-font: 'Hind Siliguri', 'Segoe UI', system-ui, sans-serif;
+  --nbg-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --nbg-radius: 16px;
+  --nbg-radius-lg: 18px;
+  --nbg-shadow: 0 12px 32px rgba(37, 99, 235, 0.08);
+  --nbg-shadow-sm: 0 6px 18px rgba(37, 99, 235, 0.06);
+  color: var(--nbg-text);
+  font-family: var(--nbg-font);
+  background: var(--nbg-bg);
+  box-sizing: border-box;
+  min-height: 70vh;
+  padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 2.5rem;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
+
+.nbg-app--bleed {
+  margin: 0;
+}
+
+/* —— Top nav —— */
+.nbg-topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1.1rem;
+  background: var(--nbg-surface);
+  border-radius: var(--nbg-radius);
+  padding: 0 0.5rem;
+  border: 1px solid var(--nbg-border);
+  box-shadow: var(--nbg-shadow-sm);
+}
+
+.nbg-topnav__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1rem;
+  color: var(--nbg-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.nbg-topnav__item:hover {
+  color: var(--nbg-text);
+}
+
+.nbg-topnav__item.is-active {
+  color: var(--nbg-primary);
+  border-bottom-color: var(--nbg-primary);
+}
+
+.nbg-ico {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  vertical-align: -0.1em;
+}
+
+.nbg-ico--trophy {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z'/%3E%3Cpath d='M17 4h2a2 2 0 0 1 0 4h-2M7 4H5a2 2 0 0 0 0 4h2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z'/%3E%3Cpath d='M17 4h2a2 2 0 0 1 0 4h-2M7 4H5a2 2 0 0 0 0 4h2'/%3E%3C/svg%3E");
+}
+
+.nbg-ico--swords {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M14.5 17.5L3 6v-3h3l11.5 11.5M13 19l6-6M16 16l3 3 2-2-3-3M5 19l3-3'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M14.5 17.5L3 6v-3h3l11.5 11.5M13 19l6-6M16 16l3 3 2-2-3-3M5 19l3-3'/%3E%3C/svg%3E");
+}
+
+/* —— Header banner (NexDashboard welcome language) —— */
+.nbg-header {
+  margin: 0 0 1rem;
+  font-family: var(--nbg-font);
+}
+
+.nbg-header__banner {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 80% at 85% 10%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(135deg, #1e40af 0%, #2563eb 45%, #3b82f6 100%);
+  color: #fff;
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.24);
+}
+
+.nbg-header__rays {
+  position: absolute;
+  inset: -20% -5% -30% 35%;
+  pointer-events: none;
+  background:
+    repeating-conic-gradient(
+      from 205deg at 72% 8%,
+      rgba(255, 255, 255, 0) 0deg,
+      rgba(255, 255, 255, 0.28) 0.55deg,
+      rgba(191, 219, 254, 0.08) 1.4deg,
+      rgba(255, 255, 255, 0) 2.6deg
+    );
+  opacity: 0.9;
+  mask-image: radial-gradient(ellipse 80% 70% at 75% 15%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 75% 15%, #000 0%, transparent 72%);
+}
+
+.nbg-header__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: 1.25rem 1.75rem 1.35rem;
+}
+
+.nbg-header__copy {
+  min-width: 0;
+  flex: 1 1 auto;
+  max-width: min(48rem, calc(100% - 10rem));
+}
+
+.nbg-header__cat {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 0.55rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nbg-header__title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.nbg-header__sub {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  font-weight: 450;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.nbg-header__rings {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: clamp(0.65rem, 1.6vw, 1.25rem);
+  flex: 0 0 auto;
+}
+
+.nbg-wring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 5.35rem;
+}
+
+.nbg-wring__dial {
+  position: relative;
+  width: 5.1rem;
+  height: 5.1rem;
+}
+
+.nbg-wring__dial svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.nbg-wring__track,
+.nbg-wring__prog {
+  fill: none;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+
+.nbg-wring__track { stroke: rgba(255, 255, 255, 0.28); }
+
+.nbg-wring__prog {
+  stroke-dasharray: 0 264;
+  transition: stroke-dasharray 0.55s ease;
+}
+
+.nbg-wring--wins .nbg-wring__prog { stroke: #86efac; }
+.nbg-wring--losses .nbg-wring__prog { stroke: #fca5a5; }
+.nbg-wring--xp .nbg-wring__prog { stroke: #67e8f9; }
+.nbg-wring--rank .nbg-wring__prog { stroke: #c4b5fd; }
+
+.nbg-wring__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 0 0.2rem;
+  line-height: 1.1;
+}
+
+.nbg-wring--rank .nbg-wring__value {
+  font-size: 0.9rem;
+}
+
+.nbg-wring__label {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.25;
+}
+
+@media (max-width: 980px) {
+  .nbg-header__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nbg-header__rings {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .nbg-wring { width: auto; flex: 1 1 0; min-width: 4.75rem; }
+  .nbg-wring__dial { width: 4.75rem; height: 4.75rem; margin: 0 auto; }
+  .nbg-wring__value { font-size: 0.95rem; }
+}
+@media (max-width: 560px) {
+  .nbg-header__rings { gap: 0.55rem; }
+  .nbg-wring__dial { width: 4.35rem; height: 4.35rem; }
+}
+
+.nbg-panel {
+  background: var(--nbg-surface2);
+  border: 1px solid var(--nbg-border);
+  border-radius: var(--nbg-radius-lg);
+  padding: 1.2rem 1.25rem 1.3rem;
+  margin-bottom: 1rem;
+  box-shadow: none;
+}
+
+.nbg-panel__head {
+  margin: 0 0 1.05rem;
+}
+
+.nbg-panel__head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nbg-panel__title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--nbg-ink);
+  letter-spacing: -0.02em;
+}
+
+.nbg-panel__sub {
+  margin: 0.25rem 0 0;
+  color: var(--nbg-muted);
+  font-size: 0.88rem;
+}
+
+.nbg-playgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.nbg-playcard {
+  position: relative;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--nbg-radius);
+  padding: 1.05rem 1.1rem 1.15rem;
+  min-width: 0;
+  box-shadow: var(--nbg-shadow-sm);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.nbg-playcard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7eb6ff, #2563eb);
+  opacity: 0.85;
+}
+
+.nbg-playcard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--nbg-shadow);
+  border-color: #dbeafe;
+}
+
+.nbg-playcard__label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nbg-text);
+  margin: 0 0 0.25rem 0.35rem;
+}
+
+.nbg-playcard__hint {
+  margin: 0 0 0.85rem 0.35rem;
+  color: var(--nbg-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.nbg-match,
+.nbg-challenge__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: flex-end;
+}
+
+.nbg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--nbg-muted);
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.nbg-field--block {
+  flex: 1 1 100%;
+  margin-bottom: 0.65rem;
+}
+
+.nbg-field select,
+.nbg-input,
+.nbg-challenge input,
+.nbg-challenge__row input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--nbg-border);
+  border-radius: 12px;
+  padding: 0.58rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--nbg-text);
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nbg-field select:focus,
+.nbg-input:focus,
+.nbg-challenge input:focus,
+.nbg-challenge__row input:focus {
+  outline: none;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.nbg-room-peek {
+  margin: 0.55rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.nbg-room-peek[hidden] {
+  display: none !important;
+}
+
+.nbg-incoming {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--nbg-border);
+  border-radius: 12px;
+  background: #fff;
+  margin-bottom: 0.45rem;
+}
+
+.nbg-incoming:first-child {
+  border-top: 1px solid var(--nbg-border);
+}
+
+.nbg-input--grow {
+  flex: 1 1 10rem;
+}
+
+.nbg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.58rem 1.05rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: filter 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.nbg-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.nbg-btn--primary {
+  background: var(--nbg-primary);
+  color: #fff;
+}
+
+.nbg-btn--primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.nbg-btn--secondary {
+  background: var(--nbg-primary-soft);
+  color: var(--nbg-primary);
+}
+
+.nbg-btn--secondary:hover:not(:disabled) {
+  background: #cfe0ff;
+}
+
+.nbg-btn--ghost {
+  background: #fff;
+  border-color: var(--nbg-border);
+  color: var(--nbg-text);
+}
+
+.nbg-btn--ghost:hover:not(:disabled) {
+  background: var(--nbg-surface2);
+}
+
+.nbg-btn--danger {
+  background: #fef2f2;
+  color: var(--nbg-danger);
+  border-color: #fecaca;
+}
+
+.nbg-status {
+  margin: 0.55rem 0 0;
+  color: var(--nbg-blue);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.nbg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nbg-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--nbg-border);
+}
+
+.nbg-list__item:first-child {
+  border-top: 0;
+}
+
+.nbg-list--recent .nbg-list__item {
+  padding: 0;
+  border-top: 0;
+}
+
+.nbg-list--recent .nbg-list__item + .nbg-list__item {
+  margin-top: 0.35rem;
+}
+
+.nbg-list__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nbg-recent__link {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--nbg-border);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nbg-recent__link:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
+}
+
+.nbg-recent__avatar {
+  flex: 0 0 auto;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-weight: 750;
+  font-size: 0.95rem;
+  color: #1d4ed8;
+  background: var(--nbg-blue-soft);
+}
+
+.nbg-recent__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+}
+
+.nbg-recent__problem {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 36rem;
+}
+
+.nbg-recent__time {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--nbg-muted);
+}
+
+.nbg-diffchip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.nbg-diffchip--easy { background: #dcfce7; color: #15803d; }
+.nbg-diffchip--medium { background: #ffedd5; color: #c2410c; }
+.nbg-diffchip--hard { background: #fee2e2; color: #b91c1c; }
+.nbg-diffchip--veryhard { background: #ede9fe; color: #6d28d9; }
+
+.nbg-list__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nbg-list__actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.nbg-muted {
+  color: var(--nbg-muted);
+  font-size: 0.88rem;
+}
+
+.nbg-empty {
+  margin: 0;
+  color: var(--nbg-muted);
+}
+
+.nbg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 750;
+  background: #f1f5f9;
+  color: #475569;
+  flex: 0 0 auto;
+}
+
+.nbg-badge--win {
+  background: #dcfce7;
+  color: var(--nbg-success);
+}
+
+.nbg-badge--loss {
+  background: #fee2e2;
+  color: var(--nbg-danger);
+}
+
+.nbg-badge--tie {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.nbg-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--nbg-border);
+}
+
+.nbg-pager[hidden] {
+  display: none !important;
+}
+
+.nbg-pager__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nbg-pager__btn {
+  appearance: none;
+  border: 1px solid var(--nbg-border);
+  background: var(--nbg-surface);
+  color: var(--nbg-text);
+  border-radius: 8px;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.65rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nbg-pager__btn:hover:not(:disabled) {
+  border-color: #93c5fd;
+  color: var(--nbg-primary);
+  background: var(--nbg-blue-soft);
+}
+
+.nbg-pager__btn.is-active {
+  background: var(--nbg-primary);
+  border-color: var(--nbg-primary);
+  color: #fff;
+}
+
+.nbg-pager__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.nbg-pager__ellipsis {
+  color: var(--nbg-muted);
+  padding: 0 0.2rem;
+  font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .nbg-playgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nbg-recent__problem {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+
+/* Battle arena — full-viewport shell hosting the exact NexPractice IDE */
+body.path-local-nexbattleground.nbg-battle #page,
+body.path-local-nexbattleground.nbg-battle #page-content,
+body.path-local-nexbattleground.nbg-battle #region-main-box,
+body.path-local-nexbattleground.nbg-battle #region-main,
+body.path-local-nexbattleground.nbg-battle .main-inner,
+body.path-local-nexbattleground.nbg-battle #topofscroll,
+body.ll-np-battle #page,
+body.ll-np-battle #page-content,
+body.ll-np-battle #region-main-box,
+body.ll-np-battle #region-main,
+body.ll-np-battle .main-inner {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.nbg-battle-shell {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  z-index: 1100 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #eef1f6;
+  overflow: hidden;
+}
+
+.nbg-ide-host {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Practice IDE fills the whole shell (same layout as problem.php). */
+body.nbg-battle .nbg-ide-host .ll-np,
+body.ll-np-battle .nbg-ide-host .ll-np,
+.nbg-ide-host .ll-np.ll-np--battle,
+.nbg-ide-host .ll-np {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1;
+}
+
+/*
+ * LearnLogic still hides topbar/rail for interview embeds via .ll-np--battle.
+ * On BattleGround we restore the full Practice chrome (sidebar stays hidden).
+ */
+body.nbg-battle .nbg-ide-host .ll-np.ll-np--battle > .ll-np__topbar,
+body.nbg-battle .nbg-ide-host .ll-np.ll-np--battle-full > .ll-np__topbar {
+  display: flex !important;
+}
+body.nbg-battle .nbg-ide-host .ll-np.ll-np--battle .ll-np__rail,
+body.nbg-battle .nbg-ide-host .ll-np.ll-np--battle-full .ll-np__rail {
+  display: flex !important;
+  flex-direction: column !important;
+}
+body.nbg-battle .nbg-ide-host .ll-np.ll-np--battle .ll-np__body,
+body.nbg-battle .nbg-ide-host .ll-np.ll-np--battle-full .ll-np__body {
+  margin-left: 0 !important;
+}
+body.nbg-battle .nbg-ide-host .ll-np.ll-np--battle .ll-np__sidebar,
+body.nbg-battle .nbg-ide-host .ll-np.ll-np--battle [data-action="toggle-sidebar"] {
+  display: none !important;
+}
+
+/* Battle widgets sit inside Practice topbar (glass pills on blue gradient). */
+.nbg-battle-chrome {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  margin-right: 0.15rem;
+  font-family: "Hind Siliguri", "Segoe UI", system-ui, sans-serif;
+}
+.nbg-battle-chrome[hidden] {
+  display: none !important;
+}
+.nbg-battle-chrome__vs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 16rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 0;
+}
+.nbg-battle-chrome__vs strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 6.5rem;
+  font-weight: 800;
+}
+.nbg-battle-chrome__vs-sep {
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 700;
+  text-transform: lowercase;
+  flex: 0 0 auto;
+}
+.nbg-battle-chrome__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: rgba(15, 23, 42, 0.65);
+  font-size: 0.78rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.nbg-battle-chrome__clock strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.nbg-battle-chrome__clock-label {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.62rem;
+  font-weight: 750;
+}
+.nbg-battle-chrome__forfeit {
+  appearance: none;
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  background: rgba(254, 242, 242, 0.92);
+  color: #dc2626;
+  border-radius: 10px;
+  padding: 0.38rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.nbg-battle-chrome__forfeit:hover:not(:disabled) {
+  background: #fee2e2;
+}
+.nbg-battle-chrome__forfeit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ll-np--dark .nbg-battle-chrome__vs,
+.ll-np[data-theme="dark"] .nbg-battle-chrome__vs,
+.ll-np--dark .nbg-battle-chrome__clock,
+.ll-np[data-theme="dark"] .nbg-battle-chrome__clock {
+  background: rgba(15, 23, 42, 0.35);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+.ll-np--dark .nbg-battle-chrome__vs strong,
+.ll-np[data-theme="dark"] .nbg-battle-chrome__vs strong,
+.ll-np--dark .nbg-battle-chrome__clock strong,
+.ll-np[data-theme="dark"] .nbg-battle-chrome__clock strong {
+  color: #f8fafc;
+}
+@media (max-width: 900px) {
+  .nbg-battle-chrome__clock-label { display: none; }
+  .nbg-battle-chrome__vs strong { max-width: 4.5rem; }
+}
+
+.nbg-overlay__code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.6rem;
+  letter-spacing: 0.28em;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0 0 1rem;
+}
+
+.nbg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.nbg-overlay[hidden] {
+  display: none !important;
+}
+
+.nbg-overlay__card {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.6rem 1.6rem 1.25rem;
+  max-width: 22rem;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+  border: 1px solid transparent;
+}
+
+.nbg-overlay__card--win {
+  border-color: #a7f3d0;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%);
+}
+
+.nbg-overlay__card--lose {
+  border-color: #fecaca;
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 42%);
+}
+
+.nbg-overlay__card--tie {
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%);
+}
+
+.nbg-overlay__card--wait {
+  border-color: #e2e8f0;
+}
+
+.nbg-overlay__icon {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 0.85rem;
+}
+
+.nbg-overlay__svg[hidden] {
+  display: none !important;
+}
+
+.nbg-overlay__card h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.nbg-overlay__card--win h2 {
+  color: #047857;
+}
+
+.nbg-overlay__card--lose h2 {
+  color: #b91c1c;
+}
+
+.nbg-overlay__card--tie h2 {
+  color: #1d4ed8;
+}
+
+.nbg-overlay__card p {
+  margin: 0 0 0.85rem;
+  color: var(--nbg-muted);
+  font-size: 0.95rem;
+}
+
+.nbg-overlay__xp {
+  margin: 0 0 1rem;
+}
+
+.nbg-overlay__xp[hidden] {
+  display: none !important;
+}
+
+.nbg-overlay__xp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+}
+
+.nbg-overlay__redirect {
+  margin-top: 1.1rem;
+  text-align: left;
+}
+
+.nbg-overlay__redirect[hidden] {
+  display: none !important;
+}
+
+.nbg-overlay__redirect > span {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--nbg-muted);
+}
+
+.nbg-overlay__loader {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.nbg-overlay__loader-bar {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.nbg-room__active {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--nbg-blue-soft);
+  border: 1px solid #bfdbfe;
+}
+
+.nbg-room__hint {
+  margin: 0 0 0.5rem;
+  color: var(--nbg-muted);
+  font-size: 0.9rem;
+}
+
+.nbg-room__codewrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.nbg-room__code {
+  font-family: var(--nbg-mono);
+  font-size: 1.75rem;
+  letter-spacing: 0.28em;
+  color: var(--nbg-blue);
+  font-weight: 700;
+  padding: 0.15rem 0.25rem;
+}
+
+.nbg-room [data-region="join-code"] {
+  width: 8.5rem;
+  text-align: center;
+  font-family: var(--nbg-mono);
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+
+/* —— Leaderboard —— */
+.nbg-leaderboard-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.85rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.nbg-leaderboard-filter {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--nbg-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.nbg-leaderboard-filter select {
+  min-width: min(22rem, 70vw);
+  min-height: 42px;
+  padding: 0.45rem 2.25rem 0.45rem 0.8rem;
+  border: 1px solid var(--nbg-border);
+  border-radius: 10px;
+  background-color: #fff;
+  color: var(--nbg-text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.nbg-leaderboard-filter select:focus {
+  border-color: var(--nbg-primary);
+  outline: 3px solid rgba(37, 99, 235, 0.14);
+}
+
+.nbg-my-rank {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: var(--nbg-blue-soft);
+  color: #1e3a8a;
+}
+
+.nbg-my-rank__label,
+.nbg-my-rank__empty {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.nbg-my-rank__value {
+  color: var(--nbg-primary);
+  font-family: var(--nbg-mono);
+  font-size: 1.05rem;
+}
+
+.nbg-my-rank__meta {
+  padding-left: 0.65rem;
+  border-left: 1px solid #bfdbfe;
+  color: var(--nbg-muted);
+  font-size: 0.78rem;
+}
+
+.nbg-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 0.25rem;
+  border-radius: 12px;
+}
+
+.nbg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: var(--nbg-surface);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.nbg-table th,
+.nbg-table td {
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--nbg-border);
+  vertical-align: middle;
+}
+
+.nbg-table th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--nbg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--nbg-surface2);
+}
+
+.nbg-leaderboard-table {
+  min-width: 880px;
+}
+
+.nbg-leaderboard-diff {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.nbg-leaderboard-diff--easy { color: #15803d; }
+.nbg-leaderboard-diff--medium { color: #c2410c; }
+.nbg-leaderboard-diff--hard { color: #b91c1c; }
+
+th.nbg-leaderboard-diff {
+  font-weight: 700;
+}
+
+.nbg-leaderboard-table tbody tr.nbg-leaderboard-current td {
+  background: var(--nbg-blue-soft);
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.nbg-leaderboard-table tbody tr.nbg-leaderboard-current td:first-child {
+  box-shadow: inset 4px 0 0 var(--nbg-primary);
+}
+
+.nbg-leaderboard-rank {
+  width: 5.5rem;
+  color: var(--nbg-primary);
+  font-family: var(--nbg-mono);
+}
+
+.nbg-leaderboard-name {
+  font-weight: 700;
+}
+
+.nbg-leaderboard-you {
+  display: inline-flex;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+@media (max-width: 720px) {
+  .nbg-leaderboard-toolbar,
+  .nbg-my-rank {
+    width: 100%;
+  }
+  .nbg-leaderboard-filter,
+  .nbg-leaderboard-filter select,
+  .nbg-my-rank {
+    width: 100%;
+  }
+  .nbg-my-rank {
+    flex-wrap: wrap;
+  }
+}
+
+/* —— Difficulty pills (leaderboard split) —— */
+.nbg-diffpills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+}
+
+.nbg-diffpill {
+  appearance: none;
+  border: 1px solid var(--nbg-border);
+  background: #fff;
+  color: var(--nbg-muted);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.nbg-diffpill.is-active {
+  background: var(--nbg-primary);
+  border-color: var(--nbg-primary);
+  color: #fff;
+}
+
+.nbg-diffpill--easy { color: #15803d; border-color: #86efac; }
+.nbg-diffpill--medium { color: #c2410c; border-color: #fdba74; }
+.nbg-diffpill--hard { color: #b91c1c; border-color: #fca5a5; }
+.nbg-diffpill--veryhard { color: #6d28d9; border-color: #c4b5fd; }
+
+.nbg-diffpill--easy.is-active { background: #16a34a; border-color: #16a34a; color: #fff; }
+.nbg-diffpill--medium.is-active { background: #ea580c; border-color: #ea580c; color: #fff; }
+.nbg-diffpill--hard.is-active { background: #dc2626; border-color: #dc2626; color: #fff; }
+.nbg-diffpill--veryhard.is-active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+
+.nbg-diffpill:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* —— Hide RemUI edit-mode block chrome on NexBattleGround —— */
+body.path-local-nexbattleground #region-fullwidthtop-blocks,
+body.path-local-nexbattleground #region-top-blocks,
+body.path-local-nexbattleground #region-bottom-blocks,
+body.path-local-nexbattleground #region-fullwidthbottom-blocks,
+body.path-local-nexbattleground #add-block-float-menu,
+body.path-local-nexbattleground .drawer-toggler.drawer-right-toggle,
+body.path-local-nexbattleground #theme_remui-drawers-blocks,
+body.path-local-nexbattleground .add_block_button,
+body.path-local-nexbattleground .block-indicator,
+body.path-local-nexbattleground.editing #region-fullwidthtop-blocks,
+body.path-local-nexbattleground.editing #region-top-blocks,
+body.path-local-nexbattleground.editing #region-bottom-blocks,
+body.path-local-nexbattleground.editing #region-fullwidthbottom-blocks,
+body.path-local-nexbattleground.editing #add-block-float-menu,
+body.path-local-nexbattleground.editing .drawer-toggler.drawer-right-toggle,
+body.path-local-nexbattleground.editing #theme_remui-drawers-blocks,
+body.path-local-nexbattleground.editing .add_block_button,
+body.path-local-nexbattleground.editing .block-indicator {
+    display: none !important;
+}
+
+/* Keep empty region shims from reserving layout space in edit mode. */
+body.path-local-nexbattleground.editing #block-region-full-width-top,
+body.path-local-nexbattleground.editing #block-region-side-top,
+body.path-local-nexbattleground.editing #block-region-side-bottom,
+body.path-local-nexbattleground.editing #block-region-full-bottom,
+body.path-local-nexbattleground #block-region-full-width-top,
+body.path-local-nexbattleground #block-region-side-top,
+body.path-local-nexbattleground #block-region-side-bottom,
+body.path-local-nexbattleground #block-region-full-bottom {
+    display: none !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}

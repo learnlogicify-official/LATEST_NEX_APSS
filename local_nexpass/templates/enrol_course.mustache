@@ -1,0 +1,292 @@
+{{!
+    @template local_nexpass/enrol_course
+
+    Udemy-style course landing page with Razorpay checkout.
+}}
+<div class="nxp-enrol"
+     data-region="nexpass-enrol"
+     data-courseid="{{courseid}}"
+     data-plan="{{sku}}">
+    <div class="nxp-enrol__shell" data-region="nexpass-pricing">
+
+        <div class="nxp-enrol__lede">
+            <div class="nxp-enrol__lede-inner">
+                <div class="nxp-enrol__lede-veil" aria-hidden="true"></div>
+                <nav class="nxp-enrol__crumb" aria-label="Breadcrumb">
+                    <span>{{breadcrumb}}</span>
+                    {{#hascategory}}
+                    <span class="nxp-enrol__crumb-sep" aria-hidden="true">/</span>
+                    <span>{{category}}</span>
+                    {{/hascategory}}
+                    <span class="nxp-enrol__crumb-sep" aria-hidden="true">/</span>
+                    <span class="nxp-enrol__crumb-current">{{fullname}}</span>
+                </nav>
+
+                <p class="nxp-enrol__eyebrow">{{kicker}}</p>
+                <h1 class="nxp-enrol__title">{{fullname}}</h1>
+                {{#hashheadline}}
+                <p class="nxp-enrol__headline">{{headline}}</p>
+                {{/hashheadline}}
+
+                <div class="nxp-enrol__meta-row">
+                    {{#hasstudents}}
+                    <span class="nxp-enrol__pill">{{student_count_label}}</span>
+                    {{/hasstudents}}
+                    {{#hascategory}}
+                    <span class="nxp-enrol__pill">{{category}}</span>
+                    {{/hascategory}}
+                    <span class="nxp-enrol__pill">{{period_label}}</span>
+                </div>
+
+                {{#hasinstructors}}
+                <p class="nxp-enrol__created">
+                    <span>{{createdby}}</span>
+                    <strong>{{instructor_names}}</strong>
+                </p>
+                {{/hasinstructors}}
+
+                <div class="nxp-enrol__lede-facts">
+                    {{#hasupdated}}
+                    <span class="nxp-enrol__fact">{{updatedlabel}}</span>
+                    {{/hasupdated}}
+                    <span class="nxp-enrol__fact">{{language}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nxp-enrol__layout">
+            <div class="nxp-enrol__body">
+
+                {{#hasoutcomes}}
+                <section class="nxp-enrol__panel" id="what-you-will-learn">
+                    <h2 class="nxp-enrol__h2">{{learntitle}}</h2>
+                    <ul class="nxp-enrol__outcomes">
+                        {{#outcomes}}
+                        <li>{{text}}</li>
+                        {{/outcomes}}
+                    </ul>
+                </section>
+                {{/hasoutcomes}}
+
+                {{#hasincludes}}
+                <section class="nxp-enrol__panel nxp-enrol__panel--includes-body">
+                    <h2 class="nxp-enrol__h2">{{includestitle}}</h2>
+                    <ul class="nxp-enrol__includes-grid">
+                        {{#includes}}
+                        <li class="nxp-enrol__include nxp-enrol__include--{{icon}}">{{label}}</li>
+                        {{/includes}}
+                    </ul>
+                </section>
+                {{/hasincludes}}
+
+                {{#hassections}}
+                <section class="nxp-enrol__panel" id="course-content" data-region="curriculum">
+                    <div class="nxp-enrol__curriculum-head">
+                        <div>
+                            <h2 class="nxp-enrol__h2">{{contenttitle}}</h2>
+                            <p class="nxp-enrol__curriculum-stats">{{curriculum_stats}}</p>
+                        </div>
+                        <button type="button"
+                                class="nxp-enrol__linkbtn"
+                                data-action="expand-all"
+                                data-expand-label="{{expandall}}"
+                                data-collapse-label="{{collapseall}}">
+                            {{expandall}}
+                        </button>
+                    </div>
+
+                    <div class="nxp-enrol__accordion" data-region="accordion">
+                        {{#visible_sections}}
+                        <div class="nxp-enrol__section{{#expanded}} is-open{{/expanded}}">
+                            <button type="button"
+                                    class="nxp-enrol__section-toggle"
+                                    data-action="toggle-section"
+                                    aria-expanded="{{#expanded}}true{{/expanded}}{{^expanded}}false{{/expanded}}">
+                                <span class="nxp-enrol__section-title">{{name}}</span>
+                                <span class="nxp-enrol__section-count">{{itemcountlabel}}</span>
+                                <span class="nxp-enrol__section-chevron" aria-hidden="true"></span>
+                            </button>
+                            <div class="nxp-enrol__section-body" {{^expanded}}hidden{{/expanded}}>
+                                {{#hasitems}}
+                                <ul class="nxp-enrol__lectures">
+                                    {{#items}}
+                                    <li class="nxp-enrol__lecture nxp-enrol__lecture--{{type}}">
+                                        <span class="nxp-enrol__lecture-icon" aria-hidden="true"></span>
+                                        <span class="nxp-enrol__lecture-name">{{name}}</span>
+                                        <span class="nxp-enrol__lecture-mod">{{modlabel}}</span>
+                                    </li>
+                                    {{/items}}
+                                </ul>
+                                {{/hasitems}}
+                            </div>
+                        </div>
+                        {{/visible_sections}}
+
+                        {{#hashidden_sections}}
+                        <div class="nxp-enrol__more-sections" data-region="more-sections" hidden>
+                            {{#hidden_sections}}
+                            <div class="nxp-enrol__section">
+                                <button type="button"
+                                        class="nxp-enrol__section-toggle"
+                                        data-action="toggle-section"
+                                        aria-expanded="false">
+                                    <span class="nxp-enrol__section-title">{{name}}</span>
+                                    <span class="nxp-enrol__section-count">{{itemcountlabel}}</span>
+                                    <span class="nxp-enrol__section-chevron" aria-hidden="true"></span>
+                                </button>
+                                <div class="nxp-enrol__section-body" hidden>
+                                    {{#hasitems}}
+                                    <ul class="nxp-enrol__lectures">
+                                        {{#items}}
+                                        <li class="nxp-enrol__lecture nxp-enrol__lecture--{{type}}">
+                                            <span class="nxp-enrol__lecture-icon" aria-hidden="true"></span>
+                                            <span class="nxp-enrol__lecture-name">{{name}}</span>
+                                            <span class="nxp-enrol__lecture-mod">{{modlabel}}</span>
+                                        </li>
+                                        {{/items}}
+                                    </ul>
+                                    {{/hasitems}}
+                                </div>
+                            </div>
+                            {{/hidden_sections}}
+                        </div>
+                        <button type="button"
+                                class="nxp-enrol__btn nxp-enrol__btn--ghost nxp-enrol__btn--block"
+                                data-action="show-more-sections"
+                                data-more-label="{{more_sections_label}}"
+                                data-less-label="{{showless}}">
+                            {{more_sections_label}}
+                        </button>
+                        {{/hashidden_sections}}
+                    </div>
+                </section>
+                {{/hassections}}
+
+                <section class="nxp-enrol__panel">
+                    <h2 class="nxp-enrol__h2">{{reqtitle}}</h2>
+                    <ul class="nxp-enrol__bullets">
+                        {{#requirements}}
+                        <li>{{text}}</li>
+                        {{/requirements}}
+                    </ul>
+                </section>
+
+                {{#hassummary}}
+                <section class="nxp-enrol__panel" data-region="description">
+                    <h2 class="nxp-enrol__h2">{{descriptionheading}}</h2>
+                    <div class="nxp-enrol__summary is-clamped" data-region="description-body">
+                        {{{summary}}}
+                    </div>
+                    <button type="button"
+                            class="nxp-enrol__linkbtn"
+                            data-action="toggle-description"
+                            data-more-label="{{showmore}}"
+                            data-less-label="{{showless}}">
+                        {{showmore}}
+                    </button>
+                </section>
+                {{/hassummary}}
+
+                {{#hasinstructors}}
+                <section class="nxp-enrol__panel">
+                    <h2 class="nxp-enrol__h2">{{instructortitle}}</h2>
+                    <ul class="nxp-enrol__instructors">
+                        {{#instructors}}
+                        <li>
+                            <div class="nxp-enrol__instructor-avatar" aria-hidden="true">{{fullname}}</div>
+                            <div>
+                                <div class="nxp-enrol__instructor-name">{{fullname}}</div>
+                            </div>
+                        </li>
+                        {{/instructors}}
+                    </ul>
+                </section>
+                {{/hasinstructors}}
+            </div>
+
+            <aside class="nxp-enrol__sidebar">
+                <div class="nxp-enrol__purchase">
+                    <div class="nxp-enrol__purchase-body">
+                        <div class="nxp-enrol__priceblock">
+                            {{#has_discount}}
+                            <span class="nxp-enrol__actual">{{actual_price}}</span>
+                            <span class="nxp-enrol__save">{{save_label}}</span>
+                            {{/has_discount}}
+                            <div class="nxp-enrol__price">{{price}}</div>
+                            <div class="nxp-enrol__price-note">{{period_label}} · {{lifetime}}</div>
+                        </div>
+
+                        {{#isenrolled}}
+                        <a class="nxp-enrol__btn nxp-enrol__btn--primary nxp-enrol__btn--block" href="{{{courseurl}}}">{{ctaenrolled}}</a>
+                        {{/isenrolled}}
+                        {{^isenrolled}}
+                            {{#loggedin}}
+                                {{#configured}}
+                                <button type="button"
+                                        class="nxp-enrol__btn nxp-enrol__btn--primary nxp-enrol__btn--block"
+                                        data-action="buy"
+                                        data-plan="{{sku}}">
+                                    {{ctabuy}} · {{price}}
+                                </button>
+                                {{/configured}}
+                                {{^configured}}
+                                <button type="button" class="nxp-enrol__btn nxp-enrol__btn--primary nxp-enrol__btn--block" disabled>
+                                    {{ctabuy}}
+                                </button>
+                                {{/configured}}
+                            {{/loggedin}}
+                            {{^loggedin}}
+                            <a class="nxp-enrol__btn nxp-enrol__btn--primary nxp-enrol__btn--block" href="{{{loginurl}}}">{{ctalogin}}</a>
+                            {{/loggedin}}
+                        {{/isenrolled}}
+
+                        <p class="nxp-enrol__status" data-region="status" hidden></p>
+                        {{^configured}}
+                        <p class="nxp-enrol__warn">{{notconfiguredmsg}}</p>
+                        {{/configured}}
+
+                        <p class="nxp-enrol__secure">{{paywith}}</p>
+
+                        {{#hasincludes}}
+                        <div class="nxp-enrol__side-includes">
+                            <h3 class="nxp-enrol__h3">{{includestitle}}</h3>
+                            <ul class="nxp-enrol__includes-list">
+                                {{#includes}}
+                                <li class="nxp-enrol__include nxp-enrol__include--{{icon}}">{{label}}</li>
+                                {{/includes}}
+                            </ul>
+                        </div>
+                        {{/hasincludes}}
+
+                        <a class="nxp-enrol__plans-link" href="{{{pricingurl}}}">{{viewplans}}</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <div class="nxp-enrol__sticky-cta" data-region="sticky-cta">
+        <div class="nxp-enrol__sticky-price">
+            <strong>{{price}}</strong>
+            {{#has_discount}}<span>{{actual_price}}</span>{{/has_discount}}
+        </div>
+        {{#isenrolled}}
+        <a class="nxp-enrol__btn nxp-enrol__btn--primary" href="{{{courseurl}}}">{{ctaenrolled}}</a>
+        {{/isenrolled}}
+        {{^isenrolled}}
+            {{#loggedin}}
+                {{#configured}}
+                <button type="button"
+                        class="nxp-enrol__btn nxp-enrol__btn--primary"
+                        data-action="buy"
+                        data-plan="{{sku}}">
+                    {{ctabuy}}
+                </button>
+                {{/configured}}
+            {{/loggedin}}
+            {{^loggedin}}
+            <a class="nxp-enrol__btn nxp-enrol__btn--primary" href="{{{loginurl}}}">{{ctalogin}}</a>
+            {{/loggedin}}
+        {{/isenrolled}}
+    </div>
+</div>

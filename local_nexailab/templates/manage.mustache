@@ -1,0 +1,61 @@
+{{!
+    @template local_nexailab/manage
+}}
+<div class="nxa-app" data-region="nxa-manage">
+    {{> local_nexailab/header}}
+    {{> local_nexailab/nav}}
+
+    <div class="nxa-panel">
+        <h3 class="nxa-panel__title">{{#str}}connectionstatus, local_nexailab{{/str}}</h3>
+        <div class="nxa-status">
+            <span class="nxa-pill {{#configured}}nxa-pill--ok{{/configured}}{{^configured}}nxa-pill--bad{{/configured}}">{{connection}}</span>
+            <span class="nxa-pill">{{#str}}usagetoday, local_nexailab{{/str}}: {{callstoday}}</span>
+            <a class="nxa-btn nxa-btn--ghost nxa-btn--small" href="{{{settingsurl}}}">{{#str}}opensettings, local_nexailab{{/str}}</a>
+        </div>
+    </div>
+
+    <div class="nxa-twocol">
+        <div>
+            <h2 class="nxa-section__title" style="margin-bottom:0.6rem">{{#str}}managedrills, local_nexailab{{/str}}</h2>
+            <table class="nxa-table">
+                <tbody>
+                    {{#drills}}
+                    <tr>
+                        <td>{{title}}</td>
+                        <td><span class="nxa-pill {{#enabled}}nxa-pill--ok{{/enabled}}">{{statuslabel}}</span></td>
+                        <td>
+                            <form method="post" action="{{{posturl}}}">
+                                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                <input type="hidden" name="type" value="{{type}}">
+                                <input type="hidden" name="toggle" value="{{id}}">
+                                <button type="submit" class="nxa-btn nxa-btn--ghost nxa-btn--small">{{#str}}toggle, local_nexailab{{/str}}</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {{/drills}}
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h2 class="nxa-section__title" style="margin-bottom:0.6rem">{{#str}}managetracks, local_nexailab{{/str}}</h2>
+            <table class="nxa-table">
+                <tbody>
+                    {{#tracks}}
+                    <tr>
+                        <td>{{title}}</td>
+                        <td><span class="nxa-pill {{#enabled}}nxa-pill--ok{{/enabled}}">{{statuslabel}}</span></td>
+                        <td>
+                            <form method="post" action="{{{posturl}}}">
+                                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                <input type="hidden" name="type" value="{{type}}">
+                                <input type="hidden" name="toggle" value="{{id}}">
+                                <button type="submit" class="nxa-btn nxa-btn--ghost nxa-btn--small">{{#str}}toggle, local_nexailab{{/str}}</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {{/tracks}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

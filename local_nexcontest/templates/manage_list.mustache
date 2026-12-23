@@ -1,0 +1,55 @@
+{{!
+    @template local_nexcontest/manage_list
+}}
+<div class="ll-app ll-list-page ll-app--bleed nxc-app ll-manage ll-manage--modern nxc-manage"
+     data-region="nxc-manage-list">
+    {{> local_learnlogic/header }}
+    {{> local_nexcontest/manage_nav }}
+
+    <div class="ll-layout ll-layout--full">
+        <div class="ll-layout__main">
+            <section class="ll-panel">
+                <header class="ll-panel__head ll-manage__panelhead">
+                    <h2 class="ll-panel__title">
+                        <span class="ll-ico ll-ico--book ll-ico--lg" aria-hidden="true"></span>
+                        {{#str}}manage, local_nexcontest{{/str}}
+                    </h2>
+                    <div class="ll-manage__panel-actions">
+                        <a class="ll-btn ll-btn--primary" href="{{{createurl}}}">{{#str}}createcontest, local_nexcontest{{/str}}</a>
+                    </div>
+                </header>
+
+                <p class="nxc-manage__hint">{{hint}}</p>
+
+                {{^hascontests}}
+                <p class="ll-empty">{{#str}}nocontests, local_nexcontest{{/str}}</p>
+                {{/hascontests}}
+
+                {{#hascontests}}
+                <div class="nxc-manage-grid">
+                    {{#contests}}
+                    <article class="nxc-manage-card">
+                        <div class="nxc-manage-card__chips">
+                            <span class="ll-chip">{{phase}}</span>
+                            <span class="ll-chip">{{formatlabel}}</span>
+                            <span class="ll-chip">{{status}}</span>
+                        </div>
+                        <h3 class="nxc-manage-card__title">{{name}}</h3>
+                        <p class="nxc-manage-card__meta">
+                            {{problemcount}} {{#str}}problems, local_nexcontest{{/str}}
+                            · {{stagecount}} {{#str}}stages, local_nexcontest{{/str}}
+                            · {{registrations}} {{#str}}registrations, local_nexcontest{{/str}}
+                        </p>
+                        <div class="nxc-manage-card__actions">
+                            <a class="ll-btn ll-btn--ghost" href="{{{url}}}">{{#str}}opencontest, local_nexcontest{{/str}}</a>
+                            <a class="ll-btn ll-btn--ghost" href="{{{plagurl}}}">{{#str}}plagiarismreview, local_nexcontest{{/str}}</a>
+                            <a class="ll-btn ll-btn--primary" href="{{{editurl}}}">{{#str}}editcontest, local_nexcontest{{/str}}</a>
+                        </div>
+                    </article>
+                    {{/contests}}
+                </div>
+                {{/hascontests}}
+            </section>
+        </div>
+    </div>
+</div>

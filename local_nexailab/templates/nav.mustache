@@ -1,0 +1,19 @@
+{{!
+    @template local_nexailab/nav
+    NexPractice-style underline tabs.
+}}
+<nav class="nxa-tabs" aria-label="{{#str}}pluginname, local_nexailab{{/str}}">
+    <a class="nxa-tabs__item {{#activehub}}is-active{{/activehub}}" href="{{{huburl}}}">
+        {{#str}}navhub, local_nexailab{{/str}}
+    </a>
+    {{#canreview}}
+    <a class="nxa-tabs__item {{#activereview}}is-active{{/activereview}}" href="{{{reviewurl}}}">
+        {{#str}}navreview, local_nexailab{{/str}}
+    </a>
+    {{/canreview}}
+    {{#canmanage}}
+    <a class="nxa-tabs__item nxa-tabs__item--right {{#activemanage}}is-active{{/activemanage}}" href="{{{manageurl}}}">
+        {{#str}}navmanage, local_nexailab{{/str}}
+    </a>
+    {{/canmanage}}
+</nav>

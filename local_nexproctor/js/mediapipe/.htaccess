@@ -1,0 +1,16 @@
+# Allow MediaPipe assets through Apache (Moodle / Cloudflare tunnels).
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType application/javascript .js .mjs
+    AddType text/javascript .js .mjs
+    AddType application/wasm .wasm
+    AddType application/octet-stream .tflite
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cross-Origin-Resource-Policy "cross-origin"
+</IfModule>

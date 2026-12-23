@@ -1,0 +1,30 @@
+{{!
+    @template local_nexcodelab/manage_edit_header
+    Brand chrome + compact edit toolbar (page title lives here, not in the banner).
+}}
+{{> local_nexcodelab/header }}
+{{> local_nexcodelab/manage_nav }}
+
+<div class="ncl-layout ncl-layout--full">
+    <div class="ncl-layout__main">
+        <section class="ncl-panel ncl-manage-edit-panel">
+            <header class="ncl-manage-edit__toolbar">
+                <div class="ncl-manage-edit__toolbar-main">
+                    <a class="ncl-back ncl-back--inline" href="{{{manageurl}}}">← {{#str}}manage_edit_back, local_nexcodelab{{/str}}</a>
+                    <h2 class="ncl-manage-edit__title">{{pagetitle}}</h2>
+                    {{#pagesubtitle}}
+                        <p class="ncl-manage-edit__sub">{{pagesubtitle}}</p>
+                    {{/pagesubtitle}}
+                </div>
+                <div class="ncl-manage-edit__toolbar-actions">
+                    {{#createproblemurl}}
+                        <a class="ncl-btn ncl-btn--secondary" href="{{{createproblemurl}}}">{{#str}}createproblem, local_nexcodelab{{/str}}</a>
+                    {{/createproblemurl}}
+                </div>
+            </header>
+            {{#showimportednotice}}
+                <div class="ncl-manage-alert ncl-manage-alert--info">{{#str}}importfixmultilang, local_nexcodelab{{/str}}</div>
+                {{#sourcelabel}}
+                    <p class="ncl-manage-alert-meta">{{sourcelabel}}</p>
+                {{/sourcelabel}}
+            {{/showimportednotice}}

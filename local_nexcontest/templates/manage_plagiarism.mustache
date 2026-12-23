@@ -1,0 +1,88 @@
+{{!
+    @template local_nexcontest/manage_plagiarism
+    Plagiarism scan + side-by-side review.
+}}
+<div class="ll-app ll-list-page ll-app--bleed nxc-app ll-manage ll-manage--modern nxc-manage nxc-plag"
+     data-region="nxc-plagiarism"
+     data-contestid="{{contestid}}">
+    {{> local_learnlogic/header }}
+    {{> local_nexcontest/manage_nav }}
+
+    <div class="ll-layout ll-layout--full">
+        <div class="ll-layout__main">
+            <section class="ll-panel">
+                <header class="ll-panel__head ll-manage__panelhead">
+                    <h2 class="ll-panel__title">
+                        <span class="ll-ico ll-ico--book ll-ico--lg" aria-hidden="true"></span>
+                        {{#str}}plagiarism, local_nexcontest{{/str}}
+                    </h2>
+                    <div class="ll-manage__panel-actions">
+                        <a class="ll-btn ll-btn--ghost" href="{{{editurl}}}">{{#str}}editcontest, local_nexcontest{{/str}}</a>
+                        <a class="ll-btn ll-btn--ghost" href="{{{manageurl}}}">{{#str}}manage_back, local_nexcontest{{/str}}</a>
+                    </div>
+                </header>
+
+                <p class="nxc-manage__hint">{{hint}}</p>
+                <p class="nxc-plag__contest">{{contestname}}</p>
+
+                <div class="nxc-plag__toolbar" data-region="plag-toolbar">
+                    <label class="nxc-plag__field">
+                        <span>{{#str}}plagthreshold, local_nexcontest{{/str}}</span>
+                        <input type="number" min="1" max="100" step="1" value="{{threshold}}"
+                               data-region="threshold" class="nxc-plag__input"/>
+                    </label>
+                    <label class="nxc-plag__field">
+                        <span>{{#str}}problems, local_nexcontest{{/str}}</span>
+                        <select data-region="problem-filter" class="nxc-plag__select">
+                            {{#problems}}
+                            <option value="{{id}}">{{label}}</option>
+                            {{/problems}}
+                        </select>
+                    </label>
+                    <label class="nxc-plag__field">
+                        <span>{{#str}}filterstatus, local_nexcontest{{/str}}</span>
+                        <select data-region="status-filter" class="nxc-plag__select">
+                            <option value="open">{{#str}}plagstatusopen, local_nexcontest{{/str}}</option>
+                            <option value="confirmed">{{#str}}plagstatusconfirmed, local_nexcontest{{/str}}</option>
+                            <option value="dismissed">{{#str}}plagstatusdismissed, local_nexcontest{{/str}}</option>
+                            <option value="all">{{#str}}allcontests, local_nexcontest{{/str}}</option>
+                        </select>
+                    </label>
+                    <button type="button" class="ll-btn ll-btn--primary" data-action="scan">
+                        {{#str}}plagscan, local_nexcontest{{/str}}
+                    </button>
+                    <button type="button" class="ll-btn ll-btn--ghost" data-action="refresh">
+                        {{#str}}plagrefresh, local_nexcontest{{/str}}
+                    </button>
+                </div>
+
+                <p class="nxc-plag__status" data-region="scan-status" hidden></p>
+
+                <div class="nxc-plag__layout">
+                    <div class="nxc-plag__list" data-region="match-list" aria-live="polite"></div>
+
+                    <aside class="nxc-plag__log">
+                        <h3 class="nxc-plag__logtitle">{{#str}}plagmodlog, local_nexcontest{{/str}}</h3>
+                        <div data-region="mod-log"></div>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="nxc-plag-modal" data-region="review-modal" hidden>
+        <div class="nxc-plag-modal__backdrop" data-action="close-review"></div>
+        <div class="nxc-plag-modal__panel" role="dialog" aria-modal="true" aria-labelledby="nxc-plag-review-title">
+            <header class="nxc-plag-modal__head">
+                <h3 id="nxc-plag-review-title" data-region="review-title">{{#str}}plagsidebyside, local_nexcontest{{/str}}</h3>
+                <button type="button" class="ll-btn ll-btn--ghost" data-action="close-review">×</button>
+            </header>
+            <div class="nxc-plag-modal__meta" data-region="review-meta"></div>
+            <div class="nxc-plag-compare" data-region="review-compare">
+                <div class="nxc-plag-pane" data-region="pane-a"></div>
+                <div class="nxc-plag-pane" data-region="pane-b"></div>
+            </div>
+            <footer class="nxc-plag-modal__foot" data-region="review-actions"></footer>
+        </div>
+    </div>
+</div>

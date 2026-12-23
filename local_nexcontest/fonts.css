@@ -1,0 +1,5 @@
+/* Local font hooks — mirrors other Nex apps. */
+.path-local-nexcontest {
+    --nxc-font: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --nxc-mono: "IBM Plex Mono", ui-monospace, monospace;
+}

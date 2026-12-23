@@ -1,0 +1,22 @@
+{{!
+    @template local_nexcontest/header
+}}
+<section class="nxc-header">
+    <div class="nxc-header__banner">
+        <div class="nxc-header__content">
+            <span class="nxc-header__cat">{{eyebrow}}</span>
+            <h1 class="nxc-header__title">{{title}}</h1>
+            <p class="nxc-header__sub">{{subtitle}}</p>
+        </div>
+    </div>
+    {{#hasstats}}
+    <div class="nxc-header__stats">
+        {{#stats}}
+        <div class="nxc-hstat">
+            <strong class="nxc-hstat__value">{{value}}</strong>
+            <span class="nxc-hstat__label">{{label}}</span>
+        </div>
+        {{/stats}}
+    </div>
+    {{/hasstats}}
+</section>

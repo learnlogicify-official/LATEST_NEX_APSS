@@ -1,0 +1,270 @@
+{{!
+    @template local_nexcontest/manage_edit
+}}
+<div class="ll-app ll-list-page ll-app--bleed nxc-app ll-manage ll-manage--modern ll-manage--edit nxc-manage"
+     data-region="nxc-manage-edit"
+     data-contestid="{{id}}"
+     data-attached="{{attachedjson}}">
+    {{> local_learnlogic/header }}
+    {{> local_nexcontest/manage_nav }}
+
+    <div class="ll-layout ll-layout--full">
+        <div class="ll-layout__main">
+            <section class="ll-panel ll-manage-edit-panel">
+                <header class="ll-manage-edit__toolbar">
+                    <div class="ll-manage-edit__toolbar-main">
+                        <a class="ll-back ll-back--inline" href="{{{listurl}}}">← {{#str}}manage_back, local_nexcontest{{/str}}</a>
+                        <h2 class="ll-manage-edit__title">{{title}}</h2>
+                        <p class="ll-manage-edit__sub">{{subtitle}}</p>
+                    </div>
+                    {{#id}}
+                    <div class="ll-manage-edit__toolbar-actions">
+                        <a class="ll-btn ll-btn--ghost" href="{{{plagurl}}}">{{#str}}plagiarismreview, local_nexcontest{{/str}}</a>
+                        <a class="ll-btn ll-btn--secondary" href="{{{contesturl}}}">{{#str}}opencontest, local_nexcontest{{/str}}</a>
+                    </div>
+                    {{/id}}
+                </header>
+
+                {{#haserror}}
+                <div class="ll-manage-alert ll-manage-alert--error">{{error}}</div>
+                {{/haserror}}
+
+                <form method="post" action="{{{actionurl}}}" class="ll-manage-form-shell nxc-edit-form" data-region="contest-form">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}"/>
+                    <input type="hidden" name="action" value="save"/>
+                    <input type="hidden" name="id" value="{{id}}"/>
+                    <div data-region="selected-ids"></div>
+
+                    <div class="nxc-edit-section">
+                        <h3 class="nxc-edit-section__title">{{#str}}sectionbasics, local_nexcontest{{/str}}</h3>
+                        <div class="nxc-edit-grid">
+                            <label class="nxc-edit-field nxc-edit-field--wide">
+                                <span>{{#str}}contestname, local_nexcontest{{/str}}</span>
+                                <input class="ll-input" type="text" name="name" required value="{{name}}"/>
+                            </label>
+                            <label class="nxc-edit-field">
+                                <span>{{#str}}contestslug, local_nexcontest{{/str}}</span>
+                                <input class="ll-input" type="text" name="slug" value="{{slug}}" placeholder="auto"/>
+                            </label>
+                            <label class="nxc-edit-field">
+                                <span>{{#str}}contestformat, local_nexcontest{{/str}}</span>
+                                <select class="ll-input" name="format" data-action="toggle-format">
+                                    <option value="flat_icpc" {{#isflat}}selected{{/isflat}}>{{#str}}format_flat, local_nexcontest{{/str}}</option>
+                                    <option value="stage_round" {{#isstage}}selected{{/isstage}}>{{#str}}format_stage, local_nexcontest{{/str}}</option>
+                                </select>
+                            </label>
+                            <label class="nxc-edit-field">
+                                <span>{{#str}}visibility, local_nexcontest{{/str}}</span>
+                                <select class="ll-input" name="visibility">
+                                    <option value="public" {{#ispublic}}selected{{/ispublic}}>{{#str}}visibilitypublic, local_nexcontest{{/str}}</option>
+                                    <option value="private" {{^ispublic}}selected{{/ispublic}}>{{#str}}visibilityprivate, local_nexcontest{{/str}}</option>
+                                </select>
+                            </label>
+                            <label class="nxc-edit-field">
+                                <span>{{#str}}statuslabel, local_nexcontest{{/str}}</span>
+                                <select class="ll-input" name="status">
+                                    <option value="draft" {{#isdraft}}selected{{/isdraft}}>{{#str}}draft, local_nexcontest{{/str}}</option>
+                                    <option value="published" {{#ispublished}}selected{{/ispublished}}>{{#str}}published, local_nexcontest{{/str}}</option>
+                                    <option value="cancelled">{{#str}}cancelled, local_nexcontest{{/str}}</option>
+                                </select>
+                            </label>
+                            <label class="nxc-edit-field nxc-edit-field--wide">
+                                <span>{{#str}}contestsummary, local_nexcontest{{/str}}</span>
+                                <textarea class="ll-input" name="summary" rows="3">{{summary}}</textarea>
+                            </label>
+                            <label class="nxc-edit-field nxc-edit-field--wide">
+                                <span>{{#str}}contestrules, local_nexcontest{{/str}}</span>
+                                <textarea class="ll-input" name="ruleshtml" rows="4">{{ruleshtml}}</textarea>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="nxc-edit-section">
+                        <h3 class="nxc-edit-section__title">{{#str}}sectionschedule, local_nexcontest{{/str}}</h3>
+                        <div class="nxc-edit-grid">
+                            <label class="nxc-edit-field">
+                                <span>{{#str}}timestart, local_nexcontest{{/str}}</span>
+                                <input class="ll-input" type="datetime-local" name="timestart_local" value="{{timestart_local}}"/>
+                            </label>
+                            <label class="nxc-edit-field">
+                                <span>{{#str}}timeend, local_nexcontest{{/str}}</span>
+                                <input class="ll-input" type="datetime-local" name="timeend_local" value="{{timeend_local}}"/>
+                            </label>
+                            <label class="nxc-edit-field">
+                                <span>{{#str}}freezeseconds, local_nexcontest{{/str}}</span>
+                                <input class="ll-input" type="number" name="freezeseconds" value="{{freezeseconds}}" min="0"/>
+                            </label>
+                            <label class="nxc-edit-field">
+                                <span>{{#str}}penaltyminutes, local_nexcontest{{/str}}</span>
+                                <input class="ll-input" type="number" name="penaltyminutes" value="{{penaltyminutes}}" min="0"/>
+                            </label>
+                            <label class="nxc-edit-field nxc-edit-field--check">
+                                <span class="nxc-edit-check">
+                                    <input type="checkbox" name="shieldenabled" value="1" {{#shieldenabled}}checked{{/shieldenabled}}/>
+                                    {{#str}}shieldenabled, local_nexcontest{{/str}}
+                                </span>
+                            </label>
+                            <label class="nxc-edit-field nxc-edit-field--check nxc-edit-field--wide">
+                                <span class="nxc-edit-check">
+                                    <input type="checkbox" name="blockclipboard" value="1" {{#blockclipboard}}checked{{/blockclipboard}}/>
+                                    {{#str}}blockclipboard, local_nexcontest{{/str}}
+                                </span>
+                                <span class="nxc-edit-field__hint">{{#str}}blockclipboard_help, local_nexcontest{{/str}}</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="nxc-edit-section" data-region="stage-section">
+                        <div class="nxc-edit-section__head">
+                            <div>
+                                <h3 class="nxc-edit-section__title">{{#str}}sectionstages, local_nexcontest{{/str}}</h3>
+                                <p class="nxc-edit-section__hint" data-region="stage-hint-path">{{#str}}stagepathhint, local_nexcontest{{/str}}</p>
+                                <p class="nxc-edit-section__hint" data-region="stage-hint-flat" hidden>{{#str}}stagepathflatnote, local_nexcontest{{/str}}</p>
+                            </div>
+                            <button type="button" class="ll-btn ll-btn--secondary" data-action="add-stage"
+                                    data-region="add-stage-btn">{{#str}}addstage, local_nexcontest{{/str}}</button>
+                        </div>
+                        <p class="nxc-edit-section__hint">{{#str}}unlockcounthint, local_nexcontest{{/str}}</p>
+                        <div class="nxc-stage-list" data-region="stage-list">
+                            {{#stages}}
+                            <div class="nxc-stage-row" data-region="stage-row" data-stageid="{{id}}">
+                                <label class="nxc-stage-row__field">
+                                    <span>{{#str}}stageno, local_nexcontest{{/str}}</span>
+                                    <input type="number" class="ll-input" name="stageno[]" value="{{stageno}}" min="1" required/>
+                                </label>
+                                <label class="nxc-stage-row__field nxc-stage-row__field--grow">
+                                    <span>{{#str}}stagename, local_nexcontest{{/str}}</span>
+                                    <input type="text" class="ll-input" name="stagename[]" value="{{name}}" required/>
+                                </label>
+                                <label class="nxc-stage-row__field">
+                                    <span>{{#str}}unlockcount, local_nexcontest{{/str}}</span>
+                                    <input type="number" class="ll-input" name="unlockcount[]" value="{{unlockcount}}" min="0"/>
+                                </label>
+                                <button type="button" class="ll-btn ll-btn--ghost nxc-stage-row__remove"
+                                        data-action="remove-stage" title="{{#str}}removestage, local_nexcontest{{/str}}">×</button>
+                            </div>
+                            {{/stages}}
+                        </div>
+                        <template data-region="stage-row-template">
+                            <div class="nxc-stage-row" data-region="stage-row" data-stageid="0">
+                                <label class="nxc-stage-row__field">
+                                    <span>{{#str}}stageno, local_nexcontest{{/str}}</span>
+                                    <input type="number" class="ll-input" name="stageno[]" value="1" min="1" required/>
+                                </label>
+                                <label class="nxc-stage-row__field nxc-stage-row__field--grow">
+                                    <span>{{#str}}stagename, local_nexcontest{{/str}}</span>
+                                    <input type="text" class="ll-input" name="stagename[]" value="" required/>
+                                </label>
+                                <label class="nxc-stage-row__field">
+                                    <span>{{#str}}unlockcount, local_nexcontest{{/str}}</span>
+                                    <input type="number" class="ll-input" name="unlockcount[]" value="1" min="0"/>
+                                </label>
+                                <button type="button" class="ll-btn ll-btn--ghost nxc-stage-row__remove"
+                                        data-action="remove-stage" title="{{#str}}removestage, local_nexcontest{{/str}}">×</button>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="nxc-edit-section">
+                        <h3 class="nxc-edit-section__title">{{#str}}sectionproblems, local_nexcontest{{/str}}</h3>
+                        <p class="nxc-edit-section__hint">{{#str}}searchpracticehint, local_nexcontest{{/str}}</p>
+
+                        <div class="nxc-picker" data-region="problem-picker">
+                            <div class="nxc-picker__toolbar">
+                                <label class="nxc-picker__search">
+                                    <span class="ll-ico ll-ico--search" aria-hidden="true"></span>
+                                    <input type="search" class="ll-input" data-action="picker-search"
+                                           placeholder="{{#str}}searchpractice, local_nexcontest{{/str}}" autocomplete="off"/>
+                                </label>
+                                <div class="nxc-picker__filters">
+                                    <label class="nxc-picker__filter">
+                                        <span>{{#str}}filterbank, local_nexcontest{{/str}}</span>
+                                        <select class="ll-input" data-action="picker-category" data-region="picker-category">
+                                            <option value="0">{{#str}}filterbankany, local_nexcontest{{/str}}</option>
+                                            <option value="-1">{{#str}}filterbanknone, local_nexcontest{{/str}}</option>
+                                        </select>
+                                    </label>
+                                    <label class="nxc-picker__filter">
+                                        <span>{{#str}}filterattached, local_nexcontest{{/str}}</span>
+                                        <select class="ll-input" data-action="picker-attached" data-region="picker-attached">
+                                            <option value="notin" selected>{{#str}}filterattachednotin, local_nexcontest{{/str}}</option>
+                                            <option value="notinany">{{#str}}filterattachednotinany, local_nexcontest{{/str}}</option>
+                                            <option value="in">{{#str}}filterattachedin, local_nexcontest{{/str}}</option>
+                                            <option value="any">{{#str}}filterattachedany, local_nexcontest{{/str}}</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <div class="nxc-picker__diffs" role="group" aria-label="{{#str}}diffany, local_nexcontest{{/str}}">
+                                    <button type="button" class="ll-chip is-active" data-action="picker-diff" data-diff="">{{#str}}diffany, local_nexcontest{{/str}}</button>
+                                    <button type="button" class="ll-chip" data-action="picker-diff" data-diff="easy">Easy</button>
+                                    <button type="button" class="ll-chip" data-action="picker-diff" data-diff="medium">Medium</button>
+                                    <button type="button" class="ll-chip" data-action="picker-diff" data-diff="hard">Hard</button>
+                                    <button type="button" class="ll-chip" data-action="picker-diff" data-diff="veryhard">Very hard</button>
+                                </div>
+                            </div>
+                            <div class="nxc-picker__attachbar">
+                                <label class="nxc-picker__stage">
+                                    <span>{{#str}}attachtostage, local_nexcontest{{/str}}</span>
+                                    <select class="ll-input" name="attach_stageid" data-region="attach-stage">
+                                        {{#stageoptions}}
+                                        <option value="{{id}}" data-stageno="{{stageno}}">{{label}}</option>
+                                        {{/stageoptions}}
+                                        {{^stageoptions}}
+                                        <option value="0" data-stageno="1">Stage 1</option>
+                                        {{/stageoptions}}
+                                    </select>
+                                    <input type="hidden" name="attach_stageno" value="1" data-region="attach-stageno"/>
+                                </label>
+                                <span class="nxc-picker__selected" data-region="selected-count"></span>
+                                <button type="button" class="ll-btn ll-btn--secondary" data-action="clear-selection" hidden>
+                                    Clear
+                                </button>
+                            </div>
+                            <div class="nxc-picker__results" data-region="picker-results">
+                                <p class="ll-empty">{{#str}}searchpractice, local_nexcontest{{/str}}</p>
+                            </div>
+                        </div>
+
+                        <details class="nxc-picker__advanced">
+                            <summary>{{#str}}problemidlist, local_nexcontest{{/str}}</summary>
+                            <p class="nxc-edit-section__hint">{{#str}}problemidlisthint, local_nexcontest{{/str}}</p>
+                            <textarea class="ll-input" name="problemidlist" rows="2" placeholder="12, 45, 90"></textarea>
+                        </details>
+                    </div>
+
+                    <div class="nxc-edit-actions">
+                        <button type="submit" class="ll-btn ll-btn--primary">{{#str}}savecontest, local_nexcontest{{/str}}</button>
+                        <a class="ll-btn ll-btn--ghost" href="{{{listurl}}}">{{#str}}manage_back, local_nexcontest{{/str}}</a>
+                    </div>
+                </form>
+
+                <div class="nxc-edit-section nxc-edit-section--attached">
+                    <h3 class="nxc-edit-section__title">{{#str}}attachedproblems, local_nexcontest{{/str}}{{#hasproblems}} ({{problemcount}}){{/hasproblems}}</h3>
+                    {{^hasproblems}}
+                    <p class="ll-empty">{{#str}}noproblemsattached, local_nexcontest{{/str}}</p>
+                    {{/hasproblems}}
+                    {{#hasproblems}}
+                    <div class="nxc-attached-list">
+                        {{#problems}}
+                        <div class="nxc-attached-row">
+                            <span class="nxc-attached-row__letter">{{codeletter}}</span>
+                            <span class="nxc-attached-row__name">{{name}}</span>
+                            <span class="nxc-hub-row__diff nxc-hub-row__diff--{{difficulty}}">{{difficulty}}</span>
+                            <span class="nxc-attached-row__pts">{{points}} {{#str}}ptsabbrev, local_nexcontest{{/str}}</span>
+                            <span class="nxc-attached-row__meta">stage {{stageno}}</span>
+                            <form method="post" action="{{{actionurl}}}" class="nxc-attached-row__remove">
+                                <input type="hidden" name="sesskey" value="{{sesskey}}"/>
+                                <input type="hidden" name="action" value="removeproblem"/>
+                                <input type="hidden" name="id" value="{{contestid}}"/>
+                                <input type="hidden" name="cpid" value="{{mapid}}"/>
+                                <button type="submit" class="ll-btn ll-btn--ghost">{{#str}}remove, local_nexcontest{{/str}}</button>
+                            </form>
+                        </div>
+                        {{/problems}}
+                    </div>
+                    {{/hasproblems}}
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

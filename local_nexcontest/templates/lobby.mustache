@@ -1,0 +1,59 @@
+{{!
+    @template local_nexcontest/lobby
+}}
+<div class="ll-app ll-list-page ll-app--bleed nxc-app nxc-lobby" data-region="nxc-lobby">
+    {{> local_learnlogic/header }}
+
+    <nav class="ll-topnav" aria-label="NexContest">
+        <a class="ll-topnav__item{{#navlobby}} is-active{{/navlobby}}" href="{{{lobbyurl}}}">
+            <span class="ll-ico ll-ico--trophy" aria-hidden="true"></span>
+            {{#str}}lobby, local_nexcontest{{/str}}
+        </a>
+        {{#canmanage}}
+            <a class="ll-topnav__item ll-topnav__item--right{{#navmanage}} is-active{{/navmanage}}" href="{{{manageurl}}}">
+                {{#str}}manage, local_nexcontest{{/str}}
+            </a>
+        {{/canmanage}}
+    </nav>
+
+    <div class="ll-layout ll-layout--full">
+        <div class="ll-layout__main">
+            <section class="ll-panel">
+                <header class="ll-panel__head">
+                    <h2 class="ll-panel__title">
+                        <span class="ll-ico ll-ico--trophy ll-ico--lg" aria-hidden="true"></span>
+                        {{#str}}lobby, local_nexcontest{{/str}}
+                    </h2>
+                </header>
+
+                <div class="ll-statustabs nxc-lobby__tabs" data-region="lobby-tabs" role="tablist"
+                     aria-label="{{#str}}lobby, local_nexcontest{{/str}}">
+                    <button type="button" class="ll-statustab ll-statustab--live is-active" data-tab="live" role="tab"
+                            aria-selected="true">
+                        {{#str}}live, local_nexcontest{{/str}}
+                    </button>
+                    <button type="button" class="ll-statustab ll-statustab--upcoming" data-tab="upcoming" role="tab"
+                            aria-selected="false">
+                        {{#str}}upcoming, local_nexcontest{{/str}}
+                    </button>
+                    <button type="button" class="ll-statustab ll-statustab--past" data-tab="past" role="tab"
+                            aria-selected="false">
+                        {{#str}}past, local_nexcontest{{/str}}
+                    </button>
+                    <button type="button" class="ll-statustab" data-tab="all" role="tab" aria-selected="false">
+                        {{#str}}allcontests, local_nexcontest{{/str}}
+                    </button>
+                </div>
+            </section>
+
+            <section class="ll-results nxc-lobby__results">
+                <div class="ll-results__bar">
+                    <h2 class="ll-results__title" data-region="found-count">{{#str}}loading, local_nexcontest{{/str}}</h2>
+                </div>
+                <div class="ll-grid" data-region="contest-list">
+                    <p class="ll-empty">{{#str}}loading, local_nexcontest{{/str}}</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+{{!
+    @template local_nexcourse/header
+    NexCourse banner — same language as NexDashboard welcome (stats as rings inside).
+}}
+<section class="nxc-header" data-region="nxc-header">
+    <div class="nxc-header__banner">
+        <div class="nxc-header__rays" aria-hidden="true"></div>
+        <div class="nxc-header__inner">
+            <div class="nxc-header__copy">
+                <span class="nxc-header__cat">{{eyebrow}}</span>
+                <h1 class="nxc-header__title">{{title}}</h1>
+                <p class="nxc-header__sub">{{subtitle}}</p>
+            </div>
+            {{#hasstats}}
+                <div class="nxc-header__rings" data-region="header-stats">
+                    {{#stats}}
+                        <div class="nxc-wring nxc-wring--{{key}}">
+                            <div class="nxc-wring__dial" data-region="ring-{{key}}" data-pct="{{pct}}">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <circle class="nxc-wring__track" cx="50" cy="50" r="42"></circle>
+                                    <circle class="nxc-wring__prog" cx="50" cy="50" r="42"
+                                            style="stroke-dasharray: {{dash}} 264;"></circle>
+                                </svg>
+                                <strong class="nxc-wring__value" data-header-stat="{{key}}">{{value}}</strong>
+                            </div>
+                            <span class="nxc-wring__label">{{label}}</span>
+                        </div>
+                    {{/stats}}
+                </div>
+            {{/hasstats}}
+        </div>
+    </div>
+</section>

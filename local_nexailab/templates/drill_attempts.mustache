@@ -1,0 +1,19 @@
+{{!
+    @template local_nexailab/drill_attempts
+}}
+<div class="nxa-panel" data-region="nxa-attempts">
+    <h3 class="nxa-panel__title">{{#str}}yourattempts, local_nexailab{{/str}}</h3>
+    {{#hasattempts}}
+    <ul class="nxa-attempts">
+        {{#attempts}}
+        <li>
+            <span>{{date}}</span>
+            <span class="nxa-pill {{#passed}}nxa-pill--ok{{/passed}}{{^passed}}nxa-pill--warn{{/passed}}">{{score}}%</span>
+        </li>
+        {{/attempts}}
+    </ul>
+    {{/hasattempts}}
+    {{^hasattempts}}
+    <p class="nxa-panel__hint">{{#str}}noattemptsyet, local_nexailab{{/str}}</p>
+    {{/hasattempts}}
+</div>

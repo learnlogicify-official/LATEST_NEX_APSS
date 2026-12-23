@@ -1,0 +1,37 @@
+{{!
+    @template local_nexreports/shell
+    Shared chrome: Overview-style hero banner + tab navigation.
+}}
+<header class="nxr-hero">
+    <div class="nxr-hero__veil" aria-hidden="true"></div>
+    <div class="nxr-hero__inner">
+        <div class="nxr-hero__copy">
+            <p class="nxr-hero__eyebrow">{{#str}}pluginname, local_nexreports{{/str}}</p>
+            <h1 class="nxr-hero__title">{{#scopetitle}}{{scopetitle}}{{/scopetitle}}{{^scopetitle}}{{pluginname}}{{/scopetitle}}</h1>
+            {{#scopesubtitle}}
+            <p class="nxr-hero__sub">{{scopesubtitle}}</p>
+            {{/scopesubtitle}}
+        </div>
+        {{#showperiod}}
+        <div class="nxr-period nxr-period--hero" role="group" aria-label="{{#str}}period, local_nexreports{{/str}}">
+            <button type="button" class="nxr-period__btn{{#period7}} is-active{{/period7}}" data-days="7">
+                {{#str}}period7, local_nexreports{{/str}}
+            </button>
+            <button type="button" class="nxr-period__btn{{#period30}} is-active{{/period30}}" data-days="30">
+                {{#str}}period30, local_nexreports{{/str}}
+            </button>
+        </div>
+        {{/showperiod}}
+    </div>
+</header>
+
+<nav class="nxr-tabs nxr-tabs--bleed" aria-label="{{pluginname}}">
+    {{#tabs}}
+        {{#enabled}}
+        <a class="nxr-tabs__item{{#active}} is-active{{/active}}" href="{{url}}">{{label}}</a>
+        {{/enabled}}
+        {{^enabled}}
+        <span class="nxr-tabs__item is-disabled" title="{{#str}}comingsoon, local_nexreports{{/str}}">{{label}}</span>
+        {{/enabled}}
+    {{/tabs}}
+</nav>

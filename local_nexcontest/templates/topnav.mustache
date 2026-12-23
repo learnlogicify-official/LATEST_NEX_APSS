@@ -1,0 +1,13 @@
+{{!
+    @template local_nexcontest/topnav
+}}
+<nav class="nxc-topnav" aria-label="NexContest">
+    <a class="nxc-topnav__item{{#navlobby}} is-active{{/navlobby}}" href="{{{lobbyurl}}}">
+        {{#str}}lobby, local_nexcontest{{/str}}
+    </a>
+    {{#canmanage}}
+    <a class="nxc-topnav__item{{#navmanage}} is-active{{/navmanage}}" href="{{{manageurl}}}">
+        {{#str}}manage, local_nexcontest{{/str}}
+    </a>
+    {{/canmanage}}
+</nav>

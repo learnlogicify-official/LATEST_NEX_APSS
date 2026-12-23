@@ -1,0 +1,211 @@
+{{!
+    @template local_learnlogic/problem
+
+    HackerRank-style IDE: dark header, vertical rail, statement | editor + run/submit footer.
+}}
+<div class="ll-np" data-region="ll-ide" data-problemid="{{problemid}}">
+    <div class="ll-np__toasts" data-region="toasts" aria-live="polite" aria-atomic="true"></div>
+
+    <header class="ll-np__topbar">
+        <div class="ll-np__topbar-left">
+            <a class="ll-np__logo{{#logoinvert}} is-invert{{/logoinvert}}" href="{{{listurl}}}" data-action="go-list" title="{{#str}}pluginname, local_learnlogic{{/str}}">
+                {{#logourl}}
+                    <img src="{{{logourl}}}" alt="LearnLogicify">
+                {{/logourl}}
+                {{^logourl}}
+                    <span class="ll-np__logo-text">LearnLogicify</span>
+                {{/logourl}}
+            </a>
+            <a class="ll-np__back" href="{{{listurl}}}" data-action="go-list" title="{{#str}}back, local_learnlogic{{/str}}" aria-label="{{#str}}back, local_learnlogic{{/str}}">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10.2 3.2 5.4 8l4.8 4.8"/>
+                </svg>
+            </a>
+            <div class="ll-np__topmeta">
+                <h1 class="ll-np__top-title" data-region="top-title">…</h1>
+                <div class="ll-np__top-stats" data-region="top-meta"></div>
+            </div>
+        </div>
+        <div class="ll-np__topbar-right">
+            <button type="button" class="ll-np__fsbtn" data-action="focus-page" aria-pressed="false">
+                <svg class="ll-np__fs-enter" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M3 6.2V3h3.2M13 6.2V3h-3.2M3 9.8V13h3.2M13 9.8V13h-3.2"/>
+                </svg>
+                <svg class="ll-np__fs-exit" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" hidden>
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M6.2 3v3.2H3M9.8 3v3.2H13M6.2 13V9.8H3M9.8 13V9.8H13"/>
+                </svg>
+                <span data-region="fs-label">{{#str}}fullscreen, local_learnlogic{{/str}}</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="ll-np__body">
+        <nav class="ll-np__rail" data-region="rail" aria-label="{{#str}}pluginname, local_learnlogic{{/str}}">
+            <button type="button" class="ll-np__railbtn is-active" data-left="desc">
+                <span>{{#str}}problem, local_learnlogic{{/str}}</span>
+            </button>
+            <button type="button" class="ll-np__railbtn" data-left="subs">
+                <span>{{#str}}submissions, local_learnlogic{{/str}}</span>
+            </button>
+            <button type="button" class="ll-np__railbtn" data-left="discussion">
+                <span>{{#str}}discussions, local_learnlogic{{/str}}</span>
+            </button>
+            <button type="button" class="ll-np__railbtn" data-left="solution">
+                <span>{{#str}}editorial, local_learnlogic{{/str}}</span>
+            </button>
+        </nav>
+
+        <aside class="ll-np__sidebar" data-region="sidebar" hidden>
+            <div class="ll-np__sidebar-head">
+                <div>
+                    <div class="ll-np__sidebar-title">{{#str}}codingproblems, local_learnlogic{{/str}}</div>
+                    <div class="ll-np__sidebar-sub" data-region="sidebar-count">—</div>
+                </div>
+            </div>
+            <div class="ll-np__sidebar-filters">
+                <input type="search" class="ll-np__search" data-region="sidebar-search"
+                       placeholder="{{#str}}searchproblems, local_learnlogic{{/str}}" />
+                <div class="ll-np__diff-filters" data-region="sidebar-diffs">
+                    <button type="button" class="ll-np__diffchip is-active" data-diff="">{{#str}}all, local_learnlogic{{/str}}</button>
+                    <button type="button" class="ll-np__diffchip" data-diff="easy">{{#str}}easy, local_learnlogic{{/str}}</button>
+                    <button type="button" class="ll-np__diffchip" data-diff="medium">{{#str}}medium, local_learnlogic{{/str}}</button>
+                    <button type="button" class="ll-np__diffchip" data-diff="hard">{{#str}}hard, local_learnlogic{{/str}}</button>
+                </div>
+            </div>
+            <div class="ll-np__sidebar-list" data-region="sidebar-list"></div>
+        </aside>
+
+        <div class="ll-np__workspace" data-region="split">
+            <section class="ll-np__pane ll-np__pane--desc" data-region="left-pane">
+                <div class="ll-np__scroll" data-region="desc">
+                    <div class="ll-np__statement" data-region="statement"></div>
+                    <div class="ll-np__examples" data-region="examples"></div>
+                </div>
+
+                <div class="ll-np__scroll" data-region="solution" hidden></div>
+                <div class="ll-np__scroll" data-region="subs" hidden></div>
+                <div class="ll-np__scroll" data-region="discussion" hidden></div>
+            </section>
+
+            <div class="ll-np__vresizer" data-action="resize-col" role="separator" aria-orientation="vertical" tabindex="0">
+                <span class="ll-np__grip" aria-hidden="true"></span>
+            </div>
+
+            <section class="ll-np__pane ll-np__pane--editor" data-region="right-pane">
+                <div class="ll-np__editor-head">
+                    <div class="ll-np__nex-brand" aria-label="{{#str}}nexeditor, local_learnlogic{{/str}}">
+                        <span class="ll-np__nex-mark" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" width="14" height="14" focusable="false">
+                                <path fill="currentColor" d="M4.2 3.2h3.1l5.4 9.2V3.2H16v13.6h-3.1L7.5 7.6v9.2H4.2V3.2z"/>
+                            </svg>
+                        </span>
+                        <span class="ll-np__nex-name">{{#str}}nexeditor, local_learnlogic{{/str}}</span>
+                    </div>
+                    <div class="ll-np__editor-tools">
+                        <label class="ll-np__langwrap ll-np__langwrap--editor">
+                            <span class="ll-np__lang-label">{{#str}}language, local_learnlogic{{/str}}</span>
+                            <select class="ll-np__lang" data-region="language"></select>
+                        </label>
+                        <button type="button" class="ll-np__iconlink" data-action="reset-code" title="{{#str}}resetcode, local_learnlogic{{/str}}">
+                            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                                <path fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" d="M3.4 8A4.6 4.6 0 1 0 8 3.4"/>
+                                <path fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" d="M3.4 3.4v3.1H6.5"/>
+                            </svg>
+                        </button>
+                        <div class="ll-np__morewrap ll-np__morewrap--editor">
+                            <button type="button" class="ll-np__iconlink" data-action="editor-more" title="{{#str}}editorsettings, local_learnlogic{{/str}}" aria-expanded="false">
+                                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                                    <circle cx="8" cy="3.2" r="1.25" fill="currentColor"/>
+                                    <circle cx="8" cy="8" r="1.25" fill="currentColor"/>
+                                    <circle cx="8" cy="12.8" r="1.25" fill="currentColor"/>
+                                </svg>
+                            </button>
+                            <div class="ll-np__settings" data-region="editor-settings" hidden>
+                                <div class="ll-np__settings-row">
+                                    <span>{{#str}}editortheme, local_learnlogic{{/str}}</span>
+                                    <div class="ll-np__pills" data-region="theme-pills">
+                                        <button type="button" class="ll-np__pill" data-theme-set="light">{{#str}}editorlight, local_learnlogic{{/str}}</button>
+                                        <button type="button" class="ll-np__pill" data-theme-set="dark">{{#str}}editordark, local_learnlogic{{/str}}</button>
+                                    </div>
+                                </div>
+                                <div class="ll-np__settings-row">
+                                    <span>{{#str}}tabspaces, local_learnlogic{{/str}}</span>
+                                    <div class="ll-np__pills">
+                                        <button type="button" class="ll-np__pill" data-tab="2">2</button>
+                                        <button type="button" class="ll-np__pill is-on" data-tab="4">4</button>
+                                        <button type="button" class="ll-np__pill" data-tab="8">8</button>
+                                    </div>
+                                </div>
+                                <div class="ll-np__settings-row">
+                                    <span>{{#str}}autocomplete, local_learnlogic{{/str}}</span>
+                                    <div class="ll-np__pills">
+                                        <button type="button" class="ll-np__pill is-on" data-ac="1">{{#str}}enable, local_learnlogic{{/str}}</button>
+                                        <button type="button" class="ll-np__pill" data-ac="0">{{#str}}disable, local_learnlogic{{/str}}</button>
+                                    </div>
+                                </div>
+                                <div class="ll-np__settings-row">
+                                    <span>{{#str}}wordwrap, local_learnlogic{{/str}}</span>
+                                    <div class="ll-np__pills">
+                                        <button type="button" class="ll-np__pill" data-wrap="1">{{#str}}enable, local_learnlogic{{/str}}</button>
+                                        <button type="button" class="ll-np__pill is-on" data-wrap="0">{{#str}}disable, local_learnlogic{{/str}}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ll-np__editor-stack" data-region="editor-stack">
+                    <div class="ll-np__ace-stage" data-region="editor-stage">
+                        <textarea id="ll-ide-editor" class="ll-np__textarea" data-region="editor" spellcheck="false"></textarea>
+                        <div class="ll-np__ace" data-region="ace" hidden></div>
+                    </div>
+                </div>
+
+                <div class="ll-np__hresizer" data-action="resize-row" role="separator" aria-orientation="horizontal" tabindex="0" hidden>
+                    <span class="ll-np__grip ll-np__grip--h" aria-hidden="true"></span>
+                </div>
+
+                <div class="ll-np__custom" data-region="custom-panel" hidden>
+                    <div class="ll-np__custom-label">{{#str}}custominput, local_learnlogic{{/str}}</div>
+                    <textarea class="ll-np__custom-input" data-region="custom-stdin" rows="6" placeholder="{{#str}}custominputhint, local_learnlogic{{/str}}"></textarea>
+                    <input type="hidden" data-region="custom-expected" value="" />
+                </div>
+
+                <div class="ll-np__console" data-region="console" hidden>
+                    <div class="ll-np__console-bar">
+                        <span data-region="console-title">{{#str}}output, local_learnlogic{{/str}}</span>
+                        <button type="button" class="ll-np__iconlink" data-action="close-console" aria-label="Close">×</button>
+                    </div>
+                    <div class="ll-np__console-body">
+                        <div class="ll-np__loader" data-region="console-loader" hidden>
+                            <div class="ll-np__spinner" aria-hidden="true"></div>
+                            <div class="ll-np__loader-text" data-region="console-loader-text">{{#str}}running, local_learnlogic{{/str}}</div>
+                        </div>
+                        <div data-region="results"></div>
+                    </div>
+                </div>
+
+                <footer class="ll-np__runbar">
+                    <div class="ll-np__runbar-left">
+                        <label class="ll-np__check">
+                            <input type="checkbox" data-region="custom-toggle" />
+                            <span>{{#str}}custominput, local_learnlogic{{/str}}</span>
+                        </label>
+                    </div>
+                    <div class="ll-np__runbar-right">
+                        <span class="ll-np__cursor" data-region="cursor">Line: 1 Col: 1</span>
+                        <div class="ll-np__runbtns">
+                            <button type="button" class="ll-np__btn ll-np__btn--run" data-action="run">
+                                <span data-region="run-label">{{#str}}runcode, local_learnlogic{{/str}}</span>
+                            </button>
+                            <button type="button" class="ll-np__btn ll-np__btn--submit" data-action="submit">
+                                <span data-region="submit-label">{{#str}}submitcode, local_learnlogic{{/str}}</span>
+                            </button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </div>
+    </div>
+</div>

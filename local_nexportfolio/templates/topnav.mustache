@@ -1,0 +1,18 @@
+{{!
+    @template local_nexportfolio/topnav
+
+    Shared NexPortfolio top navigation.
+}}
+<nav class="nxf-topnav" aria-label="NexPortfolio">
+    <a class="nxf-topnav__item {{#issolving}}is-active{{/issolving}}" href="{{{solvingurl}}}">
+        {{#str}}problemsolvingstats, local_nexportfolio{{/str}}
+    </a>
+    <a class="nxf-topnav__item {{#isdev}}is-active{{/isdev}}" href="{{{devurl}}}">
+        {{#str}}developmentstats, local_nexportfolio{{/str}}
+    </a>
+    {{#canmanage}}
+        <a class="nxf-topnav__item {{#isconnect}}is-active{{/isconnect}}" href="{{{connecturl}}}">
+            {{#str}}connect, local_nexportfolio{{/str}}
+        </a>
+    {{/canmanage}}
+</nav>

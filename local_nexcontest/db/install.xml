@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/nexcontest/db" VERSION="20260925" COMMENT="XMLDB for local_nexcontest"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd">
+  <TABLES>
+    <TABLE NAME="local_nexcontest_contest" COMMENT="Contest definitions">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="slug" TYPE="char" LENGTH="100" NOTNULL="true"/>
+        <FIELD NAME="summary" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="ruleshtml" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="format" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="flat_icpc"/>
+        <FIELD NAME="visibility" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="public"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="draft"/>
+        <FIELD NAME="timestart" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timeend" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="freezeseconds" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="penaltyminutes" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="20"/>
+        <FIELD NAME="shieldenabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="blockclipboard" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"
+               COMMENT="Disable copy/paste/right-click/drag on contest workspace"/>
+        <FIELD NAME="createdby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="slug_uix" UNIQUE="true" FIELDS="slug"/>
+        <INDEX NAME="status_time_ix" UNIQUE="false" FIELDS="status, timestart, timeend"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_nexcontest_stage" COMMENT="Contest stages for stage_round format">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contestid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="stageno" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="160" NOTNULL="true" DEFAULT=""/>
+        <FIELD NAME="unlockcount" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"
+               COMMENT="Solves required in previous stage to unlock; 0 = always open"/>
+        <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="contest_stage_uix" UNIQUE="true" FIELDS="contestid, stageno"/>
+        <INDEX NAME="contest_sort_ix" UNIQUE="false" FIELDS="contestid, sortorder"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_nexcontest_problem" COMMENT="Problems attached to a contest">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contestid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="stageid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="problemid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="codeletter" TYPE="char" LENGTH="16" NOTNULL="true" DEFAULT=""/>
+        <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="ismandatory" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="points" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="1"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="contest_prob_uix" UNIQUE="true" FIELDS="contestid, problemid"/>
+        <INDEX NAME="contest_stage_sort_ix" UNIQUE="false" FIELDS="contestid, stageid, sortorder"/>
+        <INDEX NAME="code_ix" UNIQUE="false" FIELDS="contestid, codeletter"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_nexcontest_entrant" COMMENT="Contest participants (solo for now)">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contestid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="registered"/>
+        <FIELD NAME="solved" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="score" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"
+               COMMENT="Sum of problem points for accepted solves"/>
+        <FIELD NAME="penalty" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="lasacceptedat" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="rankcache" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="maxstage" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="shieldavailable" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="timeregistered" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="contest_user_uix" UNIQUE="true" FIELDS="contestid, userid"/>
+        <INDEX NAME="standings_ix" UNIQUE="false" FIELDS="contestid, score, penalty, lasacceptedat"/>
+        <INDEX NAME="userid_ix" UNIQUE="false" FIELDS="userid"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_nexcontest_submission" COMMENT="Contest submission log">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contestid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="problemid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="language" TYPE="char" LENGTH="40" NOTNULL="true"/>
+        <FIELD NAME="code" TYPE="text" NOTNULL="true"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="WRONG_ANSWER"/>
+        <FIELD NAME="passed" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="total" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="runtime" TYPE="char" LENGTH="40" NOTNULL="false"/>
+        <FIELD NAME="memory" TYPE="char" LENGTH="40" NOTNULL="false"/>
+        <FIELD NAME="penaltywaived" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="voided" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"
+               COMMENT="1 = excluded from scoring (marks taken back)"/>
+        <FIELD NAME="voidreason" TYPE="char" LENGTH="255" NOTNULL="true" DEFAULT=""/>
+        <FIELD NAME="voidedby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="voidedat" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="aiscore" TYPE="number" LENGTH="10" NOTNULL="true" DEFAULT="0" DECIMALS="2"
+               COMMENT="Heuristic AI-likelihood 0-100"/>
+        <FIELD NAME="aiflags" TYPE="text" NOTNULL="false"
+               COMMENT="JSON list of AI heuristic flag keys"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="contest_user_prob_ix" UNIQUE="false" FIELDS="contestid, userid, problemid, timecreated"/>
+        <INDEX NAME="contest_time_ix" UNIQUE="false" FIELDS="contestid, timecreated"/>
+        <INDEX NAME="status_ix" UNIQUE="false" FIELDS="contestid, status"/>
+        <INDEX NAME="voided_ix" UNIQUE="false" FIELDS="contestid, voided"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_nexcontest_plagmatch" COMMENT="Pairwise plagiarism / similarity matches">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contestid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="problemid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="submissionida" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="submissionidb" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="userida" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="useridb" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="similarity" TYPE="number" LENGTH="10" NOTNULL="true" DEFAULT="0" DECIMALS="2"/>
+        <FIELD NAME="algorithm" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="token_jaccard"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="open"
+               COMMENT="open | confirmed | dismissed"/>
+        <FIELD NAME="reviewedby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="reviewedat" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="pair_uix" UNIQUE="true" FIELDS="contestid, submissionida, submissionidb"/>
+        <INDEX NAME="contest_status_ix" UNIQUE="false" FIELDS="contestid, status, similarity"/>
+        <INDEX NAME="contest_prob_ix" UNIQUE="false" FIELDS="contestid, problemid"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_nexcontest_modlog" COMMENT="Moderation actions with undo support">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contestid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="actiontype" TYPE="char" LENGTH="40" NOTNULL="true"/>
+        <FIELD NAME="targettype" TYPE="char" LENGTH="40" NOTNULL="true"/>
+        <FIELD NAME="targetid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="payload" TYPE="text" NOTNULL="false"
+               COMMENT="JSON prior state for undo"/>
+        <FIELD NAME="undone" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="undoesid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"
+               COMMENT="If this row is an undo, the modlog id it reverses"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="contest_time_ix" UNIQUE="false" FIELDS="contestid, timecreated"/>
+        <INDEX NAME="undone_ix" UNIQUE="false" FIELDS="contestid, undone"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_nexcontest_carduse" COMMENT="Strategy card usage">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contestid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="cardtype" TYPE="char" LENGTH="40" NOTNULL="true"/>
+        <FIELD NAME="problemid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="contest_user_card_ix" UNIQUE="false" FIELDS="contestid, userid, cardtype"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_nexcontest_draft" COMMENT="Per-contest problem drafts">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contestid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="problemid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="language" TYPE="char" LENGTH="40" NOTNULL="true"/>
+        <FIELD NAME="code" TYPE="text" NOTNULL="true"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="draft_uix" UNIQUE="true" FIELDS="contestid, userid, problemid, language"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

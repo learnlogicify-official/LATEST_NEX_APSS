@@ -1,0 +1,68 @@
+{{!
+    @template local_nexailab/track
+}}
+<div class="nxa-app" data-region="nxa-track">
+    {{> local_nexailab/header}}
+    {{> local_nexailab/nav}}
+
+    <p><a class="nxa-btn nxa-btn--ghost nxa-btn--small" href="{{{huburl}}}">&larr; {{#str}}backtohub, local_nexailab{{/str}}</a></p>
+
+    <div class="nxa-work">
+        <div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}mandatoryfeatures, local_nexailab{{/str}}</h3>
+                <ul class="nxa-featlist">
+                    {{#features}}
+                    <li><b>{{title}}</b><span>{{detail}}</span></li>
+                    {{/features}}
+                </ul>
+                <p class="nxa-note"><b>{{#str}}skillsfocus, local_nexailab{{/str}}:</b> {{skills}}</p>
+            </div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}standards, local_nexailab{{/str}}</h3>
+                <p class="nxa-panel__hint">{{#str}}standards_sub, local_nexailab{{/str}}</p>
+                <ul class="nxa-featlist">
+                    <li><b>{{#str}}std_promptlog, local_nexailab{{/str}}</b><span>{{#str}}std_promptlog_d, local_nexailab{{/str}}</span></li>
+                    <li><b>{{#str}}std_unhappy, local_nexailab{{/str}}</b><span>{{#str}}std_unhappy_d, local_nexailab{{/str}}</span></li>
+                    <li><b>{{#str}}std_walkthrough, local_nexailab{{/str}}</b><span>{{#str}}std_walkthrough_d, local_nexailab{{/str}}</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}milestones, local_nexailab{{/str}}</h3>
+                <ol class="nxa-steps">
+                    {{#milestones}}
+                    <li><span class="nxa-steps__dot"></span>{{label}}</li>
+                    {{/milestones}}
+                </ol>
+                <div class="nxa-actions">
+                    {{#hasproject}}
+                    <span class="nxa-pill {{statusclass}}">{{statuslabel}}</span>
+                    <a class="nxa-btn" href="{{{ctaurl}}}">{{ctalabel}}</a>
+                    {{/hasproject}}
+                    {{#canstart}}
+                    <form method="post" action="{{{starturl}}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="start" value="1">
+                        <button type="submit" class="nxa-btn">{{#str}}startproject, local_nexailab{{/str}}</button>
+                    </form>
+                    {{/canstart}}
+                </div>
+                {{#locked}}<div class="nxa-lock" style="margin-top:0.8rem">{{lockmessage}}</div>{{/locked}}
+            </div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}rubricpreview, local_nexailab{{/str}}</h3>
+                <table class="nxa-rubric">
+                    <thead><tr><th>{{#str}}criterion, local_nexailab{{/str}}</th><th>{{#str}}weight, local_nexailab{{/str}}</th></tr></thead>
+                    <tbody>
+                        {{#rubric}}
+                        <tr><td>{{label}}<span class="nxa-rubric__hint">{{hint}}</span></td><td>{{weight}}%</td></tr>
+                        {{/rubric}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

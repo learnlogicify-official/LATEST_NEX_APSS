@@ -1,0 +1,97 @@
+{{!
+    @template local_nexailab/index
+    Hub: KPI strip (NexPractice pastels) + drill cards + capstone cards.
+}}
+<div class="nxa-app nxa-app--v2" data-region="nxa-hub">
+    {{> local_nexailab/header}}
+    {{> local_nexailab/nav}}
+
+    <section class="nxa-kpis" aria-label="{{#str}}hub_title, local_nexailab{{/str}}">
+        <div class="nxa-kpi nxa-kpi--green">
+            <div class="nxa-kpi__top">
+                <p class="nxa-kpi__label">{{#str}}kpidrillspassed, local_nexailab{{/str}}</p>
+                <p class="nxa-kpi__hint">{{kpidrillsnote}}</p>
+            </div>
+            <p class="nxa-kpi__value">{{kpidrillspassed}}</p>
+        </div>
+        <div class="nxa-kpi nxa-kpi--blue">
+            <div class="nxa-kpi__top">
+                <p class="nxa-kpi__label">{{#str}}kpibest, local_nexailab{{/str}}</p>
+                <p class="nxa-kpi__hint">{{#str}}kpibestnote, local_nexailab{{/str}}</p>
+            </div>
+            <p class="nxa-kpi__value">{{kpibest}}</p>
+        </div>
+        <div class="nxa-kpi nxa-kpi--amber">
+            <div class="nxa-kpi__top">
+                <p class="nxa-kpi__label">{{#str}}kpiunlock, local_nexailab{{/str}}</p>
+                <p class="nxa-kpi__hint">{{kpiunlocknote}}</p>
+            </div>
+            <p class="nxa-kpi__value">{{kpiunlock}}</p>
+        </div>
+        <div class="nxa-kpi nxa-kpi--indigo">
+            <div class="nxa-kpi__top">
+                <p class="nxa-kpi__label">{{#str}}kpiprojects, local_nexailab{{/str}}</p>
+                <p class="nxa-kpi__hint">{{#str}}kpiprojectsnote, local_nexailab{{/str}}</p>
+            </div>
+            <p class="nxa-kpi__value">{{kpiprojects}}</p>
+        </div>
+    </section>
+
+    <section class="nxa-section">
+        <div class="nxa-card">
+            <header class="nxa-card__head">
+                <div>
+                    <h2 class="nxa-card__title">{{#str}}layer1_title, local_nexailab{{/str}}</h2>
+                    <p class="nxa-card__hint">{{#str}}layer1_sub, local_nexailab{{/str}}</p>
+                </div>
+            </header>
+            {{#hasdrills}}
+            <div class="nxa-cards">
+                {{#drills}}
+                <a class="nxa-tile nxa-tile--{{codeclass}}" href="{{{url}}}">
+                    <div class="nxa-card__top">
+                        <span class="nxa-card__code">{{initial}}</span>
+                        <span class="nxa-pill {{#passed}}nxa-pill--ok{{/passed}}{{^passed}}{{#attempted}}nxa-pill--warn{{/attempted}}{{/passed}}">{{bestlabel}}</span>
+                    </div>
+                    <h3 class="nxa-tile__title">{{title}}</h3>
+                    <p class="nxa-card__text">{{text}}</p>
+                    <div class="nxa-card__meta">
+                        <span class="nxa-pill">{{difficulty}}</span>
+                        <span class="nxa-pill">{{minutes}}</span>
+                    </div>
+                </a>
+                {{/drills}}
+            </div>
+            {{/hasdrills}}
+            {{^hasdrills}}<p class="nxa-empty">{{#str}}nodrills, local_nexailab{{/str}}</p>{{/hasdrills}}
+        </div>
+    </section>
+
+    <section class="nxa-section">
+        <div class="nxa-card">
+            <header class="nxa-card__head">
+                <div>
+                    <h2 class="nxa-card__title">{{#str}}layer2_title, local_nexailab{{/str}}</h2>
+                    <p class="nxa-card__hint">{{#str}}layer2_sub, local_nexailab{{/str}}</p>
+                </div>
+                <span class="nxa-pill {{#unlocked}}nxa-pill--ok{{/unlocked}}{{^unlocked}}nxa-pill--warn{{/unlocked}}">{{unlocklabel}}</span>
+            </header>
+            {{#hastracks}}
+            <div class="nxa-cards">
+                {{#tracks}}
+                <a class="nxa-tile nxa-tile--{{codeclass}}" href="{{{url}}}">
+                    <div class="nxa-card__top">
+                        <span class="nxa-pill nxa-pill--info">{{#str}}track_title, local_nexailab{{/str}}</span>
+                        {{#hasstatus}}<span class="nxa-pill {{statusclass}}">{{statuslabel}}</span>{{/hasstatus}}
+                    </div>
+                    <h3 class="nxa-tile__title">{{title}}</h3>
+                    <p class="nxa-card__text">{{concept}}</p>
+                    <p class="nxa-card__skills"><b>{{#str}}skillstested, local_nexailab{{/str}}:</b> {{skills}}</p>
+                </a>
+                {{/tracks}}
+            </div>
+            {{/hastracks}}
+            {{^hastracks}}<p class="nxa-empty">{{#str}}notracks, local_nexailab{{/str}}</p>{{/hastracks}}
+        </div>
+    </section>
+</div>

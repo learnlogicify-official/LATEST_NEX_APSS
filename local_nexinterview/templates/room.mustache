@@ -1,0 +1,139 @@
+{{!
+    @template local_nexinterview/room
+    Fullscreen technical screen room.
+}}
+<div class="nxi-fs" data-region="nxi-room" data-phase="gate">
+    <div class="nxi-toasts" data-region="toasts" hidden
+         data-msg-offline="{{#str}}toast_offline, local_nexinterview{{/str}}"
+         data-msg-weak="{{#str}}toast_weak, local_nexinterview{{/str}}"
+         data-msg-lost="{{#str}}toast_realtime_lost, local_nexinterview{{/str}}"
+         data-msg-reconnecting="{{#str}}toast_reconnecting, local_nexinterview{{/str}}"
+         data-msg-reconnected="{{#str}}toast_reconnected, local_nexinterview{{/str}}"
+         data-msg-failed="{{#str}}toast_reconnect_failed, local_nexinterview{{/str}}"
+         data-reconnect="{{#str}}toast_reconnect, local_nexinterview{{/str}}"></div>
+    <div class="nxi-gate" data-region="gate">
+        <div class="nxi-gate__card">
+            <div class="nxi-gate__brand">
+                <span class="nxi-gate__mark" aria-hidden="true">Nex</span>
+                <span class="nxi-gate__product">{{#str}}pluginname, local_nexinterview{{/str}}</span>
+            </div>
+            {{#resuming}}
+                <h1>{{#str}}continuetitle, local_nexinterview{{/str}}</h1>
+                <p class="nxi-gate__sub">{{#str}}continuesub, local_nexinterview{{/str}}</p>
+                <ul class="nxi-gate__checks" aria-hidden="true">
+                    <li>{{#str}}gatecheck_audio, local_nexinterview{{/str}}</li>
+                    <li>{{#str}}gatecheck_session, local_nexinterview{{/str}}</li>
+                    <li>{{#str}}gatecheck_fullscreen, local_nexinterview{{/str}}</li>
+                </ul>
+                <p class="nxi-gate__error" data-region="gate-error" hidden></p>
+                <button type="button" class="nxi-btn-solid nxi-gate__go" data-action="begin"
+                        data-label-busy="{{#str}}continuing, local_nexinterview{{/str}}"
+                        data-label-idle="{{#str}}continueinterview, local_nexinterview{{/str}}">{{#str}}continueinterview, local_nexinterview{{/str}}</button>
+            {{/resuming}}
+            {{^resuming}}
+                <h1>{{#str}}gatetitle, local_nexinterview{{/str}}</h1>
+                <p class="nxi-gate__sub">{{#str}}gatesub, local_nexinterview{{/str}}</p>
+                <ul class="nxi-gate__checks" aria-hidden="true">
+                    <li>{{#str}}gatecheck_audio, local_nexinterview{{/str}}</li>
+                    <li>{{#str}}gatecheck_session, local_nexinterview{{/str}}</li>
+                    <li>{{#str}}gatecheck_fullscreen, local_nexinterview{{/str}}</li>
+                </ul>
+                <p class="nxi-gate__error" data-region="gate-error" hidden></p>
+                <button type="button" class="nxi-btn-solid nxi-gate__go" data-action="begin"
+                        data-label-busy="{{#str}}starting, local_nexinterview{{/str}}"
+                        data-label-idle="{{#str}}startlive, local_nexinterview{{/str}}">{{#str}}startlive, local_nexinterview{{/str}}</button>
+            {{/resuming}}
+            <a class="nxi-gate__back" href="{{{huburl}}}">{{#str}}backtohub, local_nexinterview{{/str}}</a>
+        </div>
+    </div>
+
+    <div class="nxi-boot" data-region="boot" hidden>
+        <div class="nxi-boot__card" role="status" aria-live="polite">
+            <div class="nxi-boot__brand">
+                <span class="nxi-boot__mark" aria-hidden="true">Nex</span>
+                <span class="nxi-spinner nxi-spinner--teal" aria-hidden="true"></span>
+            </div>
+            <h2 class="nxi-boot__title" data-region="boot-title">{{#str}}boottitle, local_nexinterview{{/str}}</h2>
+            <p class="nxi-boot__sub" data-region="boot-sub">{{#str}}bootsub_media, local_nexinterview{{/str}}</p>
+            <ol class="nxi-boot__steps">
+                <li data-boot-step="media">{{#str}}bootstep_media, local_nexinterview{{/str}}</li>
+                <li data-boot-step="session">{{#str}}bootstep_session, local_nexinterview{{/str}}</li>
+                <li data-boot-step="voice">{{#str}}bootstep_voice, local_nexinterview{{/str}}</li>
+                <li data-boot-step="ready">{{#str}}bootstep_ready, local_nexinterview{{/str}}</li>
+            </ol>
+            <div class="nxi-boot__bar" aria-hidden="true">
+                <span class="nxi-boot__fill" data-region="boot-bar"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nxi-live" data-region="live" hidden>
+        <header class="nxi-live__top">
+            <div class="nxi-live__brand">
+                <span class="nxi-logo">Nex</span>
+                <span class="nxi-live__sep" aria-hidden="true"></span>
+                <span class="nxi-live__title">{{#str}}livetitle, local_nexinterview{{/str}}</span>
+            </div>
+            <div class="nxi-live__right">
+                <span class="nxi-timer" data-region="timer-wrap">
+                    <svg class="nxi-timer__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span class="nxi-timer__val" data-region="timer">—</span>
+                </span>
+                <button type="button" class="nxi-end" data-action="end">{{#str}}endinterview, local_nexinterview{{/str}}</button>
+            </div>
+        </header>
+
+        <div class="nxi-live__body" data-region="live-body">
+            <section class="nxi-talk" data-region="talk-pane">
+                <div class="nxi-turn" data-region="turn" data-turn="idle" aria-live="polite">{{#str}}turnready, local_nexinterview{{/str}}</div>
+                <div class="nxi-chat" data-region="chat" aria-live="polite"></div>
+                <div class="nxi-caption nxi-caption--stream" data-region="caption" aria-live="polite" hidden>
+                    <span class="nxi-caption__placeholder">{{#str}}aispeaking, local_nexinterview{{/str}}</span>
+                </div>
+                <p class="nxi-yousaid" data-region="yousaid" hidden aria-live="polite"></p>
+                <div class="nxi-snippet-stage" data-region="snippet-stage" hidden></div>
+            </section>
+
+            <aside class="nxi-video-wrap" data-region="video-wrap">
+                <video data-region="live-video" playsinline autoplay muted></video>
+                <div class="nxi-signal" data-region="signal" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </aside>
+
+            <section class="nxi-ide-host" data-region="ide-host" hidden>
+                {{> local_learnlogic/problem }}
+            </section>
+        </div>
+
+        <div class="nxi-bottom" data-region="voice-viz" aria-hidden="true">
+            <div class="nxi-dome">
+                <canvas class="nxi-dome__canvas" data-region="eq" width="1600" height="320"></canvas>
+            </div>
+            <div class="nxi-pill">
+                <button type="button" class="nxi-pill__btn is-on" data-action="toggle-mic" title="Microphone" aria-label="Microphone">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+                </button>
+                <button type="button" class="nxi-pill__btn is-on" data-action="toggle-cam" title="Camera" aria-label="Camera">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+                </button>
+                <button type="button" class="nxi-pill__btn" data-action="replay" title="Replay" aria-label="Replay last line">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                </button>
+            </div>
+            <form class="nxi-type" data-region="type-form" autocomplete="off">
+                <input type="text" class="nxi-type__input" data-region="type-input"
+                       placeholder="{{#str}}typeplaceholder, local_nexinterview{{/str}}" maxlength="2000">
+                <button type="submit" class="nxi-type__send">{{#str}}send, local_nexinterview{{/str}}</button>
+            </form>
+        </div>
+
+        <div class="nxi-wrapup" data-region="wrapup" hidden>
+            <div class="nxi-wrapup__card">
+                <span class="nxi-spinner" aria-hidden="true"></span>
+                <p class="nxi-wrapup__title" data-region="wrapup-title">{{#str}}wrappingup, local_nexinterview{{/str}}</p>
+                <p class="nxi-wrapup__sub" data-region="wrapup-sub">{{#str}}wrappingup_sub, local_nexinterview{{/str}}</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+{{!
+    @template local_nexreports/course_grades
+    Full course grades — section groups with activity sub-columns.
+}}
+<div class="nxr-app nxr-app--v2" data-region="nxr-course-grades"
+     data-label-nodata="{{#str}}nodata, local_nexreports{{/str}}"
+     data-label-loaderror="{{#str}}loaderror, local_nexreports{{/str}}"
+     data-label-all-years="{{#str}}allyears, local_nexreports{{/str}}"
+     data-label-all-departments="{{#str}}alldepartments, local_nexreports{{/str}}"
+     data-label-all-colleges="{{#str}}allcolleges, local_nexreports{{/str}}"
+     data-label-select-year-first="{{#str}}selectyearfirst, local_nexreports{{/str}}"
+     data-label-firstname="{{#str}}firstname, local_nexreports{{/str}}"
+     data-label-lastname="{{#str}}lastname, local_nexreports{{/str}}"
+     data-label-username="{{#str}}username, local_nexreports{{/str}}"
+     data-label-email="{{#str}}email, local_nexreports{{/str}}"
+     data-label-institution="{{#str}}institution, local_nexreports{{/str}}"
+     data-label-department="{{#str}}department, local_nexreports{{/str}}"
+     data-label-yearofpassing="{{#str}}yearofpassing, local_nexreports{{/str}}"
+     data-label-total="{{#str}}gradestotal, local_nexreports{{/str}}"
+     data-label-max="{{#str}}grademax, local_nexreports{{/str}}"
+     data-label-noactivities="{{#str}}nogradeableactivities, local_nexreports{{/str}}"
+     data-label-choose="{{#str}}choosefilterstoshow, local_nexreports{{/str}}"
+     data-label-select-course="{{#str}}selectcoursefirst, local_nexreports{{/str}}"
+     data-export-url="{{exporturl}}">
+
+    {{> local_nexreports/shell }}
+    {{> local_nexreports/courses_subnav }}
+
+    <article class="nxr-card">
+        <header class="nxr-card__head">
+            <h2 class="nxr-card__title">{{#str}}coursegrades, local_nexreports{{/str}}</h2>
+            {{> local_nexreports/table_export }}
+        </header>
+        <p class="nxr-muted">{{#str}}coursegrades_help, local_nexreports{{/str}}</p>
+        <div class="nxr-report-filters">
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}coursefilter, local_nexreports{{/str}}</span>
+                <select data-filter="course"><option value="0">{{#str}}selectcourse, local_nexreports{{/str}}</option></select>
+            </div>
+            {{#showcollege}}
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}college, local_nexreports{{/str}}</span>
+                <select data-filter="college">
+                    <option value="">{{#str}}allcolleges, local_nexreports{{/str}}</option>
+                </select>
+            </div>
+            {{/showcollege}}
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}yearofpassing, local_nexreports{{/str}}</span>
+                <select data-filter="year">
+                    <option value="">{{#str}}allyears, local_nexreports{{/str}}</option>
+                </select>
+            </div>
+            {{#showdepartment}}
+            <div class="nxr-report-filter">
+                <span class="nxr-report-filter__label">{{#str}}department, local_nexreports{{/str}}</span>
+                <select data-filter="department">
+                    <option value="">{{#str}}alldepartments, local_nexreports{{/str}}</option>
+                </select>
+            </div>
+            {{/showdepartment}}
+            <label class="nxr-search">
+                <span class="nxr-search__icon" aria-hidden="true"></span>
+                <input type="search" data-filter="search" placeholder="{{#str}}searchbylearner, local_nexreports{{/str}}">
+            </label>
+            <div class="nxr-report-filter nxr-report-filter--action">
+                <button type="button" class="nxr-btn nxr-btn--primary" data-action="show-reports">
+                    {{#str}}showreports, local_nexreports{{/str}}
+                </button>
+            </div>
+        </div>
+        <div data-region="report-table">
+            <p class="nxr-empty nxr-empty--idle">{{#str}}choosefilterstoshow, local_nexreports{{/str}}</p>
+        </div>
+        <div data-region="pager"></div>
+    </article>
+</div>

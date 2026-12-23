@@ -1,0 +1,50 @@
+{{!
+    @template local_nexailab/drill_agent
+}}
+<div class="nxa-app" data-region="nxa-drill" data-code="agent">
+    {{> local_nexailab/header}}
+    {{> local_nexailab/nav}}
+
+    <p><a class="nxa-btn nxa-btn--ghost nxa-btn--small" href="{{{huburl}}}">&larr; {{#str}}backtohub, local_nexailab{{/str}}</a></p>
+
+    <div class="nxa-work">
+        <div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}thebrief, local_nexailab{{/str}}</h3>
+                <div class="nxa-prose">{{{brief}}}</div>
+            </div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}scenario, local_nexailab{{/str}}</h3>
+                <table class="nxa-dataset">
+                    {{#visible}}
+                    <tr><td>&rsaquo;</td><td>{{input}}</td></tr>
+                    {{/visible}}
+                </table>
+            </div>
+            {{> local_nexailab/drill_attempts}}
+        </div>
+
+        <div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}agent_prompt_label, local_nexailab{{/str}}</h3>
+                <textarea class="nxa-textarea" data-region="nxa-input" rows="9"
+                    placeholder="{{#str}}agent_prompt_placeholder, local_nexailab{{/str}}">{{prefill}}</textarea>
+            </div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}tooldescriptions, local_nexailab{{/str}}</h3>
+                <p class="nxa-panel__hint">{{#str}}tooldescriptions_hint, local_nexailab{{/str}}</p>
+                {{#tools}}
+                <div class="nxa-tool">
+                    <div class="nxa-tool__name">{{name}}</div>
+                    <textarea class="nxa-textarea" data-region="nxa-tool" data-tool="{{name}}" rows="3">{{description}}</textarea>
+                </div>
+                {{/tools}}
+                <div class="nxa-actions">
+                    <button type="button" class="nxa-btn" data-action="nxa-run">{{#str}}runchecks, local_nexailab{{/str}}</button>
+                    <span class="nxa-pill">{{#str}}passmarkis, local_nexailab, {{passmark}}{{/str}}</span>
+                </div>
+            </div>
+            {{> local_nexailab/drill_results}}
+        </div>
+    </div>
+</div>

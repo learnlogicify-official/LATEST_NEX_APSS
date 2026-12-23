@@ -1,0 +1,277 @@
+{{!
+    @template local_nexreports/overview
+    Fresh full-width NexReports overview hub.
+}}
+<div class="nxr-app nxr-app--v2" data-region="nxr-overview"
+     data-scoped="{{#isscoped}}1{{/isscoped}}{{^isscoped}}0{{/isscoped}}"
+     data-label-siteoverview="{{#str}}siteoverview, local_nexreports{{/str}}"
+     data-label-lastupdated="{{#str}}lastupdated, local_nexreports{{/str}}"
+     data-label-averageactive="{{#str}}averageactiveusers, local_nexreports{{/str}}"
+     data-label-totalactive="{{#str}}totalactiveusers, local_nexreports{{/str}}"
+     data-label-totalenrolments="{{#str}}totalenrolments, local_nexreports{{/str}}"
+     data-label-totalcompletions="{{#str}}totalcompletions, local_nexreports{{/str}}"
+     data-label-series-active="{{#str}}activeusers, local_nexreports{{/str}}"
+     data-label-series-enrolments="{{#str}}seriesenrolments, local_nexreports{{/str}}"
+     data-label-series-completions="{{#str}}seriescompletions, local_nexreports{{/str}}"
+     data-label-timespent="{{#str}}timespentonsite, local_nexreports{{/str}}"
+     data-label-avg-timespent="{{#str}}averagetimespent, local_nexreports{{/str}}"
+     data-label-total-timespent="{{#str}}totaltimespent, local_nexreports{{/str}}"
+     data-label-series-timespent="{{#str}}seriestimespent, local_nexreports{{/str}}"
+     data-label-all-users="{{#str}}allusers, local_nexreports{{/str}}"
+     data-label-user="{{#str}}userfilter, local_nexreports{{/str}}"
+     data-label-timespent-unavailable="{{#str}}timespentunavailable, local_nexreports{{/str}}"
+     data-label-pct-up="{{#str}}pctupshort, local_nexreports{{/str}}"
+     data-label-pct-down="{{#str}}pctdownshort, local_nexreports{{/str}}"
+     data-label-nodata="{{#str}}nodata, local_nexreports{{/str}}">
+
+    {{> local_nexreports/shell }}
+
+    <div class="nxr-dash" data-region="dash">
+        <section class="nxr-kpis" data-region="kpis" aria-live="polite">
+            <div class="nxr-kpi is-skeleton" aria-hidden="true"></div>
+            <div class="nxr-kpi is-skeleton" aria-hidden="true"></div>
+            <div class="nxr-kpi is-skeleton" aria-hidden="true"></div>
+            <div class="nxr-kpi is-skeleton" aria-hidden="true"></div>
+            <div class="nxr-kpi is-skeleton" aria-hidden="true"></div>
+            <div class="nxr-kpi is-skeleton" aria-hidden="true"></div>
+        </section>
+
+        <div class="nxr-dash__grid">
+            <div class="nxr-dash__main">
+                <section class="nxr-panel nxr-panel--status" data-region="site-status">
+                    <header class="nxr-panel__head">
+                        <div>
+                            <h2 class="nxr-panel__title">{{#str}}siteoverview, local_nexreports{{/str}}</h2>
+                        </div>
+                        <p class="nxr-panel__meta" data-region="status-updated">{{#str}}lastupdated, local_nexreports{{/str}}</p>
+                    </header>
+                    <div class="nxr-summary nxr-summary--status" data-region="status-summary"></div>
+                    <ul class="nxr-legend nxr-legend--status" data-region="status-legend" aria-hidden="true">
+                        <li class="nxr-legend__item" style="color:#3b82f6">
+                            <span class="nxr-legend__dot"></span>{{#str}}activeusers, local_nexreports{{/str}}
+                        </li>
+                        <li class="nxr-legend__item" style="color:#1e3a8a">
+                            <span class="nxr-legend__dot"></span>{{#str}}seriesenrolments, local_nexreports{{/str}}
+                        </li>
+                        <li class="nxr-legend__item" style="color:#93c5fd">
+                            <span class="nxr-legend__dot"></span>{{#str}}seriescompletions, local_nexreports{{/str}}
+                        </li>
+                    </ul>
+                    <div class="nxr-chart nxr-chart--premium" data-region="status-chart"></div>
+                    <p class="nxr-empty" data-region="status-empty" hidden>{{#str}}nodata, local_nexreports{{/str}}</p>
+                </section>
+
+                <section class="nxr-panel nxr-panel--timespent" data-region="site-timespent">
+                    <header class="nxr-panel__head">
+                        <div>
+                            <h2 class="nxr-panel__title">{{#str}}timespentonsite, local_nexreports{{/str}}</h2>
+                        </div>
+                    </header>
+                    <div class="nxr-report-filters nxr-report-filters--compact">
+                        <label class="nxr-report-filter">
+                            <span class="nxr-report-filter__label">{{#str}}userfilter, local_nexreports{{/str}}</span>
+                            <div class="nxr-combo" data-region="timespent-user">
+                                <button type="button" class="nxr-combo__toggle" data-region="timespent-user-toggle">
+                                    <span class="nxr-combo__value" data-region="timespent-user-value">{{#str}}allusers, local_nexreports{{/str}}</span>
+                                    <span class="nxr-combo__caret" aria-hidden="true"></span>
+                                </button>
+                                <div class="nxr-combo__panel" data-region="timespent-user-panel" hidden>
+                                    <input type="search" class="nxr-combo__search" data-region="timespent-user-search"
+                                           placeholder="{{#str}}allusers, local_nexreports{{/str}}" autocomplete="off">
+                                    <ul class="nxr-combo__list" data-region="timespent-user-list"></ul>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="nxr-summary nxr-summary--timespent" data-region="timespent-summary"></div>
+                    <div class="nxr-chart nxr-chart--premium" data-region="timespent-chart"></div>
+                    <p class="nxr-empty" data-region="timespent-empty" hidden>{{#str}}nodata, local_nexreports{{/str}}</p>
+                </section>
+
+                <div class="nxr-grid nxr-grid--tables">
+                    <section class="nxr-panel nxr-panel--scrollbody" data-region="popular-panel"
+                             data-label-active="{{#str}}active, local_nexreports{{/str}}"
+                             data-label-inactive="{{#str}}inactive, local_nexreports{{/str}}">
+                        <header class="nxr-panel__head">
+                            <div>
+                                <h2 class="nxr-panel__title">{{#str}}popularcourses, local_nexreports{{/str}}</h2>
+                            </div>
+                        </header>
+                        <div class="nxr-search">
+                            <span class="nxr-search__icon" aria-hidden="true"></span>
+                            <input type="search" data-filter="popular-search"
+                                   placeholder="{{#str}}searchbycourse, local_nexreports{{/str}}" autocomplete="off">
+                        </div>
+                        <div class="nxr-panel__scroll">
+                            <div class="nxr-table-wrap">
+                                <table class="nxr-table nxr-table--compact">
+                                    <thead>
+                                        <tr>
+                                            <th>{{#str}}rank, local_nexreports{{/str}}</th>
+                                            <th>{{#str}}coursename, local_nexreports{{/str}}</th>
+                                            <th class="nxr-num">{{#str}}enrolments, local_nexreports{{/str}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-region="popular"></tbody>
+                                </table>
+                            </div>
+                            <p class="nxr-empty" data-region="popular-empty" hidden>{{#str}}nodata, local_nexreports{{/str}}</p>
+                        </div>
+                    </section>
+
+                    <section class="nxr-panel nxr-panel--scrollbody" data-region="realtime-panel">
+                        <header class="nxr-panel__head">
+                            <div>
+                                <h2 class="nxr-panel__title">{{#str}}realtimeusers, local_nexreports{{/str}}</h2>
+                            </div>
+                        </header>
+                        <div class="nxr-search">
+                            <span class="nxr-search__icon" aria-hidden="true"></span>
+                            <input type="search" data-filter="realtime-search"
+                                   placeholder="{{#str}}searchbyuser, local_nexreports{{/str}}" autocomplete="off">
+                        </div>
+                        <div class="nxr-panel__scroll">
+                            <div class="nxr-table-wrap">
+                                <table class="nxr-table nxr-table--compact">
+                                    <thead>
+                                        <tr>
+                                            <th>{{#str}}fullname, local_nexreports{{/str}}</th>
+                                            <th>{{#str}}onlinesince, local_nexreports{{/str}}</th>
+                                            <th>{{#str}}status, local_nexreports{{/str}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-region="realtime"></tbody>
+                                </table>
+                            </div>
+                            <p class="nxr-empty" data-region="realtime-empty" hidden>{{#str}}nousersonline, local_nexreports{{/str}}</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <aside class="nxr-side">
+                <section class="nxr-panel nxr-panel--courseprogress" data-region="course-progress"
+                         data-label-all-colleges="{{#str}}allcolleges, local_nexreports{{/str}}"
+                         data-label-all-years="{{#str}}allyears, local_nexreports{{/str}}"
+                         data-label-all-departments="{{#str}}alldepartments, local_nexreports{{/str}}"
+                         data-label-average="{{#str}}averagecourseprogress, local_nexreports{{/str}}"
+                         data-label-nocourseprogress="{{#str}}nocourseprogress, local_nexreports{{/str}}"
+                         data-label-students="{{#str}}students, local_nexreports{{/str}}">
+                    <header class="nxr-panel__head">
+                        <div>
+                            <h2 class="nxr-panel__title">{{#str}}courseprogress, local_nexreports{{/str}}</h2>
+                        </div>
+                    </header>
+                    <div class="nxr-report-filters nxr-report-filters--compact nxr-report-filters--wrap">
+                        <label class="nxr-report-filter">
+                            <span class="nxr-report-filter__label">{{#str}}coursefilter, local_nexreports{{/str}}</span>
+                            <select data-filter="progress-course"></select>
+                        </label>
+                        <label class="nxr-report-filter" data-region="progress-college-wrap">
+                            <span class="nxr-report-filter__label">{{#str}}college, local_nexreports{{/str}}</span>
+                            <select data-filter="progress-college">
+                                <option value="">{{#str}}allcolleges, local_nexreports{{/str}}</option>
+                            </select>
+                        </label>
+                        <label class="nxr-report-filter">
+                            <span class="nxr-report-filter__label">{{#str}}yearofpassing, local_nexreports{{/str}}</span>
+                            <select data-filter="progress-year">
+                                <option value="">{{#str}}allyears, local_nexreports{{/str}}</option>
+                            </select>
+                        </label>
+                        <label class="nxr-report-filter" data-region="progress-department-wrap">
+                            <span class="nxr-report-filter__label">{{#str}}department, local_nexreports{{/str}}</span>
+                            <select data-filter="progress-department">
+                                <option value="">{{#str}}alldepartments, local_nexreports{{/str}}</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="nxr-cp-average" data-region="progress-average" hidden>
+                        <strong data-region="progress-average-value">0%</strong>
+                        <span data-region="progress-average-label">{{#str}}averagecourseprogress, local_nexreports{{/str}}</span>
+                    </div>
+                    <div class="nxr-donut" data-region="progress-donut" hidden></div>
+                    <p class="nxr-empty" data-region="progress-empty">{{#str}}nocourseprogress, local_nexreports{{/str}}</p>
+                </section>
+
+                <section class="nxr-panel nxr-panel--daily" data-region="daily-activity"
+                         data-label-registrations="{{#str}}newregistrations, local_nexreports{{/str}}"
+                         data-label-enrolments="{{#str}}courseenrolments, local_nexreports{{/str}}"
+                         data-label-coursecompletions="{{#str}}coursecompletions, local_nexreports{{/str}}"
+                         data-label-activitycompletions="{{#str}}activitycompletions, local_nexreports{{/str}}"
+                         data-label-visits="{{#str}}visits, local_nexreports{{/str}}"
+                         data-label-learners="{{#str}}onlinelearners, local_nexreports{{/str}}"
+                         data-label-teachers="{{#str}}onlineteachers, local_nexreports{{/str}}"
+                         data-label-chart="{{#str}}visitsbyhour, local_nexreports{{/str}}">
+                    <header class="nxr-panel__head">
+                        <div>
+                            <h2 class="nxr-panel__title">{{#str}}todaysactivity, local_nexreports{{/str}}</h2>
+                        </div>
+                    </header>
+                    <div class="nxr-report-filters nxr-report-filters--compact">
+                        <label class="nxr-report-filter">
+                            <span class="nxr-report-filter__label">{{#str}}activityday, local_nexreports{{/str}}</span>
+                            <input type="date" data-filter="daily-day">
+                        </label>
+                    </div>
+                    <div data-region="daily-body">
+                        <div class="nxr-summary__side nxr-summary__side--grid" data-region="daily-stats"></div>
+                        <div class="nxr-chart nxr-chart--bars" data-region="daily-chart"></div>
+                        <p class="nxr-empty" data-region="daily-empty" hidden>{{#str}}nodata, local_nexreports{{/str}}</p>
+                    </div>
+                    <div class="nxr-daily-skeleton" data-region="daily-skeleton" hidden aria-hidden="true">
+                        <div class="nxr-summary__side nxr-summary__side--grid">
+                            <div class="nxr-stat"><span class="nxr-skeleton nxr-skeleton--value"></span><span class="nxr-skeleton nxr-skeleton--strip" style="height:0.7rem;margin:0.35rem 0 0"></span></div>
+                            <div class="nxr-stat"><span class="nxr-skeleton nxr-skeleton--value"></span><span class="nxr-skeleton nxr-skeleton--strip" style="height:0.7rem;margin:0.35rem 0 0"></span></div>
+                            <div class="nxr-stat"><span class="nxr-skeleton nxr-skeleton--value"></span><span class="nxr-skeleton nxr-skeleton--strip" style="height:0.7rem;margin:0.35rem 0 0"></span></div>
+                            <div class="nxr-stat"><span class="nxr-skeleton nxr-skeleton--value"></span><span class="nxr-skeleton nxr-skeleton--strip" style="height:0.7rem;margin:0.35rem 0 0"></span></div>
+                            <div class="nxr-stat"><span class="nxr-skeleton nxr-skeleton--value"></span><span class="nxr-skeleton nxr-skeleton--strip" style="height:0.7rem;margin:0.35rem 0 0"></span></div>
+                            <div class="nxr-stat"><span class="nxr-skeleton nxr-skeleton--value"></span><span class="nxr-skeleton nxr-skeleton--strip" style="height:0.7rem;margin:0.35rem 0 0"></span></div>
+                            <div class="nxr-stat"><span class="nxr-skeleton nxr-skeleton--value"></span><span class="nxr-skeleton nxr-skeleton--strip" style="height:0.7rem;margin:0.35rem 0 0"></span></div>
+                        </div>
+                        <div class="nxr-skeleton nxr-skeleton--chart" style="height:160px"></div>
+                    </div>
+                </section>
+
+                <section class="nxr-panel nxr-panel--scrollbody" data-region="inactive-users">
+                    <header class="nxr-panel__head">
+                        <div>
+                            <h2 class="nxr-panel__title">{{#str}}inactiveusers, local_nexreports{{/str}}</h2>
+                        </div>
+                    </header>
+                    <div class="nxr-report-filters nxr-report-filters--compact nxr-report-filters--inactive">
+                        <label class="nxr-report-filter">
+                            <span class="nxr-report-filter__label">{{#str}}inactiveperiod, local_nexreports{{/str}}</span>
+                            <select data-filter="inactive-months">
+                                <option value="0">{{#str}}inactivenever, local_nexreports{{/str}}</option>
+                                <option value="1" selected>{{#str}}inactive1m, local_nexreports{{/str}}</option>
+                                <option value="3">{{#str}}inactive3m, local_nexreports{{/str}}</option>
+                                <option value="6">{{#str}}inactive6m, local_nexreports{{/str}}</option>
+                            </select>
+                        </label>
+                        <div class="nxr-search nxr-search--inline">
+                            <span class="nxr-search__icon" aria-hidden="true"></span>
+                            <input type="search" data-filter="inactive-search"
+                                   placeholder="{{#str}}searchbyuser, local_nexreports{{/str}}" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="nxr-panel__scroll">
+                        <div class="nxr-table-wrap">
+                            <table class="nxr-table nxr-table--compact">
+                                <thead>
+                                    <tr>
+                                        <th>{{#str}}rank, local_nexreports{{/str}}</th>
+                                        <th>{{#str}}fullname, local_nexreports{{/str}}</th>
+                                        <th>{{#str}}email, local_nexreports{{/str}}</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-region="inactive-rows"></tbody>
+                            </table>
+                        </div>
+                        <p class="nxr-empty" data-region="inactive-empty" hidden>{{#str}}nodata, local_nexreports{{/str}}</p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+</div>

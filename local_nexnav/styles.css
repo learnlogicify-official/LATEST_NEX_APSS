@@ -1,0 +1,495 @@
+/* NexNav — Marketerz-style collapsible rail + matching top bar. */
+
+body.nexnav-on {
+    --nexnav-collapsed: 5.25rem;
+    --nexnav-expanded: 16.5rem;
+    --nexnav-w: var(--nexnav-collapsed);
+    --nexnav-gap: 0.75rem;
+    --nexnav-bar-h: 3.6rem;
+    --nexnav-bg: #ffffff;
+    --nexnav-text: #0f172a;
+    --nexnav-muted: #94a3b8;
+    --nexnav-border: #e8edf5;
+    --nexnav-soft: #f4f7fb;
+    --nexnav-accent: #2563eb;
+    --nexnav-accent-ink: #ffffff;
+    --nexnav-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --nexnav-font: 'Hind Siliguri', 'Segoe UI', system-ui, sans-serif;
+    /* Shared with top-bar primary menu (Boost / RemUI nav-link baseline). */
+    --nexnav-menu-size: 0.875rem;
+    --nexnav-menu-weight: 500;
+    --nexnav-menu-lh: 1.25;
+    --nexnav-menu-tracking: 0.01em;
+}
+
+body.nexnav-on.nexnav-expanded {
+    --nexnav-w: var(--nexnav-expanded);
+}
+
+/* ---------- Top bar: same card language as the rail ---------- */
+@media (min-width: 768px) {
+    body.nexnav-on .navbar.fixed-top,
+    body.nexnav-on header.navbar.fixed-top,
+    body.nexnav-on nav.navbar.fixed-top,
+    body.nexnav-on .navbar.navbar-expand,
+    body.nexnav-on header.navbar,
+    body.nexnav-on nav.navbar {
+        position: fixed !important;
+        top: var(--nexnav-gap) !important;
+        right: var(--nexnav-gap) !important;
+        left: auto !important;
+        margin: 0 0 0 var(--nexnav-w) !important;
+        width: calc(100% - var(--nexnav-w) - var(--nexnav-gap)) !important;
+        max-width: calc(100% - var(--nexnav-w) - var(--nexnav-gap)) !important;
+        min-height: var(--nexnav-bar-h) !important;
+        height: auto !important;
+        padding: 0.35rem 1rem !important;
+        box-sizing: border-box !important;
+        background: var(--nexnav-bg) !important;
+        background-image: none !important;
+        color: var(--nexnav-text) !important;
+        border: 1px solid var(--nexnav-border) !important;
+        border-radius: 18px !important;
+        box-shadow: var(--nexnav-shadow) !important;
+        font-family: var(--nexnav-font) !important;
+        z-index: 1040 !important;
+        transition: margin-left 0.22s ease, width 0.22s ease, max-width 0.22s ease;
+    }
+
+    body.nexnav-on #page,
+    body.nexnav-on #page.drawers {
+        margin-left: var(--nexnav-w) !important;
+        width: calc(100% - var(--nexnav-w)) !important;
+        max-width: calc(100% - var(--nexnav-w)) !important;
+        padding-top: calc(var(--nexnav-bar-h) + var(--nexnav-gap) + 0.35rem) !important;
+        transition: margin-left 0.22s ease, width 0.22s ease, max-width 0.22s ease;
+    }
+
+    body.nexnav-on #page.drawers .drawer-toggles {
+        left: calc(var(--nexnav-w) + 0.4rem) !important;
+        top: calc(var(--nexnav-bar-h) + var(--nexnav-gap) + 0.5rem) !important;
+        transition: left 0.22s ease;
+    }
+}
+
+/* Top-bar menu type — source of truth for rail labels. */
+body.nexnav-on .navbar .nav-link,
+body.nexnav-on .navbar .dropdown-item,
+body.nexnav-on .navbar .moremenu .nav-link,
+body.nexnav-on .primary-navigation .nav-link,
+body.nexnav-on .primary-navigation a,
+body.nexnav-on .custom-menu a,
+body.nexnav-on .usermenu .dropdown-toggle,
+body.nexnav-on .editmode-switch-form label,
+body.nexnav-on .navbar .btn {
+    font-family: var(--nexnav-font) !important;
+    font-size: var(--nexnav-menu-size) !important;
+    font-weight: var(--nexnav-menu-weight) !important;
+    line-height: var(--nexnav-menu-lh) !important;
+    letter-spacing: var(--nexnav-menu-tracking) !important;
+    color: #334155 !important;
+}
+
+body.nexnav-on .navbar .nav-link:hover,
+body.nexnav-on .primary-navigation .nav-link:hover,
+body.nexnav-on .navbar .nav-link.active,
+body.nexnav-on .primary-navigation .nav-link.active,
+body.nexnav-on .navbar .nav-link[aria-current="true"] {
+    color: var(--nexnav-text) !important;
+    background: var(--nexnav-soft) !important;
+    border-radius: 12px;
+}
+
+/* Site logo moves to the left rail — hide it in the top bar. */
+body.nexnav-on .navbar .navbar-brand,
+body.nexnav-on .navbar .brand,
+body.nexnav-on .navbar .logo,
+body.nexnav-on .navbar .site-logo,
+body.nexnav-on .navbar .sitename,
+body.nexnav-on .navbar .site-name,
+body.nexnav-on .navbar .edw-logo,
+body.nexnav-on .navbar .edwiser-logo,
+body.nexnav-on .navbar a[data-region="logo"],
+body.nexnav-on .navbar .navbar-brand img,
+body.nexnav-on .navbar .logo img,
+body.nexnav-on header.navbar .logo,
+body.nexnav-on header.navbar .navbar-brand {
+    display: none !important;
+}
+
+body.nexnav-on .navbar .popover-region,
+body.nexnav-on .navbar .usermenu,
+body.nexnav-on .navbar .nav-item {
+    color: var(--nexnav-text);
+}
+
+/* ---------- Rail ---------- */
+.nexnav-rail {
+    position: fixed;
+    top: var(--nexnav-gap);
+    left: var(--nexnav-gap);
+    bottom: var(--nexnav-gap);
+    z-index: 1045;
+    width: calc(var(--nexnav-w) - var(--nexnav-gap));
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.85rem 0.7rem;
+    box-sizing: border-box;
+    background: var(--nexnav-bg);
+    color: var(--nexnav-text);
+    border: 1px solid var(--nexnav-border);
+    border-radius: 22px;
+    box-shadow: var(--nexnav-shadow);
+    font-family: var(--nexnav-font);
+    transition: width 0.22s ease;
+    overflow: hidden;
+}
+
+.nexnav-rail__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.15rem 0.2rem 0.55rem;
+}
+
+/* Collapsed: stack logo above expander so they never overlap. */
+body.nexnav-on:not(.nexnav-expanded) .nexnav-rail__head {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    padding-left: 0;
+    padding-right: 0;
+}
+body.nexnav-on:not(.nexnav-expanded) .nexnav-rail__brand {
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: center;
+}
+body.nexnav-on:not(.nexnav-expanded) .nexnav-rail__iconbtn {
+    width: 1.9rem;
+    height: 1.9rem;
+}
+
+.nexnav-rail__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    flex: 1 1 auto;
+    color: var(--nexnav-text);
+    text-decoration: none !important;
+}
+.nexnav-rail__mark {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    background: var(--nexnav-accent);
+    color: #fff;
+}
+.nexnav-rail__mark .nexnav-ico { width: 1.05rem; height: 1.05rem; }
+
+/* Site logo: compact mark when collapsed, full wordmark when expanded. */
+.nexnav-rail__logo-mark {
+    width: 2.15rem;
+    height: 2.15rem;
+    object-fit: contain;
+    border-radius: 10px;
+    flex: 0 0 auto;
+    display: block;
+    background: var(--nexnav-soft);
+}
+.nexnav-rail__logo-full {
+    display: none;
+    max-height: 2.15rem;
+    max-width: 9.5rem;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    flex: 0 1 auto;
+}
+body.nexnav-expanded .nexnav-rail__logo-mark {
+    display: none;
+}
+body.nexnav-expanded .nexnav-rail__logo-full {
+    display: block;
+}
+
+.nexnav-rail__brandtext {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.15s ease;
+}
+body.nexnav-expanded .nexnav-rail__brandtext {
+    opacity: 1;
+    width: auto;
+}
+.nexnav-rail__brandtext strong {
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+.nexnav-rail__brandtext em {
+    font-style: normal;
+    font-size: 0.72rem;
+    color: var(--nexnav-muted);
+    font-weight: 600;
+}
+
+.nexnav-rail__iconbtn {
+    appearance: none;
+    border: 0;
+    background: var(--nexnav-soft);
+    color: var(--nexnav-text);
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+.nexnav-rail__iconbtn:hover { background: #e8eef8; }
+.nexnav-rail__toggle-collapse { display: none; }
+body.nexnav-expanded .nexnav-rail__toggle-expand { display: none; }
+body.nexnav-expanded .nexnav-rail__toggle-collapse { display: inline-flex; }
+
+.nexnav-rail__nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 0.15rem 0;
+}
+.nexnav-rail__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+/* Menu rows: icons always present; labels reveal when expanded. */
+.nexnav-rail__link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.55rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 14px;
+    color: #334155 !important;
+    text-decoration: none !important;
+    font-family: var(--nexnav-font) !important;
+    font-size: var(--nexnav-menu-size) !important;
+    font-weight: var(--nexnav-menu-weight) !important;
+    line-height: var(--nexnav-menu-lh) !important;
+    letter-spacing: var(--nexnav-menu-tracking) !important;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+body.nexnav-on:not(.nexnav-expanded) .nexnav-rail__link {
+    justify-content: center;
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+    gap: 0;
+}
+body.nexnav-expanded .nexnav-rail__link {
+    justify-content: flex-start;
+}
+.nexnav-rail__link:hover {
+    background: var(--nexnav-soft);
+    color: var(--nexnav-text) !important;
+}
+.nexnav-rail__link.is-active {
+    background: var(--nexnav-accent);
+    color: var(--nexnav-accent-ink) !important;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+.nexnav-rail__ico {
+    width: 1.25rem;
+    height: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    opacity: 1;
+    visibility: visible;
+}
+.nexnav-rail__ico .nexnav-ico {
+    width: 1.25rem;
+    height: 1.25rem;
+    display: block;
+}
+.nexnav-rail__label {
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0;
+    width: 0;
+    max-width: 0;
+    transition: opacity 0.15s ease;
+}
+body.nexnav-expanded .nexnav-rail__label {
+    opacity: 1;
+    width: auto;
+    max-width: none;
+}
+
+.nexnav-rail__account {
+    border-top: 1px solid var(--nexnav-border);
+    padding-top: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.nexnav-rail__section {
+    margin: 0 0 0.25rem;
+    padding: 0 0.65rem;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nexnav-muted);
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+}
+body.nexnav-expanded .nexnav-rail__section {
+    opacity: 1;
+    height: auto;
+}
+.nexnav-rail__section--apps {
+    margin-top: 0.55rem;
+}
+
+/* Hide top-bar primary / custom menus — they live in the left rail. */
+body.nexnav-on .primary-navigation,
+body.nexnav-on .moremenu,
+body.nexnav-on nav.moremenu,
+body.nexnav-on .navbar .moremenu,
+body.nexnav-on .navbar .primary-navigation,
+body.nexnav-on .navbar .custom-menu,
+body.nexnav-on .navbar .custom_menu,
+body.nexnav-on .navbar #carousel-nav,
+body.nexnav-on .top-nav .primary-navigation {
+    display: none !important;
+}
+
+.nexnav-rail__user {
+    margin-top: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.55rem;
+    border-radius: 16px;
+    background: var(--nexnav-soft);
+    border: 1px solid var(--nexnav-border);
+    min-height: 3.1rem;
+}
+body.nexnav-on:not(.nexnav-expanded) .nexnav-rail__user {
+    justify-content: center;
+    padding: 0.45rem;
+}
+.nexnav-rail__avatar {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    flex: 0 0 auto;
+}
+.nexnav-rail__usertext {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+body.nexnav-expanded .nexnav-rail__usertext {
+    opacity: 1;
+    width: auto;
+}
+.nexnav-rail__usertext strong {
+    font-size: var(--nexnav-menu-size);
+    font-weight: 650;
+    line-height: 1.15;
+    color: var(--nexnav-text);
+}
+.nexnav-rail__usertext span {
+    font-size: 0.72rem;
+    color: var(--nexnav-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Hide Nex links that leak into RemUI top custom menu. */
+body.nexnav-on .navbar a[href*="/local/learnlogic/"],
+body.nexnav-on .navbar a[href*="/local/nexcodelab/"],
+body.nexnav-on .navbar a[href*="/local/nexstack/"],
+body.nexnav-on .navbar a[href*="/local/nexinterview/"],
+body.nexnav-on .navbar a[href*="/local/nexcontest/"],
+body.nexnav-on .navbar a[href*="/local/nexbattleground/"],
+body.nexnav-on .navbar a[href*="/local/nexportfolio/"],
+body.nexnav-on .navbar a[href*="/local/nexresume/"],
+body.nexnav-on .navbar a[href*="/local/nexcourse/"],
+body.nexnav-on .navbar a[href*="/local/nexreports/"],
+body.nexnav-on .navbar a[href*="/local/nexailab/"],
+body.nexnav-on .navbar a[href*="/local/nexqbank/"],
+body.nexnav-on .navbar a[href*="/local/nexdashboard/leaderboard"],
+body.nexnav-on .navbar a[href*="/local/nexpass/"],
+body.nexnav-on .primary-navigation a[href*="/local/learnlogic/"],
+body.nexnav-on .primary-navigation a[href*="/local/nex"],
+body.nexnav-on .custom-menu a[href*="/local/learnlogic/"],
+body.nexnav-on .custom-menu a[href*="/local/nex"] {
+    display: none !important;
+}
+
+@media (max-width: 767.98px) {
+    body.nexnav-on #page,
+    body.nexnav-on #page.drawers,
+    body.nexnav-on .navbar.fixed-top,
+    body.nexnav-on header.navbar,
+    body.nexnav-on nav.navbar {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: 0 !important;
+        border-radius: 0 !important;
+        padding-top: 0 !important;
+    }
+    .nexnav-rail {
+        top: auto;
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        width: auto;
+        max-height: 70vh;
+        border-radius: 20px;
+        transform: translateY(110%);
+        transition: transform 0.22s ease;
+    }
+    body.nexnav-expanded .nexnav-rail {
+        transform: none;
+    }
+}

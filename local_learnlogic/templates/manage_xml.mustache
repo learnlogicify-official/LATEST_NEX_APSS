@@ -1,0 +1,68 @@
+{{!
+    @template local_learnlogic/manage_xml
+}}
+<div class="ll-app ll-list-page ll-app--bleed ll-manage ll-manage--modern" data-region="ll-manage-xml">
+    {{> local_learnlogic/header }}
+    {{> local_learnlogic/manage_nav }}
+
+    <div class="ll-layout ll-layout--full">
+        <div class="ll-layout__main">
+            <section class="ll-panel">
+                <header class="ll-panel__head">
+                    <h2 class="ll-panel__title">{{#str}}xmlimport, local_learnlogic{{/str}}</h2>
+                </header>
+                <p class="ll-manage__panel-lead">{{#str}}xmlimport_desc, local_learnlogic, {{bankname}}{{/str}}</p>
+
+                {{#haserror}}
+                    <div class="ll-manage-alert ll-manage-alert--info">{{error}}</div>
+                {{/haserror}}
+
+                {{#hasresults}}
+                    <div class="ll-manage-xml-summary" role="status">
+                        <span class="ll-manage-xml-stat">{{#str}}xmlstatcreated, local_learnlogic{{/str}} <strong>{{created}}</strong></span>
+                        <span class="ll-manage-xml-stat">{{#str}}xmlstatupdated, local_learnlogic{{/str}} <strong>{{updated}}</strong></span>
+                        <span class="ll-manage-xml-stat">{{#str}}xmlstatfailed, local_learnlogic{{/str}} <strong>{{failed}}</strong></span>
+                    </div>
+                {{/hasresults}}
+
+                <form class="ll-manage-xml-form" method="post" action="{{{formaction}}}" enctype="multipart/form-data">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <label class="ll-manage-xml-field">
+                        <span class="ll-manage-xml-label">{{#str}}xmlfile, local_learnlogic{{/str}}</span>
+                        <input type="file" name="xmlfile" accept=".xml,text/xml,application/xml">
+                    </label>
+                    <label class="ll-manage-xml-field">
+                        <span class="ll-manage-xml-label">{{#str}}xmlpaste, local_learnlogic{{/str}}</span>
+                        <textarea class="ll-input" name="xmlpaste" rows="12" spellcheck="false"
+                                  placeholder="&lt;nexpractice version=&quot;1.0&quot;&gt;…&lt;/nexpractice&gt;"></textarea>
+                    </label>
+                    <label class="ll-manage-xml-check">
+                        <input type="checkbox" name="nponly" value="1" checked>
+                        <span>{{#str}}xmlnponly, local_learnlogic{{/str}}</span>
+                    </label>
+                    <p class="ll-manage-xml-hint">{{#str}}xmlnponly_desc, local_learnlogic{{/str}}</p>
+                    <div class="ll-manage__panel-actions">
+                        <button type="submit" class="ll-btn ll-btn--primary">{{#str}}xmlimportsubmit, local_learnlogic{{/str}}</button>
+                        <a class="ll-btn ll-btn--secondary" href="{{{manageurl}}}">{{#str}}manage, local_learnlogic{{/str}}</a>
+                    </div>
+                </form>
+
+                <div class="ll-manage-xml-samples">
+                    <h3 class="ll-manage-xml-samples__title">{{#str}}xmlsamples, local_learnlogic{{/str}}</h3>
+
+                    <details class="ll-manage-xml-sample" open>
+                        <summary>{{#str}}xmlsample_full_title, local_learnlogic{{/str}}</summary>
+                        <p class="ll-manage-xml-hint">{{#str}}xmlsample_full_desc, local_learnlogic{{/str}}</p>
+                        <pre class="ll-manage-xml-pre">{{samplefull}}</pre>
+                    </details>
+
+                    <details class="ll-manage-xml-sample">
+                        <summary>{{#str}}xmlsample_nponly_title, local_learnlogic{{/str}}</summary>
+                        <p class="ll-manage-xml-hint">{{#str}}xmlsample_nponly_desc, local_learnlogic{{/str}}</p>
+                        <pre class="ll-manage-xml-pre">{{samplenponly}}</pre>
+                    </details>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

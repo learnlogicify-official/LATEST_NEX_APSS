@@ -1,0 +1,146 @@
+{{!
+    @template local_nexinterview/start
+}}
+<div class="nxi-start" data-region="nxi-start">
+    <header class="nxi-start__banner">
+        <div class="nxi-start__banner-veil" aria-hidden="true"></div>
+        <div class="nxi-start__banner-inner">
+            <a class="nxi-start__back" href="{{{huburl}}}">← {{#str}}backtohub, local_nexinterview{{/str}}</a>
+            <p class="nxi-start__cat">{{#str}}pluginname, local_nexinterview{{/str}}</p>
+            <h1 class="nxi-start__headline">{{tracktitle}}</h1>
+            <p class="nxi-start__lead">{{#str}}setuplead, local_nexinterview{{/str}}</p>
+        </div>
+    </header>
+
+    {{#hasongoing}}
+        <aside class="nxi-ongoing nxi-ongoing--start" role="status">
+            <div class="nxi-ongoing__copy">
+                <strong class="nxi-ongoing__title">{{#str}}ongoingtitle, local_nexinterview{{/str}}</strong>
+                <p class="nxi-ongoing__sub">
+                    {{#str}}ongoingsub_start, local_nexinterview{{/str}}
+                    {{#ongoingtrack}} · {{ongoingtrack}}{{/ongoingtrack}}
+                </p>
+            </div>
+            <a class="nxi-ongoing__cta" href="{{{resumeurl}}}">{{#str}}resumeinterview, local_nexinterview{{/str}} →</a>
+        </aside>
+    {{/hasongoing}}
+
+    <nav class="nxi-steps" data-region="steps" aria-label="{{#str}}setupprogress, local_nexinterview{{/str}}">
+        <span class="nxi-steps__item is-active" data-step="1">
+            <span class="nxi-steps__num">1</span>
+            <span class="nxi-steps__copy">
+                <span class="nxi-steps__label">{{#str}}stepresume, local_nexinterview{{/str}}</span>
+                <span class="nxi-steps__hint">{{#str}}stepresume_hint, local_nexinterview{{/str}}</span>
+            </span>
+        </span>
+        <span class="nxi-steps__line" aria-hidden="true"></span>
+        <span class="nxi-steps__item" data-step="2">
+            <span class="nxi-steps__num">2</span>
+            <span class="nxi-steps__copy">
+                <span class="nxi-steps__label">{{#str}}stepdevices, local_nexinterview{{/str}}</span>
+                <span class="nxi-steps__hint">{{#str}}stepdevices_hint, local_nexinterview{{/str}}</span>
+            </span>
+        </span>
+        <span class="nxi-steps__line" aria-hidden="true"></span>
+        <span class="nxi-steps__item" data-step="3">
+            <span class="nxi-steps__num">3</span>
+            <span class="nxi-steps__copy">
+                <span class="nxi-steps__label">{{#str}}stepgo, local_nexinterview{{/str}}</span>
+                <span class="nxi-steps__hint">{{#str}}stepgo_hint, local_nexinterview{{/str}}</span>
+            </span>
+        </span>
+    </nav>
+
+    <div class="nxi-start__card nxi-panel" data-region="step-resume">
+        <header class="nxi-panel__head">
+            <h2>{{#str}}resumetitle, local_nexinterview{{/str}}</h2>
+            <p>{{{resumesub}}}</p>
+        </header>
+
+        <div class="nxi-drop" data-region="resume-drop">
+            <input id="nxi-resume-file" class="nxi-drop__input" type="file"
+                   accept=".pdf,.txt,.md,application/pdf,text/plain"
+                   data-region="resume-file">
+            <div class="nxi-drop__visual" aria-hidden="true">
+                <svg class="nxi-drop__icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 16V7"/><path d="M8.5 10.5L12 7l3.5 3.5"/><path d="M5 18h14"/>
+                </svg>
+            </div>
+            <p class="nxi-drop__title">{{#str}}resumedrop, local_nexinterview{{/str}}</p>
+            <p class="nxi-drop__hint">{{#str}}resumeupload, local_nexinterview{{/str}}</p>
+            <p class="nxi-drop__file" data-region="resume-filename" hidden></p>
+        </div>
+
+        <details class="nxi-paste">
+            <summary>{{#str}}resumepaste, local_nexinterview{{/str}}</summary>
+            <label class="nxi-label sr-only" for="nxi-resume-text">{{#str}}resumepaste, local_nexinterview{{/str}}</label>
+            <textarea id="nxi-resume-text" class="nxi-textarea" data-region="resume-text" rows="8"
+                      placeholder="{{#str}}resumeplaceholder, local_nexinterview{{/str}}"></textarea>
+        </details>
+
+        <p class="nxi-start__hint" data-region="resume-hint" hidden></p>
+        <div class="nxi-start__actions">
+            <a class="nxi-btn-ghost" href="{{{huburl}}}">{{#str}}cancel, local_nexinterview{{/str}}</a>
+            <button type="button" class="nxi-btn-solid" data-action="to-devices">{{#str}}resumenext, local_nexinterview{{/str}}</button>
+        </div>
+    </div>
+
+    <div class="nxi-start__card nxi-panel" data-region="step-devices" hidden>
+        <header class="nxi-panel__head">
+            <h2>{{#str}}devicestitle, local_nexinterview{{/str}}</h2>
+            <p>{{#str}}devicessub, local_nexinterview{{/str}}</p>
+        </header>
+        <div class="nxi-device-warn" data-region="device-warn" hidden></div>
+
+        <div class="nxi-setup">
+            <div class="nxi-setup__preview">
+                <video data-region="setup-video" playsinline autoplay muted></video>
+                <span class="nxi-setup__live">{{#str}}previewlive, local_nexinterview{{/str}}</span>
+            </div>
+            <ul class="nxi-device-list">
+                <li data-device="mic">
+                    <span class="nxi-device-list__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+                    </span>
+                    <div>
+                        <strong>{{#str}}devicemic, local_nexinterview{{/str}}</strong>
+                        <em data-label>{{#str}}devicechecking, local_nexinterview{{/str}}</em>
+                    </div>
+                </li>
+                <li data-device="cam">
+                    <span class="nxi-device-list__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+                    </span>
+                    <div>
+                        <strong>{{#str}}devicecam, local_nexinterview{{/str}}</strong>
+                        <em data-label>{{#str}}devicechecking, local_nexinterview{{/str}}</em>
+                    </div>
+                </li>
+                <li data-device="spk">
+                    <span class="nxi-device-list__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8 8 0 0 1 0 12"/></svg>
+                    </span>
+                    <div>
+                        <strong>{{#str}}devicespk, local_nexinterview{{/str}}</strong>
+                        <em data-label>{{#str}}devicevoice, local_nexinterview{{/str}}</em>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="nxi-start__actions">
+            <button type="button" class="nxi-btn-ghost" data-action="back-resume">{{#str}}back, local_nexinterview{{/str}}</button>
+            <button type="button" class="nxi-btn-solid" data-action="enter-room" disabled
+                    data-label-idle="{{#str}}startlive, local_nexinterview{{/str}}"
+                    data-label-busy="{{#str}}enteringroom, local_nexinterview{{/str}}">{{#str}}startlive, local_nexinterview{{/str}}</button>
+        </div>
+    </div>
+
+    <div class="nxi-start__card nxi-panel nxi-start__leaving" data-region="step-leaving" hidden>
+        <div class="nxi-leaving">
+            <span class="nxi-spinner nxi-spinner--teal" aria-hidden="true"></span>
+            <h2>{{#str}}enteringroom, local_nexinterview{{/str}}</h2>
+            <p>{{#str}}enteringroom_sub, local_nexinterview{{/str}}</p>
+        </div>
+    </div>
+</div>

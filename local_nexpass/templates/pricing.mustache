@@ -1,0 +1,182 @@
+{{!
+    @template local_nexpass/pricing
+}}
+<div class="nxp-app nxp-app--catalog" data-region="nexpass-pricing">
+    <header class="nxp-hero">
+        <p class="nxp-hero__kicker">{{kicker}}</p>
+        <h1 class="nxp-hero__title">{{title}}</h1>
+        <p class="nxp-hero__sub">{{subtitle}}</p>
+        <div class="nxp-toggle" role="tablist" aria-label="{{#str}}billingperiod, local_nexpass{{/str}}">
+            <button type="button"
+                    class="nxp-toggle__btn is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-action="period"
+                    data-period="monthly">
+                {{#str}}togglemonthly, local_nexpass{{/str}}
+            </button>
+            <button type="button"
+                    class="nxp-toggle__btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-action="period"
+                    data-period="yearly">
+                {{#str}}toggleyearly, local_nexpass{{/str}}
+            </button>
+        </div>
+    </header>
+
+    {{#hasstatus}}
+    <div class="nxp-status {{#statusok}}is-ok{{/statusok}}{{#statuswarn}}is-warn{{/statuswarn}}" role="status">
+        {{statusmessage}}
+    </div>
+    {{/hasstatus}}
+
+    {{^configured}}
+    <div class="nxp-alert" role="alert">{{notconfiguredmsg}}</div>
+    {{/configured}}
+
+    <section class="nxp-section" data-region="section-platform">
+        <h2 class="nxp-section__title">{{section_platform}}</h2>
+        <p class="nxp-section__sub">{{section_platform_sub}}</p>
+        <div class="nxp-plans" role="list">
+            {{#platform}}
+            <article class="nxp-plan {{#featured}}is-featured{{/featured}} {{#dimmed}}is-dimmed{{/dimmed}}"
+                     role="listitem"
+                     data-plan="{{plan}}"
+                     data-period="{{period}}"
+                     data-region="plan-card">
+                <div class="nxp-plan__top">
+                    <h3 class="nxp-plan__title">{{label}}</h3>
+                    {{#has_discount}}
+                    <span class="nxp-plan__save">{{save_label}}</span>
+                    {{/has_discount}}
+                </div>
+                <div class="nxp-plan__price">
+                    <div class="nxp-plan__price-row">
+                        {{#has_discount}}
+                        <span class="nxp-plan__actual">{{actual_display}}</span>
+                        {{/has_discount}}
+                        <span class="nxp-plan__price-amount">{{discounted_display}}</span>
+                        <span class="nxp-plan__period">{{period_label}}</span>
+                    </div>
+                </div>
+                <ul class="nxp-plan__includes">
+                    {{#includes}}
+                    <li>{{.}}</li>
+                    {{/includes}}
+                </ul>
+                <button type="button"
+                        class="nxp-btn"
+                        data-action="buy"
+                        data-plan="{{plan}}"
+                        {{^configured}}disabled{{/configured}}>
+                    {{cta}}
+                </button>
+            </article>
+            {{/platform}}
+        </div>
+    </section>
+
+    {{#hasproducts}}
+    <section class="nxp-section" data-region="section-products">
+        <h2 class="nxp-section__title">{{section_products}}</h2>
+        <p class="nxp-section__sub">{{section_products_sub}}</p>
+        {{#products}}
+        <div class="nxp-product" data-product="{{code}}">
+            <div class="nxp-product__head">
+                <h3 class="nxp-product__title">{{label}}</h3>
+                <p class="nxp-product__desc">{{description}}</p>
+            </div>
+            <div class="nxp-plans nxp-plans--compact" role="list">
+                {{#plans}}
+                <article class="nxp-plan {{#featured}}is-featured{{/featured}} {{#dimmed}}is-dimmed{{/dimmed}}"
+                         role="listitem"
+                         data-plan="{{plan}}"
+                         data-period="{{period}}"
+                         data-region="plan-card">
+                    <div class="nxp-plan__top">
+                        <h4 class="nxp-plan__title">{{label}}</h4>
+                        {{#has_discount}}
+                        <span class="nxp-plan__save">{{save_label}}</span>
+                        {{/has_discount}}
+                    </div>
+                    <div class="nxp-plan__price">
+                        <div class="nxp-plan__price-row">
+                            {{#has_discount}}
+                            <span class="nxp-plan__actual">{{actual_display}}</span>
+                            {{/has_discount}}
+                            <span class="nxp-plan__price-amount">{{discounted_display}}</span>
+                            <span class="nxp-plan__period">{{period_label}}</span>
+                        </div>
+                    </div>
+                    <ul class="nxp-plan__includes">
+                        {{#includes}}
+                        <li>{{.}}</li>
+                        {{/includes}}
+                    </ul>
+                    <button type="button"
+                            class="nxp-btn"
+                            data-action="buy"
+                            data-plan="{{plan}}"
+                            {{^configured}}disabled{{/configured}}>
+                        {{cta}}
+                    </button>
+                </article>
+                {{/plans}}
+            </div>
+        </div>
+        {{/products}}
+    </section>
+    {{/hasproducts}}
+
+    {{#hascourses}}
+    <section class="nxp-section" data-region="section-courses">
+        <h2 class="nxp-section__title">{{section_courses}}</h2>
+        <p class="nxp-section__sub">{{section_courses_sub}}</p>
+        <div class="nxp-plans nxp-plans--courses" role="list">
+            {{#courses}}
+            <article class="nxp-plan is-featured"
+                     role="listitem"
+                     data-plan="{{plan}}"
+                     data-period="onetime"
+                     data-region="course-card">
+                <div class="nxp-plan__top">
+                    <h3 class="nxp-plan__title">{{label}}</h3>
+                    {{#has_discount}}
+                    <span class="nxp-plan__save">{{save_label}}</span>
+                    {{/has_discount}}
+                </div>
+                <div class="nxp-plan__price">
+                    <div class="nxp-plan__price-row">
+                        {{#has_discount}}
+                        <span class="nxp-plan__actual">{{actual_display}}</span>
+                        {{/has_discount}}
+                        <span class="nxp-plan__price-amount">{{discounted_display}}</span>
+                        <span class="nxp-plan__period">{{period_label}}</span>
+                    </div>
+                </div>
+                {{#description}}
+                <p class="nxp-plan__desc">{{description}}</p>
+                {{/description}}
+                <ul class="nxp-plan__includes">
+                    {{#includes}}
+                    <li>{{.}}</li>
+                    {{/includes}}
+                </ul>
+                <button type="button"
+                        class="nxp-btn"
+                        data-action="buy"
+                        data-plan="{{plan}}"
+                        {{^configured}}disabled{{/configured}}>
+                    {{cta}}
+                </button>
+            </article>
+            {{/courses}}
+        </div>
+    </section>
+    {{/hascourses}}
+
+    <p class="nxp-note" data-region="status" hidden></p>
+    <p class="nxp-foot">{{footer}}</p>
+</div>

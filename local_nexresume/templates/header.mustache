@@ -1,0 +1,33 @@
+{{!
+    @template local_nexresume/header
+    NexResume banner — same language as NexPractice / NexInterview (stats as rings inside).
+}}
+<section class="nxf-header" data-region="nxf-header">
+    <div class="nxf-header__banner">
+        <div class="nxf-header__rays" aria-hidden="true"></div>
+        <div class="nxf-header__inner">
+            <div class="nxf-header__copy">
+                <span class="nxf-header__cat">{{eyebrow}}</span>
+                <h1 class="nxf-header__title">{{title}}</h1>
+                <p class="nxf-header__sub">{{subtitle}}</p>
+            </div>
+            {{#hasstats}}
+                <div class="nxf-header__rings" data-region="header-stats">
+                    {{#stats}}
+                        <div class="nxf-wring nxf-wring--{{key}}">
+                            <div class="nxf-wring__dial" data-region="ring-{{key}}" data-pct="{{pct}}">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <circle class="nxf-wring__track" cx="50" cy="50" r="42"></circle>
+                                    <circle class="nxf-wring__prog" cx="50" cy="50" r="42"
+                                            style="stroke-dasharray: {{dash}} 264;"></circle>
+                                </svg>
+                                <strong class="nxf-wring__value" data-header-stat="{{key}}">{{value}}</strong>
+                            </div>
+                            <span class="nxf-wring__label">{{label}}</span>
+                        </div>
+                    {{/stats}}
+                </div>
+            {{/hasstats}}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,30 @@
+{{!
+    @template local_nexcontest/standings
+}}
+<div class="ll-app ll-list-page ll-app--bleed nxc-app" data-region="nxc-standings" data-contestid="{{contestid}}">
+    {{> local_learnlogic/header }}
+    {{> local_nexcontest/contest_topnav }}
+
+    <div class="ll-layout ll-layout--full">
+        <section class="ll-panel">
+            <header class="ll-panel__head nxc-standings__head">
+                <div>
+                    <h2 class="ll-panel__title">{{#str}}standings, local_nexcontest{{/str}}</h2>
+                    <p class="nxc-board-sub">{{#str}}icpchint, local_nexcontest{{/str}}</p>
+                </div>
+                <div class="nxc-standings__actions">
+                    <label class="nxc-standings__filter">
+                        <span>{{#str}}college, local_nexcontest{{/str}}</span>
+                        <select class="ll-input" data-filter="institution">
+                            <option value="">{{#str}}allcolleges, local_nexcontest{{/str}}</option>
+                        </select>
+                    </label>
+                    <span class="ll-chip ll-chip--warn" data-region="freeze" hidden>{{#str}}frozen, local_nexcontest{{/str}}</span>
+                </div>
+            </header>
+            <div class="nxc-standings__table-wrap" data-region="table">
+                <p class="ll-empty">{{#str}}loading, local_nexcontest{{/str}}</p>
+            </div>
+        </section>
+    </div>
+</div>

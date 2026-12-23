@@ -1,0 +1,143 @@
+{{!
+    @template local_nexcontest/contest
+    Hub (problem list + stages) or Practice IDE once a problem is opened.
+}}
+{{#hubmode}}
+<div class="ll-app ll-list-page ll-app--bleed nxc-app" data-region="nxc-hub-app">
+    {{> local_learnlogic/header }}
+    {{> local_nexcontest/contest_topnav }}
+{{/hubmode}}
+<div class="nxc-contest-shell{{#hubmode}} nxc-contest-shell--hub{{/hubmode}}"
+     data-region="nxc-contest"
+     data-contestid="{{contestid}}"
+     data-hub="{{#hubmode}}1{{/hubmode}}{{^hubmode}}0{{/hubmode}}">
+    <div class="nxc-overlay" data-region="overlay" hidden>
+        <div class="nxc-overlay__card">
+            <h2 data-region="overlay-title">{{contestname}}</h2>
+            <p data-region="overlay-msg"></p>
+            <button type="button" class="ll-btn ll-btn--primary" data-action="register">{{#str}}register, local_nexcontest{{/str}}</button>
+            <a class="ll-btn ll-btn--ghost" href="{{{lobbyurl}}}">{{#str}}backtolobby, local_nexcontest{{/str}}</a>
+        </div>
+    </div>
+
+    {{! Shared chrome — hub bar uses it in place; IDE mounts it into the Practice topbar. }}
+    <div class="nxc-contest-chrome{{#hubmode}} nxc-contest-chrome--hub{{/hubmode}}" data-region="contest-chrome"{{^hubmode}} hidden{{/hubmode}}>
+        <div class="nxc-contest-chrome__stat nxc-contest-chrome__stat--clock" title="{{#str}}timeremaining, local_nexcontest{{/str}}" data-region="clock-stat">
+            <span class="nxc-contest-chrome__label">{{#str}}timeremaining, local_nexcontest{{/str}}</span>
+            <strong class="nxc-contest-chrome__clock" data-region="clock">--:--</strong>
+        </div>
+        <div class="nxc-contest-chrome__stat">
+            <span class="nxc-contest-chrome__label">{{#str}}score, local_nexcontest{{/str}}</span>
+            <strong data-region="score">0</strong>
+        </div>
+        <div class="nxc-contest-chrome__stat">
+            <span class="nxc-contest-chrome__label">{{#str}}solved, local_nexcontest{{/str}}</span>
+            <strong data-region="solved">0</strong>
+        </div>
+        {{#hubmode}}
+        <div class="nxc-contest-chrome__stat">
+            <span class="nxc-contest-chrome__label">{{#str}}penalty, local_nexcontest{{/str}}</span>
+            <strong data-region="penalty">0</strong>
+        </div>
+        {{/hubmode}}
+        <div class="nxc-contest-chrome__stat">
+            <span class="nxc-contest-chrome__label">{{#str}}yourrank, local_nexcontest{{/str}}</span>
+            <strong data-region="rank">—</strong>
+        </div>
+        <span class="nxc-contest-chrome__frozen" data-region="freeze" hidden>{{#str}}frozen, local_nexcontest{{/str}}</span>
+        <button type="button" class="nxc-contest-chrome__shield" data-action="toggle-shield" hidden>
+            {{#str}}useshield, local_nexcontest{{/str}}
+        </button>
+    </div>
+
+    {{^hubmode}}
+    {{! Mounted into the Practice left rail — text-only Stages control. }}
+    <button type="button" class="nxc-nav-railbtn ll-np__railbtn" data-action="toggle-contest-nav"
+            data-region="contest-nav-rail-toggle" aria-pressed="false"
+            title="{{#str}}stages, local_nexcontest{{/str}}">
+        <span data-region="nav-toggle-label">{{#str}}stages, local_nexcontest{{/str}}</span>
+    </button>
+    {{/hubmode}}
+
+    <aside class="nxc-contest-nav{{#hubmode}} nxc-contest-nav--hub{{/hubmode}}" data-region="contest-nav"{{^hubmode}} hidden{{/hubmode}}>
+        <div class="nxc-contest-nav__head">
+            <div class="nxc-contest-nav__head-row">
+                <div class="nxc-contest-nav__titles">
+                    <span class="nxc-contest-nav__eyebrow">{{#str}}stages, local_nexcontest{{/str}}</span>
+                    <strong data-region="contest-title">{{contestname}}</strong>
+                </div>
+                <button type="button" class="nxc-contest-nav__collapse" data-action="toggle-contest-nav"
+                        title="{{#str}}hidestages, local_nexcontest{{/str}}" aria-label="{{#str}}hidestages, local_nexcontest{{/str}}">
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10.2 3.2 5.4 8l4.8 4.8"/>
+                    </svg>
+                </button>
+            </div>
+            {{^hubmode}}
+                <a class="nxc-contest-nav__link" href="{{{huburl}}}">{{#str}}backtoproblems, local_nexcontest{{/str}}</a>
+            {{/hubmode}}
+        </div>
+        <div class="nxc-contest-nav__filters">
+            <input type="search" class="nxc-contest-nav__search" data-region="search"
+                   placeholder="{{#str}}searchproblems, local_nexcontest{{/str}}"/>
+            <select class="nxc-contest-nav__select" data-region="status-filter">
+                <option value="any">{{#str}}statusany, local_nexcontest{{/str}}</option>
+                <option value="unsolved">{{#str}}statusunsolved, local_nexcontest{{/str}}</option>
+                <option value="attempted">{{#str}}statusattempted, local_nexcontest{{/str}}</option>
+                <option value="accepted">{{#str}}statusaccepted, local_nexcontest{{/str}}</option>
+            </select>
+        </div>
+        <div class="nxc-contest-nav__stages" data-region="stages"></div>
+    </aside>
+
+    {{#hubmode}}
+    <div class="nxc-hub" data-region="contest-hub">
+        <div class="nxc-hub__chrome-slot" data-region="hub-chrome-slot"></div>
+        <main class="nxc-hub__main nxc-hub__main--tabs">
+            <header class="nxc-hub__toolbar">
+                <div>
+                    <h2 class="nxc-hub__panel-title">{{#str}}problemlisthubtitle, local_nexcontest{{/str}}</h2>
+                    <p class="nxc-hub__panel-sub">{{#str}}problemlisthub, local_nexcontest{{/str}}</p>
+                </div>
+            </header>
+
+            <div class="nxc-stage-tabs" data-region="stage-tabs" role="tablist" aria-label="{{#str}}stages, local_nexcontest{{/str}}"></div>
+
+            <div class="nxc-hub__filters">
+                <label class="nxc-hub__search">
+                    <span class="ll-ico ll-ico--search" aria-hidden="true"></span>
+                    <input type="search" class="ll-input" data-region="hub-search"
+                           placeholder="{{#str}}searchproblems, local_nexcontest{{/str}}" autocomplete="off"/>
+                </label>
+                <select class="ll-input nxc-hub__select" data-region="hub-status" aria-label="{{#str}}filterstatus, local_nexcontest{{/str}}">
+                    <option value="any">{{#str}}statusany, local_nexcontest{{/str}}</option>
+                    <option value="unsolved">{{#str}}statusunsolved, local_nexcontest{{/str}}</option>
+                    <option value="attempted">{{#str}}statusattempted, local_nexcontest{{/str}}</option>
+                    <option value="accepted">{{#str}}statusaccepted, local_nexcontest{{/str}}</option>
+                </select>
+                <select class="ll-input nxc-hub__select" data-region="hub-difficulty" aria-label="{{#str}}filterdifficulty, local_nexcontest{{/str}}">
+                    <option value="">{{#str}}diffany, local_nexcontest{{/str}}</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                    <option value="veryhard">Very hard</option>
+                </select>
+            </div>
+
+            <div class="nxc-hub__list" data-region="hub-problist">
+                <p class="nxc-muted">{{#str}}loading, local_nexcontest{{/str}}</p>
+            </div>
+            <div class="nxc-hub__pager" data-region="hub-pager" hidden></div>
+        </main>
+    </div>
+    {{/hubmode}}
+
+    {{^hubmode}}
+    <div class="nxc-ide-host" data-region="ide-host">
+        {{> local_learnlogic/problem }}
+    </div>
+    {{/hubmode}}
+</div>
+{{#hubmode}}
+</div>
+{{/hubmode}}

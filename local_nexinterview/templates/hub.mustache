@@ -1,0 +1,126 @@
+{{!
+    @template local_nexinterview/hub
+}}
+<div class="nxi-app nxi-app--bleed" data-region="nxi-hub">
+    {{> local_nexinterview/header }}
+
+    <nav class="nxi-topnav" aria-label="{{#str}}pluginname, local_nexinterview{{/str}}">
+        <a class="nxi-topnav__item is-active" href="{{{huburl}}}">
+            {{#str}}navinterviews, local_nexinterview{{/str}}
+        </a>
+        <a class="nxi-topnav__item" href="{{{reportsurl}}}">
+            {{#str}}viewreports, local_nexinterview{{/str}}
+        </a>
+        {{#canviewall}}
+            <a class="nxi-topnav__item" href="{{{allreportsurl}}}">
+                {{#str}}allreports, local_nexinterview{{/str}}
+            </a>
+        {{/canviewall}}
+        {{#canmanage}}
+            <a class="nxi-topnav__item nxi-topnav__item--right" href="{{{manageurl}}}">
+                {{#str}}manageinterviewers, local_nexinterview{{/str}}
+            </a>
+        {{/canmanage}}
+    </nav>
+
+    <section class="nxi-hub">
+        {{#hasongoing}}
+            <aside class="nxi-ongoing" role="status">
+                <div class="nxi-ongoing__copy">
+                    <strong class="nxi-ongoing__title">{{#str}}ongoingtitle, local_nexinterview{{/str}}</strong>
+                    <p class="nxi-ongoing__sub">
+                        {{#str}}ongoingsub, local_nexinterview{{/str}}
+                        {{#ongoingtrack}} · {{ongoingtrack}}{{/ongoingtrack}}
+                        {{#ongoingstarted}} · {{ongoingstarted}}{{/ongoingstarted}}
+                    </p>
+                </div>
+                <a class="nxi-ongoing__cta" href="{{{resumeurl}}}">{{#str}}resumeinterview, local_nexinterview{{/str}}</a>
+            </aside>
+        {{/hasongoing}}
+
+        {{#hascustom}}
+            <div class="nxi-hub__intro">
+                <h2>{{customtitle}}</h2>
+                <p>{{customsub}}</p>
+            </div>
+            <div class="nxi-tracks">
+                {{#customtracks}}
+                    <a class="nxi-track nxi-track--custom" href="{{{url}}}">
+                        <span class="nxi-track__icon" aria-hidden="true">{{icon}}</span>
+                        <div class="nxi-track__body">
+                            <div class="nxi-track__top">
+                                <strong class="nxi-track__title">{{title}}</strong>
+                                <span class="nxi-track__meta">{{duration}}</span>
+                            </div>
+                            <p class="nxi-track__sub">{{subtitle}}</p>
+                            {{#hasfocus}}
+                                <ul class="nxi-track__tags">
+                                    {{#focus}}
+                                        <li>{{label}}</li>
+                                    {{/focus}}
+                                </ul>
+                            {{/hasfocus}}
+                        </div>
+                        <span class="nxi-track__cta">{{#str}}startinterview, local_nexinterview{{/str}}</span>
+                    </a>
+                {{/customtracks}}
+            </div>
+        {{/hascustom}}
+
+        {{#hasresume}}
+            <div class="nxi-hub__intro">
+                <h2>{{resumetitle}}</h2>
+                <p>{{resumesubhub}}</p>
+            </div>
+            <div class="nxi-tracks">
+                {{#resumetracks}}
+                    <a class="nxi-track nxi-track--{{id}}" href="{{{url}}}">
+                        <span class="nxi-track__icon" aria-hidden="true">{{icon}}</span>
+                        <div class="nxi-track__body">
+                            <div class="nxi-track__top">
+                                <strong class="nxi-track__title">{{title}}</strong>
+                                <span class="nxi-track__meta">{{duration}}</span>
+                            </div>
+                            <p class="nxi-track__sub">{{subtitle}}</p>
+                            {{#hasfocus}}
+                                <ul class="nxi-track__tags">
+                                    {{#focus}}
+                                        <li>{{label}}</li>
+                                    {{/focus}}
+                                </ul>
+                            {{/hasfocus}}
+                        </div>
+                        <span class="nxi-track__cta">{{#str}}startinterview, local_nexinterview{{/str}}</span>
+                    </a>
+                {{/resumetracks}}
+            </div>
+        {{/hasresume}}
+
+        <div class="nxi-hub__intro">
+            <h2>{{defaulttitle}}</h2>
+            <p>{{defaultsub}}</p>
+        </div>
+        <div class="nxi-tracks">
+            {{#tracks}}
+                <a class="nxi-track nxi-track--{{id}}" href="{{{url}}}">
+                    <span class="nxi-track__icon" aria-hidden="true">{{icon}}</span>
+                    <div class="nxi-track__body">
+                        <div class="nxi-track__top">
+                            <strong class="nxi-track__title">{{title}}</strong>
+                            <span class="nxi-track__meta">{{duration}}</span>
+                        </div>
+                        <p class="nxi-track__sub">{{subtitle}}</p>
+                        {{#hasfocus}}
+                            <ul class="nxi-track__tags">
+                                {{#focus}}
+                                    <li>{{label}}</li>
+                                {{/focus}}
+                            </ul>
+                        {{/hasfocus}}
+                    </div>
+                    <span class="nxi-track__cta">{{#str}}startinterview, local_nexinterview{{/str}}</span>
+                </a>
+            {{/tracks}}
+        </div>
+    </section>
+</div>

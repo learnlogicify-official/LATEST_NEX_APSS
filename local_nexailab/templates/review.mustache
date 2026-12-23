@@ -1,0 +1,44 @@
+{{!
+    @template local_nexailab/review
+}}
+<div class="nxa-app" data-region="nxa-review">
+    {{> local_nexailab/header}}
+    {{> local_nexailab/nav}}
+
+    <section class="nxa-section">
+        <div class="nxa-section__head"><h2 class="nxa-section__title">{{#str}}queue_pending, local_nexailab{{/str}}</h2></div>
+        {{#haspending}}
+        <table class="nxa-table">
+            <thead><tr>
+                <th>{{#str}}learner, local_nexailab{{/str}}</th><th>{{#str}}track, local_nexailab{{/str}}</th>
+                <th>{{#str}}submittedon, local_nexailab{{/str}}</th><th></th>
+            </tr></thead>
+            <tbody>
+                {{#pending}}
+                <tr><td>{{learner}}</td><td>{{track}}</td><td>{{date}}</td>
+                    <td><a class="nxa-btn nxa-btn--small" href="{{{url}}}">{{#str}}openreview, local_nexailab{{/str}}</a></td></tr>
+                {{/pending}}
+            </tbody>
+        </table>
+        {{/haspending}}
+        {{^haspending}}<div class="nxa-panel"><p class="nxa-panel__hint">{{#str}}nothingtoreview, local_nexailab{{/str}}</p></div>{{/haspending}}
+    </section>
+
+    {{#hasdone}}
+    <section class="nxa-section">
+        <div class="nxa-section__head"><h2 class="nxa-section__title">{{#str}}queue_done, local_nexailab{{/str}}</h2></div>
+        <table class="nxa-table">
+            <thead><tr>
+                <th>{{#str}}learner, local_nexailab{{/str}}</th><th>{{#str}}track, local_nexailab{{/str}}</th>
+                <th>{{#str}}status_reviewed, local_nexailab{{/str}}</th><th>{{#str}}score, local_nexailab{{/str}}</th><th></th>
+            </tr></thead>
+            <tbody>
+                {{#done}}
+                <tr><td>{{learner}}</td><td>{{track}}</td><td>{{date}}</td><td>{{score}}%</td>
+                    <td><a class="nxa-btn nxa-btn--ghost nxa-btn--small" href="{{{url}}}">{{#str}}viewresult, local_nexailab{{/str}}</a></td></tr>
+                {{/done}}
+            </tbody>
+        </table>
+    </section>
+    {{/hasdone}}
+</div>

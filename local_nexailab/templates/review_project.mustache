@@ -1,0 +1,83 @@
+{{!
+    @template local_nexailab/review_project
+}}
+<div class="nxa-app" data-region="nxa-review-project">
+    {{> local_nexailab/header}}
+    {{> local_nexailab/nav}}
+
+    <div class="nxa-status">
+        <a class="nxa-btn nxa-btn--ghost nxa-btn--small" href="{{{backurl}}}">&larr; {{#str}}review_title, local_nexailab{{/str}}</a>
+        <span class="nxa-pill {{statusclass}}">{{statuslabel}}</span>
+    </div>
+
+    <div class="nxa-work">
+        <div>
+            <h2 class="nxa-section__title" style="margin-bottom:0.6rem">{{#str}}evidence, local_nexailab{{/str}}</h2>
+            {{> local_nexailab/project_evidence}}
+        </div>
+
+        <div>
+            <div class="nxa-panel">
+                <h3 class="nxa-panel__title">{{#str}}rubricscoring, local_nexailab{{/str}}</h3>
+
+                {{#canreview}}
+                <form method="post" action="{{{posturl}}}" data-region="nxa-review-form">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <table class="nxa-rubric">
+                        <thead><tr>
+                            <th>{{#str}}criterion, local_nexailab{{/str}}</th>
+                            <th>{{#str}}criterionscore, local_nexailab{{/str}}</th>
+                        </tr></thead>
+                        <tbody>
+                            {{#rows}}
+                            <tr>
+                                <td>
+                                    <b>{{label}}</b> <span class="nxa-pill">{{weight}}%</span>
+                                    <span class="nxa-rubric__hint">{{hint}}</span>
+                                    <input type="text" class="nxa-input" style="margin-top:0.4rem" name="comment_{{key}}"
+                                        value="{{comment}}" maxlength="600" placeholder="{{#str}}reviewcomment, local_nexailab{{/str}}">
+                                </td>
+                                <td><input type="number" min="0" max="100" name="score_{{key}}" value="{{score}}"></td>
+                            </tr>
+                            {{/rows}}
+                        </tbody>
+                    </table>
+                    <div class="nxa-field" style="margin-top:0.9rem">
+                        <label class="nxa-label" for="nxa-feedback">{{#str}}overallfeedback, local_nexailab{{/str}}</label>
+                        <textarea class="nxa-textarea" id="nxa-feedback" name="feedback" rows="5" style="min-height:7rem">{{feedback}}</textarea>
+                    </div>
+                    <div class="nxa-actions">
+                        {{#aienabled}}
+                        <button type="button" class="nxa-btn nxa-btn--ghost" data-action="nxa-aidraft">{{#str}}aidraft, local_nexailab{{/str}}</button>
+                        {{/aienabled}}
+                        <button type="submit" class="nxa-btn nxa-btn--ghost" name="publish" value="revision">{{#str}}requestrevision, local_nexailab{{/str}}</button>
+                        <button type="submit" class="nxa-btn" name="publish" value="publish">{{#str}}publishreview, local_nexailab{{/str}}</button>
+                    </div>
+                    <p class="nxa-note">{{#str}}aidraftnote, local_nexailab{{/str}}</p>
+                    <div class="nxa-error" data-region="nxa-error" role="alert" hidden></div>
+                </form>
+                {{/canreview}}
+
+                {{#alreadyreviewed}}
+                {{#hasfinal}}
+                <div class="nxa-score nxa-score--pass">
+                    <span class="nxa-score__num">{{finalscore}}%</span>
+                    <span class="nxa-score__bar"><span class="nxa-score__fill" style="width: {{finalscore}}%"></span></span>
+                </div>
+                {{/hasfinal}}
+                <table class="nxa-rubric">
+                    <tbody>
+                        {{#rows}}
+                        <tr>
+                            <td><b>{{label}}</b> <span class="nxa-pill">{{weight}}%</span>{{#comment}}<span class="nxa-rubric__hint">{{comment}}</span>{{/comment}}</td>
+                            <td>{{score}}</td>
+                        </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+                {{#feedback}}<pre class="nxa-longtext" style="margin-top:0.8rem">{{feedback}}</pre>{{/feedback}}
+                {{/alreadyreviewed}}
+            </div>
+        </div>
+    </div>
+</div>

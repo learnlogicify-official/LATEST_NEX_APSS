@@ -1,0 +1,100 @@
+{{!
+    @template local_nexnav/sidebar
+
+    Collapsible Marketerz-style rail. Starts collapsed (icons only).
+    Site logo + all primary/custom/Nex menus live here (not in the top bar).
+}}
+<aside id="nexnav-rail" class="nexnav-rail" data-region="nexnav-rail" aria-label="{{title}}">
+    <div class="nexnav-rail__head">
+        <a class="nexnav-rail__brand" href="{{{homeurl}}}" title="{{title}}">
+            {{#haslogo}}
+            <img class="nexnav-rail__logo-mark"
+                 src="{{{logocompact}}}"
+                 alt="{{title}}"
+                 loading="lazy" />
+            <img class="nexnav-rail__logo-full"
+                 src="{{{logofull}}}"
+                 alt=""
+                 loading="lazy" />
+            {{/haslogo}}
+            {{^haslogo}}
+            <span class="nexnav-rail__mark" aria-hidden="true">{{{brandicon}}}</span>
+            <span class="nexnav-rail__brandtext">
+                <strong>{{title}}</strong>
+                <em>{{versionlabel}}</em>
+            </span>
+            {{/haslogo}}
+        </a>
+        <button type="button"
+                class="nexnav-rail__iconbtn"
+                data-action="nexnav-toggle"
+                aria-expanded="false"
+                title="{{togglelabel}}">
+            <span class="nexnav-rail__toggle-expand" aria-hidden="true">{{{expandicon}}}</span>
+            <span class="nexnav-rail__toggle-collapse" aria-hidden="true">{{{collapseicon}}}</span>
+        </button>
+    </div>
+
+    <nav class="nexnav-rail__nav" aria-label="{{title}}">
+        <ul class="nexnav-rail__list">
+            {{#corelinks}}
+            <li>
+                <a class="nexnav-rail__link {{#active}}is-active{{/active}}"
+                   href="{{{url}}}"
+                   title="{{label}}">
+                    <span class="nexnav-rail__ico" aria-hidden="true">{{{icon}}}</span>
+                    <span class="nexnav-rail__label">{{label}}</span>
+                </a>
+            </li>
+            {{/corelinks}}
+            {{#hascustom}}
+            {{#customlinks}}
+            <li>
+                <a class="nexnav-rail__link {{#active}}is-active{{/active}}"
+                   href="{{{url}}}"
+                   title="{{label}}">
+                    <span class="nexnav-rail__ico" aria-hidden="true">{{{icon}}}</span>
+                    <span class="nexnav-rail__label">{{label}}</span>
+                </a>
+            </li>
+            {{/customlinks}}
+            {{/hascustom}}
+        </ul>
+
+        {{#hasnex}}
+        <p class="nexnav-rail__section nexnav-rail__section--apps">{{appslabel}}</p>
+        <ul class="nexnav-rail__list">
+            {{#nexlinks}}
+            <li>
+                <a class="nexnav-rail__link {{#active}}is-active{{/active}}"
+                   href="{{{url}}}"
+                   title="{{label}}">
+                    <span class="nexnav-rail__ico" aria-hidden="true">{{{icon}}}</span>
+                    <span class="nexnav-rail__label">{{label}}</span>
+                </a>
+            </li>
+            {{/nexlinks}}
+        </ul>
+        {{/hasnex}}
+    </nav>
+
+    <div class="nexnav-rail__account">
+        <p class="nexnav-rail__section">{{accountlabel}}</p>
+        <a class="nexnav-rail__link" href="{{{profileurl}}}" title="{{profilelabel}}">
+            <span class="nexnav-rail__ico" aria-hidden="true">{{{profileicon}}}</span>
+            <span class="nexnav-rail__label">{{profilelabel}}</span>
+        </a>
+        <a class="nexnav-rail__link" href="{{{prefsurl}}}" title="{{prefslabel}}">
+            <span class="nexnav-rail__ico" aria-hidden="true">{{{settingsicon}}}</span>
+            <span class="nexnav-rail__label">{{prefslabel}}</span>
+        </a>
+    </div>
+
+    <div class="nexnav-rail__user">
+        <div class="nexnav-rail__avatar" aria-hidden="true">{{userinitials}}</div>
+        <div class="nexnav-rail__usertext">
+            <strong>{{username}}</strong>
+            <span>{{useremail}}</span>
+        </div>
+    </div>
+</aside>

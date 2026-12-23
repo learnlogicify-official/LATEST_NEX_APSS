@@ -1,0 +1,33 @@
+{{!
+    @template local_nexcodelab/header
+    NexCodeLab banner — same language as NexDashboard / NexPractice (stats as rings inside).
+}}
+<section class="ncl-header" data-region="ncl-header">
+    <div class="ncl-header__banner">
+        <div class="ncl-header__rays" aria-hidden="true"></div>
+        <div class="ncl-header__inner">
+            <div class="ncl-header__copy">
+                <span class="ncl-header__cat">{{eyebrow}}</span>
+                <h1 class="ncl-header__title">{{title}}</h1>
+                <p class="ncl-header__sub">{{subtitle}}</p>
+            </div>
+            {{#hasstats}}
+                <div class="ncl-header__rings" data-region="header-stats">
+                    {{#stats}}
+                        <div class="ncl-wring ncl-wring--{{key}}">
+                            <div class="ncl-wring__dial" data-region="ring-{{key}}" data-pct="{{pct}}">
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <circle class="ncl-wring__track" cx="50" cy="50" r="42"></circle>
+                                    <circle class="ncl-wring__prog" cx="50" cy="50" r="42"
+                                            style="stroke-dasharray: {{dash}} 264;"></circle>
+                                </svg>
+                                <strong class="ncl-wring__value" data-header-stat="{{key}}">{{value}}</strong>
+                            </div>
+                            <span class="ncl-wring__label">{{label}}</span>
+                        </div>
+                    {{/stats}}
+                </div>
+            {{/hasstats}}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,105 @@
+{{!
+    @template local_nexinterview/reports
+}}
+<div class="nxi-app nxi-app--bleed" data-region="nxi-reports">
+    <section class="nxi-reports-page">
+        <div class="nxi-reports__nav">
+            <a class="nxi-back" href="{{{huburl}}}">← {{#str}}backtohub, local_nexinterview{{/str}}</a>
+            {{#canviewall}}
+                {{#showall}}
+                    <a class="nxi-back" href="{{{myreportsurl}}}">{{#str}}myreports, local_nexinterview{{/str}}</a>
+                {{/showall}}
+                {{^showall}}
+                    <a class="nxi-back" href="{{{allreportsurl}}}">{{#str}}allreports, local_nexinterview{{/str}}</a>
+                {{/showall}}
+            {{/canviewall}}
+        </div>
+
+        <header class="nxi-reports__hero">
+            <div class="nxi-reports__hero-main">
+                <p class="nxi-reports__eyebrow">{{#str}}feedbackeyebrow, local_nexinterview{{/str}}</p>
+                <h1>{{pagetitle}}</h1>
+                <p class="nxi-reports__sub">{{pagesub}}</p>
+            </div>
+        </header>
+
+        {{#hashistory}}
+            <div class="nxi-table-wrap">
+                <table class="nxi-table nxi-reports-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}}col_date, local_nexinterview{{/str}}</th>
+                            {{#showstudent}}
+                                <th scope="col">{{#str}}col_student, local_nexinterview{{/str}}</th>
+                                <th scope="col">{{#str}}col_institution, local_nexinterview{{/str}}</th>
+                            {{/showstudent}}
+                            <th scope="col">{{#str}}col_track, local_nexinterview{{/str}}</th>
+                            <th scope="col" class="nxi-table__num">{{#str}}col_score, local_nexinterview{{/str}}</th>
+                            <th scope="col" class="nxi-table__action">{{#str}}col_action, local_nexinterview{{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#history}}
+                            <tr>
+                                <td>{{datedisplay}}</td>
+                                {{#showstudent}}
+                                    <td>{{student}}</td>
+                                    <td>{{institution}}</td>
+                                {{/showstudent}}
+                                <td>{{track}}</td>
+                                <td class="nxi-table__num">
+                                    <span class="nxi-scorechip nxi-scorechip--{{scoreclass}}">{{score}}</span>
+                                </td>
+                                <td class="nxi-table__action">
+                                    <a class="nxi-table__link" href="{{{url}}}">{{#str}}viewreport, local_nexinterview{{/str}}</a>
+                                </td>
+                            </tr>
+                        {{/history}}
+                    </tbody>
+                </table>
+            </div>
+
+            {{#haspager}}
+                {{#pager}}
+                <nav class="nxi-pager" aria-label="{{#str}}reportstitle, local_nexinterview{{/str}}">
+                    <div class="nxi-pager__meta">{{showing}}</div>
+                    <div class="nxi-pager__controls">
+                        {{#hasprev}}
+                            <a class="nxi-pager__btn" href="{{{prevurl}}}">{{#str}}pagination_prev, local_nexinterview{{/str}}</a>
+                        {{/hasprev}}
+                        {{^hasprev}}
+                            <span class="nxi-pager__btn is-disabled">{{#str}}pagination_prev, local_nexinterview{{/str}}</span>
+                        {{/hasprev}}
+                        {{#pages}}
+                            {{#ellipsis}}
+                                <span class="nxi-pager__ellipsis" aria-hidden="true">…</span>
+                            {{/ellipsis}}
+                            {{^ellipsis}}
+                                {{#iscurrent}}
+                                    <span class="nxi-pager__btn is-active" aria-current="page">{{page}}</span>
+                                {{/iscurrent}}
+                                {{^iscurrent}}
+                                    <a class="nxi-pager__btn" href="{{{url}}}">{{page}}</a>
+                                {{/iscurrent}}
+                            {{/ellipsis}}
+                        {{/pages}}
+                        {{#hasnext}}
+                            <a class="nxi-pager__btn" href="{{{nexturl}}}">{{#str}}pagination_next, local_nexinterview{{/str}}</a>
+                        {{/hasnext}}
+                        {{^hasnext}}
+                            <span class="nxi-pager__btn is-disabled">{{#str}}pagination_next, local_nexinterview{{/str}}</span>
+                        {{/hasnext}}
+                    </div>
+                </nav>
+                {{/pager}}
+            {{/haspager}}
+        {{/hashistory}}
+        {{^hashistory}}
+            <div class="nxi-panel nxi-panel--empty">
+                <h2>{{#str}}historyempty, local_nexinterview{{/str}}</h2>
+                <p>{{#str}}historyempty_sub, local_nexinterview{{/str}}</p>
+                <a class="nxi-btn-solid" href="{{{huburl}}}">{{#str}}backtohub, local_nexinterview{{/str}}</a>
+            </div>
+        {{/hashistory}}
+    </section>
+</div>
