@@ -11,6 +11,7 @@
 require_once(__DIR__ . '/../../config.php');
 require_once(__DIR__ . '/lib.php');
 require_once(__DIR__ . '/classes/local/templates.php');
+require_once(__DIR__ . '/classes/local/aggregator.php');
 require_once(__DIR__ . '/classes/local/document.php');
 require_once(__DIR__ . '/classes/local/export.php');
 
@@ -39,6 +40,8 @@ $header = local_nexresume_header_context((int) $USER->id);
 // second Ajax round-trip (which could leave fields/toggles empty after refresh).
 $initialdoc = \local_nexresume\local\document::load((int) $USER->id);
 $initialpreview = \local_nexresume\local\export::preview($initialdoc, $canmanage);
+$initialsources = \local_nexresume\local\aggregator::sources_payload((int) $USER->id);
+$seedflags = JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS;
 
 $PAGE->requires->js_call_amd('local_nexresume/builder', 'init', [[
     'canManage' => $canmanage,
@@ -79,6 +82,31 @@ $PAGE->requires->js_call_amd('local_nexresume/builder', 'init', [[
         'badge_auto' => get_string('badge_auto', 'local_nexresume'),
         'badge_yours' => get_string('badge_yours', 'local_nexresume'),
         'editor_help' => get_string('editor_help', 'local_nexresume'),
+        'fromportfolio' => get_string('fromportfolio', 'local_nexresume'),
+        'cp_help' => get_string('cp_help', 'local_nexresume'),
+        'cp_add' => get_string('cp_add', 'local_nexresume'),
+        'cp_onresume' => get_string('cp_onresume', 'local_nexresume'),
+        'cp_useall' => get_string('cp_useall', 'local_nexresume'),
+        'cp_nostats' => get_string('cp_nostats', 'local_nexresume'),
+        'cp_syncfailed' => get_string('cp_syncfailed', 'local_nexresume'),
+        'noplatforms' => get_string('noplatforms', 'local_nexresume'),
+        'projects_picker' => get_string('projects_picker', 'local_nexresume'),
+        'projects_filter' => get_string('projects_filter', 'local_nexresume'),
+        'projects_none' => get_string('projects_none', 'local_nexresume'),
+        'project_add' => get_string('project_add', 'local_nexresume'),
+        'project_added' => get_string('project_added', 'local_nexresume'),
+        'project_remove' => get_string('project_remove', 'local_nexresume'),
+        'project_addcustom' => get_string('project_addcustom', 'local_nexresume'),
+        'project_include' => get_string('project_include', 'local_nexresume'),
+        'project_fork' => get_string('project_fork', 'local_nexresume'),
+        'project_pinned' => get_string('project_pinned', 'local_nexresume'),
+        'skills_suggest' => get_string('skills_suggest', 'local_nexresume'),
+        'skills_suggest_help' => get_string('skills_suggest_help', 'local_nexresume'),
+        'skills_addall' => get_string('skills_addall', 'local_nexresume'),
+        'skills_fromprojects' => get_string('skills_fromprojects', 'local_nexresume'),
+        'skills_fromplatform' => get_string('skills_fromplatform', 'local_nexresume'),
+        'skills_none' => get_string('skills_none', 'local_nexresume'),
+        'unsaved' => get_string('unsaved', 'local_nexresume'),
     ],
 ]]);
 
@@ -87,7 +115,8 @@ echo $OUTPUT->render_from_template('local_nexresume/builder', array_merge($heade
     'canmanage' => $canmanage,
     'portfoliourl' => $portfoliourl,
     // Mustache triple-stash: already JSON-encoded strings.
-    'initialresumejson' => json_encode($initialdoc, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS),
-    'initialpreviewjson' => json_encode($initialpreview, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS),
+    'initialresumejson' => json_encode($initialdoc, $seedflags),
+    'initialpreviewjson' => json_encode($initialpreview, $seedflags),
+    'initialsourcesjson' => json_encode($initialsources, $seedflags),
 ]));
 echo $OUTPUT->footer();

@@ -1,73 +1,101 @@
-<div class="local-nexqbank">
-  <header class="local-nexqbank__hero">
-    <div>
-      <h2 class="local-nexqbank__title">{{title}}</h2>
-      <p class="local-nexqbank__subtitle">{{subtitle}}</p>
-      <p class="local-nexqbank__summary">{{summary}}</p>
-    </div>
-  </header>
+{{!
+    @template local_nexqbank/overview
+    Site-wide Question Bank overview in NexPractice visual language.
+}}
+<div class="nxf-app nxf-app--bleed nqb-app" data-region="nexqbank-overview">
+    {{> local_nexqbank/header }}
 
-  <form class="local-nexqbank__toolbar" method="get" action="{{formaction}}">
-    <input type="hidden" name="level" value="{{level}}">
-    <label class="sr-only" for="local-nexqbank-q">{{searchlabel}}</label>
-    <input
-      id="local-nexqbank-q"
-      type="search"
-      name="q"
-      value="{{search}}"
-      placeholder="{{searchplaceholder}}"
-      class="local-nexqbank__search"
-    >
-    <button type="submit" class="btn btn-primary">{{searchlabel}}</button>
-  </form>
+    <section class="nqb-panel">
+        <div class="nqb-panel__head">
+            <h2 class="nqb-panel__title">{{bankwisestats}}</h2>
+            <p class="nqb-panel__summary">{{summary}}</p>
+        </div>
 
-  <nav class="local-nexqbank__filters" aria-label="{{label_level}}">
-    {{#filters}}
-      <a
-        class="local-nexqbank__chip{{#selected}} is-active{{/selected}}"
-        href="{{url}}"
-      >{{label}}</a>
-    {{/filters}}
-  </nav>
+        <form class="nqb-searchrow" method="get" action="{{formaction}}">
+            <input type="hidden" name="level" value="{{level}}">
+            <input type="hidden" name="qtype" value="{{qtype}}">
+            <label class="sr-only" for="nqb-search-q">{{searchlabel}}</label>
+            <div class="nqb-search">
+                <input
+                    id="nqb-search-q"
+                    type="search"
+                    name="q"
+                    value="{{search}}"
+                    placeholder="{{searchplaceholder}}"
+                    class="nqb-search__input"
+                    autocomplete="off"
+                >
+                <button type="submit" class="nqb-btn nqb-btn--primary">{{searchlabel}}</button>
+            </div>
+        </form>
 
-  {{#hasbanks}}
-  <div class="local-nexqbank__tablewrap">
-    <table class="local-nexqbank__table generaltable">
-      <thead>
-        <tr>
-          <th>{{label_level}}</th>
-          <th>{{label_name}}</th>
-          <th>{{label_path}}</th>
-          <th class="text-end">{{label_categories}}</th>
-          <th class="text-end">{{label_questions}}</th>
-          <th>{{label_contextid}}</th>
-          <th>{{label_actions}}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{#banks}}
-        <tr class="local-nexqbank__row local-nexqbank__row--{{levelkey}}{{#isempty}} is-empty{{/isempty}}">
-          <td><span class="local-nexqbank__badge local-nexqbank__badge--{{levelkey}}">{{levellabel}}</span></td>
-          <td>
-            <strong>{{name}}</strong>
-            {{#hasmodname}}<div class="local-nexqbank__mod">{{modname}}</div>{{/hasmodname}}
-            {{#isempty}}<div class="local-nexqbank__empty">{{label_empty}}</div>{{/isempty}}
-          </td>
-          <td class="local-nexqbank__path">{{path}}</td>
-          <td class="text-end">{{categorycount}}</td>
-          <td class="text-end">{{questioncount}}</td>
-          <td><code>{{contextid}}</code></td>
-          <td>
-            <a class="btn btn-sm btn-secondary" href="{{openurl}}">{{label_open}}</a>
-          </td>
-        </tr>
-        {{/banks}}
-      </tbody>
-    </table>
-  </div>
-  {{/hasbanks}}
+        <div class="nqb-filterbar">
+            <nav class="nqb-pills" aria-label="{{label_level}}">
+                {{#filters}}
+                    <a class="nqb-pill{{#selected}} is-active{{/selected}}" href="{{url}}">{{label}}</a>
+                {{/filters}}
+            </nav>
+            <nav class="nqb-pills nqb-pills--qtype" aria-label="{{label_qtype}}">
+                {{#qtypefilters}}
+                    <a class="nqb-pill nqb-pill--{{key}}{{#selected}} is-active{{/selected}}" href="{{url}}">{{label}}</a>
+                {{/qtypefilters}}
+            </nav>
+        </div>
 
-  {{^hasbanks}}
-    <div class="local-nexqbank__emptybox alert alert-info">{{nobanks}}</div>
-  {{/hasbanks}}
+        {{#hasbanks}}
+            <div class="nqb-tablewrap">
+                <table class="nqb-table">
+                    <thead>
+                        <tr>
+                            <th>{{label_level}}</th>
+                            <th>{{label_name}}</th>
+                            <th>{{label_path}}</th>
+                            <th class="nqb-num">{{label_categories}}</th>
+                            <th class="nqb-num">{{label_mcq}}</th>
+                            <th class="nqb-num">{{label_coding}}</th>
+                            <th class="nqb-num">{{label_other}}</th>
+                            <th class="nqb-num">{{label_total}}</th>
+                            <th>{{label_actions}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#banks}}
+                            <tr class="nqb-row nqb-row--{{levelkey}}{{#isempty}} is-empty{{/isempty}}">
+                                <td>
+                                    <span class="nqb-badge nqb-badge--{{levelkey}}">{{levellabel}}</span>
+                                </td>
+                                <td>
+                                    <div class="nqb-bankname">{{name}}</div>
+                                    <div class="nqb-bankmeta">
+                                        {{#hasmodname}}<span class="nqb-meta-tag">{{modname}}</span>{{/hasmodname}}
+                                        <span class="nqb-meta-ctx">#{{contextid}}</span>
+                                        {{#isempty}}<span class="nqb-meta-empty">{{label_empty}}</span>{{/isempty}}
+                                    </div>
+                                </td>
+                                <td class="nqb-path">{{path}}</td>
+                                <td class="nqb-num nqb-muted">{{categorycount}}</td>
+                                <td class="nqb-num">
+                                    <span class="nqb-stat nqb-stat--mcq{{#hasmcq}} is-nonzero{{/hasmcq}}">{{mcqcount}}</span>
+                                </td>
+                                <td class="nqb-num">
+                                    <span class="nqb-stat nqb-stat--coding{{#hascoding}} is-nonzero{{/hascoding}}">{{codingcount}}</span>
+                                </td>
+                                <td class="nqb-num nqb-muted">{{othercount}}</td>
+                                <td class="nqb-num">
+                                    <strong class="nqb-total">{{questioncount}}</strong>
+                                </td>
+                                <td>
+                                    <a class="nqb-btn nqb-btn--sm" href="{{openurl}}">{{label_open}}</a>
+                                </td>
+                            </tr>
+                        {{/banks}}
+                    </tbody>
+                </table>
+            </div>
+        {{/hasbanks}}
+
+        {{^hasbanks}}
+            <div class="nqb-emptybox">{{nobanks}}</div>
+        {{/hasbanks}}
+    </section>
 </div>

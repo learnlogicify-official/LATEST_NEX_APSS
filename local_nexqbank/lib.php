@@ -75,6 +75,19 @@ function local_nexqbank_ensure_custom_menu(): void {
 }
 
 /**
+ * Full-bleed page chrome (match NexPractice / NexResume).
+ *
+ * @param moodle_page $page
+ */
+function local_nexqbank_setup_page(moodle_page $page): void {
+    $page->requires->css('/local/nexqbank/fonts.css');
+    $page->add_body_class('path-local-nexqbank');
+    $page->add_body_class('nxf-fullwidth');
+    $page->set_pagelayout('standard');
+    $page->set_heading('');
+}
+
+/**
  * Require site administrator.
  *
  * @throws moodle_exception

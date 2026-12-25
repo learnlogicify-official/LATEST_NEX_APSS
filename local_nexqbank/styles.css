@@ -1,136 +1,504 @@
-.local-nexqbank {
-    max-width: 1200px;
-    margin: 0 auto 2rem;
+/* NexQBank — NexPractice / NexDashboard visual language */
+/* Fonts load only on nexqbank pages via fonts.css (not a site-wide @import). */
+
+/* —— Full-bleed shell (match NexPractice / NexResume) —— */
+body.path-local-nexqbank.nxf-fullwidth {
+    --nxf-bg: #eef1f6;
+    --nxf-surface: #ffffff;
+    --nxf-border: #e4e7ee;
+    --nxf-text: #0f172a;
+    --nxf-muted: #64748b;
+    --nxf-primary: #2563eb;
+    --nxf-font: 'Hind Siliguri', 'Segoe UI', system-ui, sans-serif;
+    --nxf-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    background: var(--nxf-bg) !important;
+    background-color: var(--nxf-bg) !important;
+    color: var(--nxf-text);
+    font-family: var(--nxf-font);
 }
 
-.local-nexqbank__hero {
-    margin-bottom: 1.25rem;
+body.path-local-nexqbank.nxf-fullwidth,
+body.path-local-nexqbank.nxf-fullwidth #page,
+body.path-local-nexqbank.nxf-fullwidth #page.drawers,
+body.path-local-nexqbank.nxf-fullwidth #page-wrapper,
+body.path-local-nexqbank.nxf-fullwidth #page-content,
+body.path-local-nexqbank.nxf-fullwidth #topofscroll,
+body.path-local-nexqbank.nxf-fullwidth .main-inner,
+body.path-local-nexqbank.nxf-fullwidth #region-main-box,
+body.path-local-nexqbank.nxf-fullwidth #region-main {
+    background: var(--nxf-bg) !important;
+    background-color: var(--nxf-bg) !important;
 }
 
-.local-nexqbank__title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin: 0 0 0.35rem;
+body.path-local-nexqbank.nxf-fullwidth #page.drawers .main-inner,
+body.path-local-nexqbank.nxf-fullwidth #topofscroll,
+body.path-local-nexqbank.nxf-fullwidth #page-content,
+body.path-local-nexqbank.nxf-fullwidth #region-main-box,
+body.path-local-nexqbank.nxf-fullwidth #page .header-maxwidth,
+body.path-local-nexqbank.nxf-fullwidth #page .main-inner,
+body.path-local-nexqbank.nxf-fullwidth #page #topofscroll > .container,
+body.path-local-nexqbank.nxf-fullwidth #page #topofscroll > .container-fluid,
+body.path-local-nexqbank.nxf-fullwidth #page #page-content .container,
+body.path-local-nexqbank.nxf-fullwidth #page #page-content .container-fluid {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
 }
 
-.local-nexqbank__subtitle {
-    color: #64748b;
-    margin: 0 0 0.5rem;
+body.path-local-nexqbank.nxf-fullwidth #page-header,
+body.path-local-nexqbank.nxf-fullwidth .secondary-navigation,
+body.path-local-nexqbank.nxf-fullwidth .page-context-header,
+body.path-local-nexqbank.nxf-fullwidth #page-navbar,
+body.path-local-nexqbank.nxf-fullwidth .breadcrumb-nav,
+body.path-local-nexqbank.nxf-fullwidth .drawer-toggles {
+    display: none !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-.local-nexqbank__summary {
-    font-weight: 600;
+body.path-local-nexqbank.nxf-fullwidth #region-main,
+body.path-local-nexqbank.nxf-fullwidth #region-main > .card,
+body.path-local-nexqbank.nxf-fullwidth #region-main .card,
+body.path-local-nexqbank.nxf-fullwidth #region-main .card-body,
+body.path-local-nexqbank.nxf-fullwidth #region-main > div {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+}
+
+.nxf-app {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 70vh;
     margin: 0;
+    padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    font-family: var(--nxf-font);
+    color: var(--nxf-text);
+    background: var(--nxf-bg);
 }
 
-.local-nexqbank__toolbar {
+/* —— Header banner (NexPractice / NexDashboard language) —— */
+.nxf-header { margin: 0; font-family: var(--nxf-font); }
+.nxf-header__banner {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 70% 80% at 85% 10%, rgba(255, 255, 255, 0.22), transparent 55%),
+        linear-gradient(135deg, #1e40af 0%, #2563eb 45%, #3b82f6 100%);
+    color: #fff;
+    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.24);
+}
+.nxf-header__rays {
+    position: absolute;
+    inset: -20% -5% -30% 35%;
+    pointer-events: none;
+    background:
+        repeating-conic-gradient(
+            from 205deg at 72% 8%,
+            rgba(255, 255, 255, 0) 0deg,
+            rgba(255, 255, 255, 0.28) 0.55deg,
+            rgba(191, 219, 254, 0.08) 1.4deg,
+            rgba(255, 255, 255, 0) 2.6deg
+        );
+    opacity: 0.9;
+    mask-image: radial-gradient(ellipse 80% 70% at 75% 15%, #000 0%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 75% 15%, #000 0%, transparent 72%);
+}
+.nxf-header__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding: 1.35rem 1.85rem 1.45rem;
+}
+.nxf-header__copy {
+    min-width: 0;
+    flex: 1 1 auto;
+    max-width: min(46rem, calc(100% - 10rem));
+}
+.nxf-header__cat {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 0.55rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.nxf-header__title,
+.nxf-header__banner h1.nxf-header__title,
+body.path-local-nexqbank .nxf-header__title {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    color: #fff !important;
+}
+.nxf-header__sub,
+.nxf-header__banner .nxf-header__sub {
+    margin: 0;
+    max-width: 38rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    font-weight: 450;
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+.nxf-header__rings {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: clamp(0.65rem, 1.6vw, 1.25rem);
+    flex: 0 0 auto;
+}
+.nxf-wring {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    width: 5.75rem;
+}
+.nxf-wring__dial {
+    position: relative;
+    width: 5.25rem;
+    height: 5.25rem;
+}
+.nxf-wring__dial svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    display: block;
+}
+.nxf-wring__track,
+.nxf-wring__prog {
+    fill: none;
+    stroke-width: 5.5;
+    stroke-linecap: round;
+}
+.nxf-wring__track { stroke: rgba(255, 255, 255, 0.28); }
+.nxf-wring__prog {
+    stroke-dasharray: 0 264;
+    transition: stroke-dasharray 0.55s ease;
+}
+.nxf-wring--questions .nxf-wring__prog { stroke: #93c5fd; }
+.nxf-wring--mcq .nxf-wring__prog { stroke: #86efac; }
+.nxf-wring--coding .nxf-wring__prog { stroke: #fcd34d; }
+.nxf-wring--banks .nxf-wring__prog { stroke: #f9a8d4; }
+.nxf-wring__value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    line-height: 1.1;
+}
+.nxf-wring__label {
+    text-align: center;
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* —— Main white panel (NexPractice card language) —— */
+.nqb-panel {
+    background: var(--nxf-surface);
+    border: 1px solid var(--nxf-border);
+    border-radius: 18px;
+    padding: 1.25rem 1.35rem 1.4rem;
+    box-shadow: var(--nxf-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.nqb-panel__head {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.85rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+}
+.nqb-panel__title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--nxf-text);
+}
+.nqb-panel__summary {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--nxf-muted);
 }
 
-.local-nexqbank__search {
-    flex: 1 1 240px;
-    min-width: 180px;
+/* —— Search + Filter pills —— */
+.nqb-searchrow {
+    margin: 0;
+}
+.nqb-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+}
+.nqb-search__input {
+    flex: 1 1 280px;
+    min-width: 200px;
     border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 0.55rem 0.75rem;
+    border-radius: 12px;
+    padding: 0.6rem 0.9rem;
+    font: inherit;
+    font-size: 0.92rem;
+    background: #f8fafc;
+    color: var(--nxf-text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.nqb-search__input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--nxf-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
-.local-nexqbank__filters {
+.nqb-filterbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+}
+.nqb-pills {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    margin-bottom: 1rem;
 }
-
-.local-nexqbank__chip {
-    display: inline-block;
-    padding: 0.35rem 0.75rem;
+.nqb-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.36rem 0.85rem;
     border-radius: 999px;
-    background: #f1f5f9;
+    border: 1px solid var(--nxf-border);
+    background: #f8fafc;
     color: #334155;
-    text-decoration: none;
-    font-size: 0.875rem;
+    text-decoration: none !important;
+    font-size: 0.84rem;
     font-weight: 600;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-
-.local-nexqbank__chip.is-active,
-.local-nexqbank__chip:hover {
-    background: #0f172a;
+.nqb-pill:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+.nqb-pill.is-active {
+    background: var(--nxf-primary);
+    border-color: var(--nxf-primary);
+    color: #fff;
+}
+.nqb-pill--mcq.is-active {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #fff;
+}
+.nqb-pill--coding.is-active {
+    background: #d97706;
+    border-color: #d97706;
     color: #fff;
 }
 
-.local-nexqbank__tablewrap {
+/* —— Buttons —— */
+.nqb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.05rem;
+    border-radius: 10px;
+    border: 1px solid var(--nxf-border);
+    background: #fff;
+    color: var(--nxf-text);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.nqb-btn:hover {
+    background: #f1f5f9;
+    color: var(--nxf-text);
+}
+.nqb-btn--primary {
+    background: var(--nxf-primary);
+    border-color: var(--nxf-primary);
+    color: #fff;
+}
+.nqb-btn--primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+}
+.nqb-btn--sm {
+    padding: 0.35rem 0.72rem;
+    font-size: 0.8rem;
+    border-radius: 8px;
+}
+
+/* —— Bank-wise stats table —— */
+.nqb-tablewrap {
     overflow-x: auto;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid var(--nxf-border);
+    border-radius: 14px;
     background: #fff;
 }
-
-.local-nexqbank__table {
-    margin: 0;
+.nqb-table {
     width: 100%;
+    border-collapse: collapse;
+    font-size: 0.89rem;
 }
-
-.local-nexqbank__table th,
-.local-nexqbank__table td {
+.nqb-table thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.72rem 0.85rem;
+    border-bottom: 1px solid var(--nxf-border);
+    white-space: nowrap;
+}
+.nqb-table tbody td {
+    padding: 0.72rem 0.85rem;
+    border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
 }
-
-.local-nexqbank__path {
-    color: #64748b;
-    font-size: 0.9rem;
+.nqb-table tbody tr:last-child td {
+    border-bottom: 0;
 }
-
-.local-nexqbank__mod {
-    color: #64748b;
-    font-size: 0.8rem;
-    margin-top: 0.15rem;
+.nqb-table tbody tr:hover {
+    background: #f8fafc;
 }
-
-.local-nexqbank__empty {
-    color: #94a3b8;
-    font-size: 0.8rem;
-    margin-top: 0.15rem;
+.nqb-row.is-empty {
+    opacity: 0.68;
 }
-
-.local-nexqbank__badge {
-    display: inline-block;
-    padding: 0.2rem 0.55rem;
-    border-radius: 6px;
+.nqb-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.nqb-muted {
+    color: var(--nxf-muted);
+}
+.nqb-bankname {
+    font-weight: 700;
+    color: var(--nxf-text);
+    line-height: 1.25;
+}
+.nqb-bankmeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.2rem;
     font-size: 0.75rem;
+    color: var(--nxf-muted);
+}
+.nqb-meta-tag {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.08rem 0.42rem;
+    border-radius: 5px;
+    font-weight: 600;
+}
+.nqb-meta-ctx {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #94a3b8;
+}
+.nqb-meta-empty {
+    color: #94a3b8;
+    font-style: italic;
+}
+.nqb-path {
+    color: var(--nxf-muted);
+    font-size: 0.85rem;
+    max-width: 24rem;
+}
+
+.nqb-badge {
+    display: inline-block;
+    padding: 0.2rem 0.58rem;
+    border-radius: 7px;
+    font-size: 0.74rem;
     font-weight: 700;
     white-space: nowrap;
 }
+.nqb-badge--system { background: #ede9fe; color: #5b21b6; }
+.nqb-badge--coursecat { background: #e0f2fe; color: #075985; }
+.nqb-badge--course { background: #dcfce7; color: #166534; }
+.nqb-badge--activity { background: #ffedd5; color: #9a3412; }
 
-.local-nexqbank__badge--system {
-    background: #ede9fe;
-    color: #5b21b6;
+.nqb-stat {
+    display: inline-block;
+    min-width: 2.2rem;
+    text-align: center;
+    padding: 0.16rem 0.52rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #94a3b8;
 }
-
-.local-nexqbank__badge--coursecat {
-    background: #e0f2fe;
-    color: #075985;
-}
-
-.local-nexqbank__badge--course {
+.nqb-stat--mcq.is-nonzero {
     background: #dcfce7;
-    color: #166534;
+    color: #15803d;
+}
+.nqb-stat--coding.is-nonzero {
+    background: #fef3c7;
+    color: #b45309;
+}
+.nqb-total {
+    color: var(--nxf-text);
+    font-weight: 800;
 }
 
-.local-nexqbank__badge--activity {
-    background: #ffedd5;
-    color: #9a3412;
-}
-
-.local-nexqbank__row.is-empty {
-    opacity: 0.72;
-}
-
-.local-nexqbank__emptybox {
-    margin-top: 1rem;
+.nqb-emptybox {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--nxf-muted);
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    font-weight: 600;
 }
 
 .sr-only {
@@ -142,4 +510,18 @@
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     border: 0;
+}
+
+@media (max-width: 900px) {
+    .nxf-header__inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nxf-header__copy {
+        max-width: 100%;
+    }
+    .nxf-header__rings {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
 }

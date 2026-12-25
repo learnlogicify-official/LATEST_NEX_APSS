@@ -26,6 +26,7 @@ class icons {
             'leaderboard' => '<path d="M4 20V10M10 20V4M16 20v-7M20 20H2"/>',
             'practice' => '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
             'codelab' => '<path d="M8 7 3 12l5 5M16 7l5 5-5 5M13 4 11 20"/>',
+            'stack' => '<path d="m12 3 9 4.5-9 4.5-9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
             'interview' => '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 20a8 8 0 0 1 16 0"/><path d="M19 11v2M21 12h-4"/>',
             'contest' => '<path d="M8 4h8v3a4 4 0 0 1-8 0V4z"/><path d="M8 5H5a2 2 0 0 0 2 4h1M16 5h3a2 2 0 0 1-2 4h-1"/><path d="M12 11v3M9 20h6M10 14h4l-1 6h-2l-1-6z"/>',
             'battleground' => '<path d="M12 3 4 7v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4z"/>',

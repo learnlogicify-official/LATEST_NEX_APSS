@@ -59,7 +59,7 @@ class save_resume extends external_api {
         $doc = document::save((int) $USER->id, $data);
 
         return [
-            'resumejson' => json_encode($doc, JSON_UNESCAPED_UNICODE),
+            'resumejson' => json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
             'previewhtml' => export::preview($doc, true),
             // Print HTML is large, so only build it when the Print action asks for it.
             'printhtml' => !empty($params['wantprint']) ? export::html($doc) : '',

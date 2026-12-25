@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - http://moodle.org/
 /**
- * Library for local_nexstack — intentionally no site-wide navigation/CSS hooks.
+ * Library for local_nexstack.
  *
  * @package    local_nexstack
  * @copyright  2026 Nex Academy
@@ -130,4 +130,77 @@ function local_nexstack_header_context(int $userid, array $missions = []): array
             ],
         ],
     ];
+}
+
+/**
+ * Add NexStack to the RemUI / Moodle top navbar (custom menu), next to NexCodeLab.
+ *
+ * Only the in-memory $CFG->custommenuitems is changed for this request, never the
+ * saved setting, so Site administration pages are unaffected.
+ *
+ * @param global_navigation $nav
+ */
+function local_nexstack_extend_navigation(global_navigation $nav): void {
+    global $CFG;
+
+    if (!isloggedin() || isguestuser()) {
+        return;
+    }
+
+    if (function_exists('local_nexnav_owns_topmenu') && local_nexnav_owns_topmenu()) {
+        return;
+    }
+
+    // Separate from the legacy `enablemenu`, which an old upgrade step forced to 0.
+    if (get_config('local_nexstack', 'showinnavbar') === '0') {
+        return;
+    }
+
+    $context = context_system::instance();
+    if (!has_capability('local/nexstack:view', $context)) {
+        return;
+    }
+
+    $url = '/local/nexstack/index.php';
+    $label = get_string_manager()->string_exists('menuname', 'local_nexstack')
+        ? get_string('menuname', 'local_nexstack')
+        : get_string('pluginname', 'local_nexstack');
+
+    if (!empty($CFG->branch) && (int) $CFG->branch >= 400) {
+        $haystack = (string) ($CFG->custommenuitems ?? '');
+        if (stripos($haystack, $url) !== false) {
+            return;
+        }
+        $nodes = array_values(array_filter(preg_split("/\r\n|\n|\r/", $haystack) ?: [], static function ($line) {
+            return trim((string) $line) !== '';
+        }));
+        $position = count($nodes);
+        foreach ($nodes as $i => $line) {
+            if (stripos($line, '/local/nexcodelab/') !== false) {
+                $position = $i + 1;
+                break;
+            }
+        }
+        array_splice($nodes, $position, 0, [$label . '|' . $url]);
+        $CFG->custommenuitems = implode("\n", $nodes);
+        return;
+    }
+
+    $icon = new pix_icon('i/course', '');
+    $node = $nav->add(
+        $label,
+        new moodle_url($url),
+        navigation_node::TYPE_CUSTOM,
+        'nexstack',
+        'nexstack',
+        $icon
+    );
+    $node->showinflatnavigation = true;
+}
+
+/**
+ * @param global_navigation $nav
+ */
+function local_nexstack_extends_navigation(global_navigation $nav): void {
+    local_nexstack_extend_navigation($nav);
 }

@@ -9,9 +9,16 @@
 //    currently rendered came back as an empty string and overwrote good data.
 //  * Saving posts `state.doc` verbatim. The server stores exactly that and
 //    returns the stored document plus fresh preview HTML.
+//  * Every edit bumps `state.rev`. Only one save is in flight at a time, and a
+//    response only replaces `state.doc` when no edit happened after it was
+//    sent. Adopting an older response would silently revert newer edits.
+//  * Unsaved edits are flushed before Refresh and sent with a keepalive request
+//    when the page is closed or reloaded.
 //  * The left editor is only re-rendered for structural changes (first paint,
-//    Refresh, adding/removing an education row). Ordinary typing and toggling
-//    never re-render it, so focus and caret position are never lost.
+//    Refresh, adding/removing rows, NexPortfolio picks). Ordinary typing and
+//    toggling never re-render it, so focus and caret position are never lost.
+//  * `state.sources` is read-only NexPortfolio data for the pickers. It only
+//    reaches the document when the student picks something.
 define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
     'use strict';
 
@@ -37,6 +44,8 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         {key: 'tools', label: 'tools'},
         {key: 'fundamentals', label: 'fundamentals'}
     ];
+    var SUGGESTED_GROUPS = ['languages', 'frameworks', 'tools'];
+    var CP_TOTAL_LINE = /^Solved \d+\+ total /i;
 
     // ---------------------------------------------------------------- helpers
 
@@ -94,6 +103,50 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
 
     var truthy = function(value) {
         return value === true || value === 1 || value === '1' || value === 'true';
+    };
+
+    var normalizeSources = function(raw) {
+        var sources = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+        var skills = (sources.skills && typeof sources.skills === 'object') ? sources.skills : {};
+        var out = {
+            platforms: Array.isArray(sources.platforms) ? sources.platforms : [],
+            projects: Array.isArray(sources.projects) ? sources.projects : [],
+            skills: {},
+            portfoliourl: String(sources.portfoliourl || '')
+        };
+        SUGGESTED_GROUPS.forEach(function(group) {
+            out.skills[group] = Array.isArray(skills[group]) ? skills[group] : [];
+        });
+        return out;
+    };
+
+    var splitList = function(text) {
+        return String(text || '').split(',').map(function(item) {
+            return item.trim();
+        }).filter(Boolean);
+    };
+
+    var hasSkill = function(doc, group, name) {
+        var needle = String(name).toLowerCase();
+        return splitList(doc.skills[group]).some(function(item) {
+            return item.toLowerCase() === needle;
+        });
+    };
+
+    var includedCount = function(doc) {
+        return doc.projects.filter(function(project) {
+            return project.included;
+        }).length;
+    };
+
+    var platformLineIndex = function(doc, label) {
+        var prefix = String(label).toLowerCase() + ':';
+        for (var i = 0; i < doc.platforms.length; i++) {
+            if (String(doc.platforms[i]).toLowerCase().indexOf(prefix) === 0) {
+                return i;
+            }
+        }
+        return -1;
     };
 
     /**
@@ -327,27 +380,103 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         return html + blockClose();
     };
 
+    var portfolioLink = function(state) {
+        if (!state.sources.portfoliourl) {
+            return '';
+        }
+        return ' <a href="' + escapeHtml(state.sources.portfoliourl) + '">' +
+            escapeHtml(str(state, 'connectportfolio', 'Open NexPortfolio')) + '</a>';
+    };
+
+    var renderProjectPicker = function(state, doc) {
+        var catalogue = state.sources.projects;
+        var html = '<div class="nr-picker" data-region="project-picker">';
+        html += '<h4 class="nr-picker__title">' + escapeHtml(str(state, 'projects_picker', 'Your GitHub projects')) + '</h4>';
+        if (!catalogue.length) {
+            html += '<p class="nr-empty">' + escapeHtml(str(state, 'noprojects', 'No projects yet.')) +
+                portfolioLink(state) + '</p>';
+            return html + '</div>';
+        }
+
+        if (catalogue.length > 5) {
+            html += '<input type="search" class="nr-picker__filter" data-project-filter="1" value="' +
+                escapeHtml(state.projectFilter) + '" placeholder="' +
+                escapeHtml(str(state, 'projects_filter', 'Search repositories…')) + '">';
+        }
+
+        var onResume = {};
+        doc.projects.forEach(function(project) {
+            if (project.id > 0) {
+                onResume[project.id] = true;
+            }
+        });
+        var filter = state.projectFilter.trim().toLowerCase();
+
+        html += '<ul class="nr-picker__list">';
+        catalogue.forEach(function(repo) {
+            var id = parseInt(repo.id, 10) || 0;
+            var haystack = [repo.name, repo.stack, repo.language, repo.summary].join(' ').toLowerCase();
+            var meta = [];
+            if (repo.language) {
+                meta.push(escapeHtml(repo.language));
+            }
+            if (repo.stars) {
+                meta.push('★ ' + escapeHtml(repo.stars));
+            }
+            if (repo.pinned) {
+                meta.push(escapeHtml(str(state, 'project_pinned', 'Pinned')));
+            }
+            if (repo.fork) {
+                meta.push(escapeHtml(str(state, 'project_fork', 'Fork')));
+            }
+            var added = !!onResume[id];
+            html += '<li class="nr-picker__row' + (added ? ' is-added' : '') + '" data-picker-row="1" data-search="' +
+                escapeHtml(haystack) + '"' + (filter && haystack.indexOf(filter) === -1 ? ' hidden' : '') + '>';
+            html += '<div class="nr-picker__info"><strong>' + escapeHtml(repo.name) + '</strong>';
+            if (meta.length) {
+                html += '<span class="nr-picker__meta">' + meta.join(' · ') + '</span>';
+            }
+            if (repo.summary) {
+                html += '<span class="nr-picker__summary">' + escapeHtml(repo.summary) + '</span>';
+            }
+            html += '</div>';
+            if (state.canManage) {
+                html += added
+                    ? '<button type="button" class="nxf-btn nxf-btn--sm" disabled>' +
+                        escapeHtml(str(state, 'project_added', 'Added')) + '</button>'
+                    : '<button type="button" class="nxf-btn nxf-btn--sm nxf-btn--primary" data-action="project-add"' +
+                        ' data-project-id="' + id + '">' + escapeHtml(str(state, 'project_add', 'Add')) + '</button>';
+            }
+            html += '</li>';
+        });
+        html += '</ul></div>';
+        return html;
+    };
+
     var renderProjects = function(state, doc) {
         var html = blockOpen(str(state, 'projects', 'Projects'), badge(state, 'auto'), true, 'projects');
         html += includeToggle(state, 'projects', doc.sections.projects);
         html += '<p class="nr-hint">' + escapeHtml(str(state, 'selectprojects', '')) + '</p>';
 
         if (!doc.projects.length) {
-            html += '<p class="nr-empty">' + escapeHtml(str(state, 'noprojects', 'No projects yet.')) + '</p>';
-            return html + blockClose();
+            html += '<p class="nr-empty">' + escapeHtml(str(state, 'projects_none', 'No projects on your resume yet.')) + '</p>';
+        } else {
+            html += '<p class="nr-hint nr-hint--count" data-region="project-count">' +
+                includedCount(doc) + ' / ' + MAX_PROJECTS + ' selected</p>';
         }
-
-        var selected = doc.projects.filter(function(project) {
-            return project.included;
-        }).length;
-        html += '<p class="nr-hint nr-hint--count" data-region="project-count">' +
-            selected + ' / ' + MAX_PROJECTS + ' selected</p>';
 
         var disabled = state.canManage ? '' : ' disabled';
         doc.projects.forEach(function(project, index) {
             html += '<div class="nr-project" data-project-index="' + index + '">';
+            html += '<div class="nr-project__head">';
             html += '<label class="nr-check"><input type="checkbox" data-project-include="' + index + '"' +
-                (project.included ? ' checked' : '') + disabled + '> ' + escapeHtml(project.name) + '</label>';
+                (project.included ? ' checked' : '') + disabled + '> ' +
+                escapeHtml(project.name || str(state, 'project_include', 'Show on resume')) + '</label>';
+            if (state.canManage) {
+                html += '<button type="button" class="nxf-btn nxf-btn--sm" data-action="project-remove"' +
+                    ' data-project-index="' + index + '">' + escapeHtml(str(state, 'project_remove', 'Remove')) + '</button>';
+            }
+            html += '</div>';
             html += textField(state, str(state, 'projectname', 'Project'),
                 'projects.' + index + '.name', project.name, false);
             html += textField(state, str(state, 'projecturl', 'Repository URL'),
@@ -360,7 +489,72 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
                 'projects.' + index + '.bullets', arrayToLines(project.bullets), true);
             html += '</div>';
         });
+
+        if (state.canManage) {
+            html += '<button type="button" class="nxf-btn nxf-btn--sm nr-add-row" data-action="project-addcustom">' +
+                escapeHtml(str(state, 'project_addcustom', 'Add your own project')) + '</button>';
+        }
+        html += renderProjectPicker(state, doc);
         return html + blockClose();
+    };
+
+    var skillChipTitle = function(state, row) {
+        var parts = [];
+        if (row.projects) {
+            parts.push(str(state, 'skills_fromprojects', 'Used in your GitHub projects') + ' (' + row.projects + ')');
+        }
+        if (row.submissions) {
+            parts.push(str(state, 'skills_fromplatform', 'Submissions on this platform') + ' (' + row.submissions + ')');
+        }
+        return parts.join(' · ');
+    };
+
+    var renderSkillSuggestions = function(state, doc) {
+        var html = '<div class="nr-picker" data-region="skill-suggestions">';
+        html += '<h4 class="nr-picker__title">' + escapeHtml(str(state, 'skills_suggest', 'Suggestions from NexPortfolio')) + '</h4>';
+
+        var total = 0;
+        var missing = 0;
+        var groupsHtml = '';
+        SUGGESTED_GROUPS.forEach(function(group) {
+            var rows = state.sources.skills[group];
+            if (!rows.length) {
+                return;
+            }
+            total += rows.length;
+            groupsHtml += '<div class="nr-chips"><span class="nr-chips__label">' +
+                escapeHtml(str(state, group, group)) + '</span>';
+            rows.forEach(function(row) {
+                var added = hasSkill(doc, group, row.name);
+                if (!added) {
+                    missing++;
+                }
+                var source = (row.sources || []).indexOf('platform') !== -1 ? ' nr-chip--platform' : '';
+                groupsHtml += '<button type="button" class="nr-chip' + source + (added ? ' is-added' : '') + '"' +
+                    ' data-action="skill-add" data-skill-group="' + group + '" data-skill="' + escapeHtml(row.name) + '"' +
+                    ' title="' + escapeHtml(skillChipTitle(state, row)) + '"' +
+                    (added || !state.canManage ? ' disabled' : '') + '>' +
+                    (added ? '✓ ' : '+ ') + escapeHtml(row.name) + '</button>';
+            });
+            groupsHtml += '</div>';
+        });
+
+        if (!total) {
+            html += '<p class="nr-empty">' + escapeHtml(str(state, 'skills_none', '')) + portfolioLink(state) + '</p>';
+            return html + '</div>';
+        }
+
+        html += '<p class="nr-hint">' + escapeHtml(str(state, 'skills_suggest_help', '')) + '</p>';
+        html += groupsHtml;
+        html += '<p class="nr-chips__legend"><span class="nr-chip nr-chip--legend">' +
+            escapeHtml(str(state, 'skills_fromprojects', 'Used in your GitHub projects')) + '</span>' +
+            '<span class="nr-chip nr-chip--legend nr-chip--platform">' +
+            escapeHtml(str(state, 'skills_fromplatform', 'Submissions on this platform')) + '</span></p>';
+        if (state.canManage && missing) {
+            html += '<button type="button" class="nxf-btn nxf-btn--sm" data-action="skills-addall">' +
+                escapeHtml(str(state, 'skills_addall', 'Add all suggestions')) + '</button>';
+        }
+        return html + '</div>';
     };
 
     var renderSkills = function(state, doc) {
@@ -374,6 +568,64 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         html += '</div>';
         html += textField(state, str(state, 'fundamentals', 'Fundamentals'),
             'skills.fundamentals', doc.skills.fundamentals, true);
+        html += renderSkillSuggestions(state, doc);
+        return html + blockClose();
+    };
+
+    var renderCompetitive = function(state, doc) {
+        var lines = arrayToLines(doc.platforms);
+        var html = blockOpen(str(state, 'competitive', 'Competitive programming'), badge(state, 'auto'),
+            doc.sections.competitive || lines !== '', 'competitive');
+        html += includeToggle(state, 'competitive', doc.sections.competitive);
+
+        html += '<div class="nr-picker" data-region="cp-picker">';
+        html += '<h4 class="nr-picker__title">' + escapeHtml(str(state, 'fromportfolio', 'From NexPortfolio')) + '</h4>';
+        var platforms = state.sources.platforms;
+        if (!platforms.length) {
+            html += '<p class="nr-empty">' + escapeHtml(str(state, 'noplatforms', 'No CP platforms connected.')) +
+                portfolioLink(state) + '</p>';
+        } else {
+            html += '<p class="nr-hint">' + escapeHtml(str(state, 'cp_help', '')) + '</p>';
+            html += '<ul class="nr-picker__list">';
+            var usable = 0;
+            platforms.forEach(function(platform) {
+                var line = String(platform.line || '');
+                var current = platformLineIndex(doc, platform.label);
+                var upToDate = current !== -1 && doc.platforms[current] === line;
+                html += '<li class="nr-picker__row' + (current !== -1 ? ' is-added' : '') + '">';
+                html += '<div class="nr-picker__info"><strong>' + escapeHtml(platform.label) + '</strong>' +
+                    '<span class="nr-picker__meta">@' + escapeHtml(platform.handle) + '</span>';
+                if (line) {
+                    usable++;
+                    html += '<span class="nr-picker__summary">' + escapeHtml(line) + '</span>';
+                } else {
+                    html += '<span class="nr-picker__summary">' + escapeHtml(str(state, 'cp_nostats', '')) + '</span>';
+                }
+                if (platform.error) {
+                    html += '<span class="nr-picker__error">' + escapeHtml(str(state, 'cp_syncfailed', 'Last sync failed')) +
+                        ': ' + escapeHtml(platform.error) + '</span>';
+                }
+                html += '</div>';
+                if (state.canManage && line) {
+                    html += upToDate
+                        ? '<button type="button" class="nxf-btn nxf-btn--sm" disabled>' +
+                            escapeHtml(str(state, 'project_added', 'Added')) + '</button>'
+                        : '<button type="button" class="nxf-btn nxf-btn--sm nxf-btn--primary" data-action="cp-add"' +
+                            ' data-platform="' + escapeHtml(platform.key) + '">' +
+                            escapeHtml(current !== -1 ? str(state, 'cp_onresume', 'Update') : str(state, 'cp_add', 'Add')) +
+                            '</button>';
+                }
+                html += '</li>';
+            });
+            html += '</ul>';
+            if (state.canManage && usable > 1) {
+                html += '<button type="button" class="nxf-btn nxf-btn--sm" data-action="cp-useall">' +
+                    escapeHtml(str(state, 'cp_useall', 'Use all platform stats')) + '</button>';
+            }
+        }
+        html += '</div>';
+
+        html += textField(state, str(state, 'lines', 'Entries (one per line)'), 'platforms', lines, true);
         return html + blockClose();
     };
 
@@ -405,7 +657,7 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             + renderProjects(state, doc)
             + renderSkills(state, doc)
             + renderCertifications(state, doc)
-            + renderLineBlock(state, doc, 'platforms', 'competitive', 'competitive', 'auto')
+            + renderCompetitive(state, doc)
             + renderLineBlock(state, doc, 'achievements', 'achievements', 'achievements', 'yours')
             + renderLineBlock(state, doc, 'volunteering', 'volunteering', 'volunteering', 'yours');
     };
@@ -586,62 +838,97 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
 
     // ----------------------------------------------------------------- saving
 
+    var markDirty = function(state) {
+        state.rev++;
+    };
+
     /**
-     * Post the current document. Resolves with the server response.
+     * Adopt a stored document returned by the server, unless the student edited
+     * after the request was sent (then only server-computed metadata is taken).
+     *
+     * @param {Object} state
+     * @param {Object} response save_resume response.
+     * @param {Number} sentRev Revision that was posted.
+     * @return {Boolean} Whether the stored document was adopted.
+     */
+    var acceptSaved = function(state, response, sentRev) {
+        var stored = normalizeDoc(parseJson(response.resumejson));
+        state.savedRev = Math.max(state.savedRev, sentRev);
+        if (state.rev === sentRev) {
+            state.doc = stored;
+            setPreview(state, response.previewhtml);
+            return true;
+        }
+        state.doc.sources = stored.sources;
+        state.doc.meta = stored.meta;
+        return false;
+    };
+
+    /**
+     * Post the current document. Only one request is in flight at a time; a save
+     * asked for meanwhile runs right after it with the newest document.
      *
      * @param {Object} state
      * @param {Object} options `repaint` forces a full editor repaint on success.
-     * @return {Promise}
+     * @return {Promise} Resolves with the response, or false when the save failed.
      */
     var save = function(state, options) {
         options = options || {};
         if (!state.canManage) {
             return Promise.resolve(null);
         }
+        if (state.inflight) {
+            state.queued = true;
+            state.queuedRepaint = state.queuedRepaint || !!options.repaint;
+            return state.inflight;
+        }
 
-        var payload = clone(state.doc);
+        var sentRev = state.rev;
+        state.inflightRev = sentRev;
         setStatus(state, str(state, 'saving', 'Saving…'));
 
-        return Ajax.call([{
+        state.inflight = Ajax.call([{
             methodname: 'local_nexresume_save_resume',
-            args: {resumejson: JSON.stringify(payload)}
+            args: {resumejson: JSON.stringify(clone(state.doc))}
         }])[0].then(function(response) {
-            var stored = normalizeDoc(parseJson(response.resumejson));
-
-            // If the user kept editing while the request was in flight, keep their
-            // newer document and only adopt the server-computed metadata.
-            if (state.dirtySince <= state.saveStartedAt) {
-                state.doc = stored;
-            }
-            state.doc.sources = stored.sources;
-            state.doc.meta = stored.meta;
-
-            setPreview(state, response.previewhtml);
-            if (options.repaint) {
+            if (acceptSaved(state, response, sentRev) && options.repaint) {
                 paintEditor(state);
             } else {
                 syncControls(state);
             }
             updateHeaderStats(state);
-            setStatus(state, str(state, 'saved', 'Resume saved.'), true);
+            if (state.rev === state.savedRev) {
+                setStatus(state, str(state, 'saved', 'Resume saved.'), true);
+            }
             return response;
         }).catch(function(error) {
             setStatus(state, '');
             Notification.exception(error);
+            return false;
+        }).then(function(result) {
+            state.inflight = null;
+            state.inflightRev = -1;
+            if (state.queued) {
+                var repaint = state.queuedRepaint;
+                state.queued = false;
+                state.queuedRepaint = false;
+                save(state, {repaint: repaint});
+            }
+            return result;
         });
+        return state.inflight;
     };
 
     var scheduleSave = function(state, options) {
         if (!state.canManage || !state.ready) {
             return;
         }
-        state.dirtySince = Date.now();
+        markDirty(state);
         if (state.saveTimer) {
             clearTimeout(state.saveTimer);
         }
         state.saveTimer = setTimeout(function() {
             state.saveTimer = null;
-            state.saveStartedAt = Date.now();
             save(state, options);
         }, SAVE_DELAY);
     };
@@ -651,8 +938,74 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             clearTimeout(state.saveTimer);
             state.saveTimer = null;
         }
-        state.saveStartedAt = Date.now();
         return save(state, options);
+    };
+
+    /**
+     * Resolve once every edit made so far is stored (or a save failed).
+     *
+     * @param {Object} state
+     * @return {Promise}
+     */
+    var flush = function(state) {
+        if (!state.canManage) {
+            return Promise.resolve(true);
+        }
+        if (state.inflight) {
+            return state.inflight.then(function() {
+                return flush(state);
+            });
+        }
+        if (!state.saveTimer && state.rev === state.savedRev) {
+            return Promise.resolve(true);
+        }
+        return saveNow(state).then(function(result) {
+            return result === false ? false : flush(state);
+        });
+    };
+
+    /**
+     * Last-chance save while the page unloads. A keepalive request survives the
+     * navigation, unlike the regular Ajax call.
+     *
+     * @param {Object} state
+     */
+    var sendOnUnload = function(state) {
+        var cfg = window.M && window.M.cfg;
+        if (!cfg || !cfg.sesskey || typeof window.fetch !== 'function') {
+            return;
+        }
+        var url = cfg.wwwroot + '/lib/ajax/service.php?sesskey=' + encodeURIComponent(cfg.sesskey) +
+            '&info=local_nexresume_save_resume';
+        try {
+            window.fetch(url, {
+                method: 'POST',
+                keepalive: true,
+                credentials: 'same-origin',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify([{
+                    index: 0,
+                    methodname: 'local_nexresume_save_resume',
+                    args: {resumejson: JSON.stringify(clone(state.doc))}
+                }])
+            });
+        } catch (e) {
+            // Keepalive bodies are capped at 64 KB; the leave prompt still protects the edit.
+        }
+    };
+
+    var bindUnload = function(state) {
+        window.addEventListener('beforeunload', function(event) {
+            var unsent = state.rev !== state.savedRev && state.rev !== state.inflightRev;
+            if (!state.canManage || !unsent) {
+                return undefined;
+            }
+            sendOnUnload(state);
+            var message = str(state, 'unsaved', 'You have unsaved resume changes.');
+            event.preventDefault();
+            event.returnValue = message;
+            return message;
+        });
     };
 
     // --------------------------------------------------------------- handlers
@@ -712,8 +1065,22 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
         input.value = Array.isArray(value) ? arrayToLines(value) : String(value === undefined ? '' : value);
     };
 
+    var applyProjectFilter = function(state) {
+        var filter = state.projectFilter.trim().toLowerCase();
+        state.root.querySelectorAll('[data-picker-row]').forEach(function(row) {
+            row.hidden = !!filter && String(row.getAttribute('data-search')).indexOf(filter) === -1;
+        });
+    };
+
     var bindEditorInput = function(state) {
         state.root.addEventListener('input', function(event) {
+            var filterInput = event.target.closest('[data-project-filter]');
+            if (filterInput) {
+                state.projectFilter = filterInput.value || '';
+                applyProjectFilter(state);
+                return;
+            }
+
             if (!state.canManage || !state.ready) {
                 return;
             }
@@ -746,7 +1113,7 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             if (sectionBox) {
                 var key = sectionBox.getAttribute('data-section');
                 state.doc.sections[key] = !!sectionBox.checked;
-                state.dirtySince = Date.now();
+                markDirty(state);
                 saveNow(state);
                 return;
             }
@@ -758,18 +1125,13 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
                 if (!project) {
                     return;
                 }
-                if (projectBox.checked) {
-                    var selected = state.doc.projects.filter(function(item) {
-                        return item.included;
-                    }).length;
-                    if (selected >= MAX_PROJECTS) {
-                        projectBox.checked = false;
-                        setStatus(state, str(state, 'projectlimit', 'Maximum 3 projects.'));
-                        return;
-                    }
+                if (projectBox.checked && includedCount(state.doc) >= MAX_PROJECTS) {
+                    projectBox.checked = false;
+                    setStatus(state, str(state, 'projectlimit', 'Maximum 3 projects.'));
+                    return;
                 }
                 project.included = !!projectBox.checked;
-                state.dirtySince = Date.now();
+                markDirty(state);
                 syncControls(state);
                 saveNow(state);
                 return;
@@ -778,11 +1140,190 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             var templateRadio = event.target.closest('[data-template-pick]');
             if (templateRadio) {
                 state.doc.template = templateRadio.value || 'professional';
-                state.dirtySince = Date.now();
+                markDirty(state);
                 syncControls(state);
                 saveNow(state);
             }
         });
+    };
+
+    var emptyEducation = function() {
+        return {school: '', degree: '', dates: '', gpa: '', coursework: ''};
+    };
+
+    /**
+     * Put a platform's NexPortfolio line on the resume, replacing that
+     * platform's previous line in place. New lines go above the totals line.
+     *
+     * @param {Object} doc
+     * @param {Object} platform Entry from state.sources.platforms.
+     */
+    var upsertPlatformLine = function(doc, platform) {
+        var line = String(platform.line || '');
+        if (!line) {
+            return;
+        }
+        var index = platformLineIndex(doc, platform.label);
+        if (index !== -1) {
+            doc.platforms[index] = line;
+            return;
+        }
+        var totalIndex = -1;
+        doc.platforms.forEach(function(existing, i) {
+            if (CP_TOTAL_LINE.test(existing)) {
+                totalIndex = i;
+            }
+        });
+        if (totalIndex === -1) {
+            doc.platforms.push(line);
+        } else {
+            doc.platforms.splice(totalIndex, 0, line);
+        }
+    };
+
+    var addSkill = function(doc, group, name) {
+        if (!name || hasSkill(doc, group, name)) {
+            return false;
+        }
+        var items = splitList(doc.skills[group]);
+        items.push(name);
+        doc.skills[group] = items.join(', ');
+        return true;
+    };
+
+    /**
+     * Apply an editor button that changes the document's structure.
+     *
+     * @param {Object} state
+     * @param {HTMLElement} button
+     * @return {Boolean} True when the document changed.
+     */
+    var structuralEdit = function(state, button) {
+        var doc = state.doc;
+        var action = button.getAttribute('data-action');
+        var index;
+
+        switch (action) {
+            case 'add-education':
+                doc.education.push(emptyEducation());
+                return true;
+
+            case 'remove-education':
+                index = parseInt(button.getAttribute('data-edu-index'), 10);
+                doc.education.splice(index, 1);
+                if (!doc.education.length) {
+                    doc.education = [emptyEducation()];
+                }
+                return true;
+
+            case 'project-add': {
+                var id = parseInt(button.getAttribute('data-project-id'), 10) || 0;
+                var repo = state.sources.projects.filter(function(item) {
+                    return (parseInt(item.id, 10) || 0) === id;
+                })[0];
+                if (!repo || doc.projects.some(function(project) {
+                    return project.id === id;
+                })) {
+                    return false;
+                }
+                var room = includedCount(doc) < MAX_PROJECTS;
+                doc.projects.push({
+                    id: id,
+                    name: String(repo.name || ''),
+                    url: String(repo.url || ''),
+                    stack: String(repo.stack || ''),
+                    date: String(repo.date || ''),
+                    bullets: Array.isArray(repo.bullets) ? repo.bullets.slice() : [],
+                    included: room
+                });
+                doc.sections.projects = true;
+                if (!room) {
+                    setStatus(state, str(state, 'projectlimit', 'Maximum 3 projects.'));
+                }
+                return true;
+            }
+
+            case 'project-addcustom':
+                doc.projects.push({
+                    id: 0, name: '', url: '', stack: '', date: '', bullets: [],
+                    included: includedCount(doc) < MAX_PROJECTS
+                });
+                doc.sections.projects = true;
+                return true;
+
+            case 'project-remove':
+                index = parseInt(button.getAttribute('data-project-index'), 10);
+                if (!doc.projects[index]) {
+                    return false;
+                }
+                doc.projects.splice(index, 1);
+                return true;
+
+            case 'cp-add': {
+                var key = button.getAttribute('data-platform');
+                var platform = state.sources.platforms.filter(function(item) {
+                    return item.key === key;
+                })[0];
+                if (!platform || !platform.line) {
+                    return false;
+                }
+                upsertPlatformLine(doc, platform);
+                doc.sections.competitive = true;
+                return true;
+            }
+
+            case 'cp-useall': {
+                var total = 0;
+                var added = 0;
+                state.sources.platforms.forEach(function(item) {
+                    if (item.line) {
+                        upsertPlatformLine(doc, item);
+                        total += parseInt(item.solved, 10) || 0;
+                        added++;
+                    }
+                });
+                if (!added) {
+                    return false;
+                }
+                if (total > 0 && added > 1) {
+                    var totalLine = 'Solved ' + total + '+ total algorithmic problems across platforms.';
+                    var replaced = false;
+                    doc.platforms = doc.platforms.map(function(line) {
+                        if (CP_TOTAL_LINE.test(line)) {
+                            replaced = true;
+                            return totalLine;
+                        }
+                        return line;
+                    });
+                    if (!replaced) {
+                        doc.platforms.push(totalLine);
+                    }
+                }
+                doc.sections.competitive = true;
+                return true;
+            }
+
+            case 'skill-add':
+                if (!addSkill(doc, button.getAttribute('data-skill-group'), button.getAttribute('data-skill'))) {
+                    return false;
+                }
+                doc.sections.skills = true;
+                return true;
+
+            case 'skills-addall': {
+                var changed = false;
+                SUGGESTED_GROUPS.forEach(function(group) {
+                    state.sources.skills[group].forEach(function(row) {
+                        changed = addSkill(doc, group, row.name) || changed;
+                    });
+                });
+                if (changed) {
+                    doc.sections.skills = true;
+                }
+                return changed;
+            }
+        }
+        return false;
     };
 
     var bindActions = function(state) {
@@ -805,33 +1346,28 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             var refreshBtn = event.target.closest('[data-action="refresh"]');
             if (refreshBtn) {
                 refreshBtn.disabled = true;
-                setStatus(state, str(state, 'refreshing', 'Refreshing…'));
-                load(state, true).then(function() {
-                    setStatus(state, str(state, 'saved', 'Resume saved.'), true);
+                // Store pending edits first: the server refresh starts from the saved copy.
+                flush(state).then(function(ok) {
+                    if (ok === false) {
+                        return null;
+                    }
+                    setStatus(state, str(state, 'refreshing', 'Refreshing…'));
+                    return load(state, true).then(function() {
+                        setStatus(state, str(state, 'saved', 'Resume saved.'), true);
+                    });
                 }).finally(function() {
                     refreshBtn.disabled = false;
                 });
                 return;
             }
 
-            if (!state.canManage) {
+            if (!state.canManage || !state.ready) {
                 return;
             }
 
-            if (event.target.closest('[data-action="add-education"]')) {
-                state.doc.education.push({school: '', degree: '', dates: '', gpa: '', coursework: ''});
-                paintEditor(state);
-                saveNow(state, {repaint: true});
-                return;
-            }
-
-            var removeBtn = event.target.closest('[data-action="remove-education"]');
-            if (removeBtn) {
-                var index = parseInt(removeBtn.getAttribute('data-edu-index'), 10);
-                state.doc.education.splice(index, 1);
-                if (!state.doc.education.length) {
-                    state.doc.education = [{school: '', degree: '', dates: '', gpa: '', coursework: ''}];
-                }
+            var action = event.target.closest('[data-action]');
+            if (action && structuralEdit(state, action)) {
+                markDirty(state);
                 paintEditor(state);
                 saveNow(state, {repaint: true});
             }
@@ -864,6 +1400,11 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             win = null;
         }
 
+        if (state.saveTimer) {
+            clearTimeout(state.saveTimer);
+            state.saveTimer = null;
+        }
+        var sentRev = state.rev;
         setStatus(state, str(state, 'saving', 'Saving…'));
         Ajax.call([{
             methodname: 'local_nexresume_save_resume',
@@ -878,8 +1419,7 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
                 return;
             }
 
-            state.doc = normalizeDoc(parseJson(response.resumejson));
-            setPreview(state, response.previewhtml);
+            acceptSaved(state, response, sentRev);
             syncControls(state);
             updateHeaderStats(state);
             setStatus(state, str(state, 'saved', 'Resume saved.'), true);
@@ -943,6 +1483,12 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             if (templates) {
                 state.templates = Array.isArray(templates) ? templates : Object.values(templates);
             }
+            var sources = parseJson(response.sourcesjson);
+            if (sources) {
+                state.sources = normalizeSources(sources);
+            }
+            // What the server just returned is what it has stored.
+            state.savedRev = state.rev;
             paintEditor(state);
             setPreview(state, response.previewhtml);
             updateHeaderStats(state);
@@ -972,15 +1518,22 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
             canManage: !!config.canManage,
             templates: Array.isArray(config.templates) ? config.templates : [],
             doc: normalizeDoc(null),
+            sources: normalizeSources(readSeed('nr-initial-sources')),
+            projectFilter: '',
             ready: false,
             saveTimer: null,
-            dirtySince: 0,
-            saveStartedAt: 0
+            rev: 0,
+            savedRev: 0,
+            inflight: null,
+            inflightRev: -1,
+            queued: false,
+            queuedRepaint: false
         };
 
         bindEditorInput(state);
         bindToggles(state);
         bindActions(state);
+        bindUnload(state);
 
         // Paint from the server-rendered seed first so a slow or failed Ajax call
         // can never leave the editor blank.

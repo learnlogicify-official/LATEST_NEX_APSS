@@ -11,7 +11,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_nexstack';
-$plugin->version   = 2026081624;
+$plugin->version   = 2026122301;
 $plugin->requires  = 2025041400; // Moodle 5.0+.
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.3.2';
+$plugin->release   = '0.3.3';

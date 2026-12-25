@@ -13,12 +13,11 @@ defined('MOODLE_INTERNAL') || die();
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_nexstack', get_string('pluginname', 'local_nexstack'));
 
-    // Keep setting for admins who want a manual note; nav injection removed from lib.php.
     $settings->add(new admin_setting_configcheckbox(
-        'local_nexstack/enablemenu',
-        get_string('enablemenu', 'local_nexstack'),
-        get_string('enablemenu_desc', 'local_nexstack'),
-        0
+        'local_nexstack/showinnavbar',
+        get_string('showinnavbar', 'local_nexstack'),
+        get_string('showinnavbar_desc', 'local_nexstack'),
+        1
     ));
 
     $settings->add(new admin_setting_configcheckbox(

@@ -82,6 +82,17 @@ class catalog {
                 'capability' => 'local/nexcodelab:view',
             ],
             [
+                'key' => 'stack',
+                'component' => 'local_nexstack',
+                'url' => '/local/nexstack/index.php',
+                'label' => static function () {
+                    return get_string_manager()->string_exists('menuname', 'local_nexstack')
+                        ? get_string('menuname', 'local_nexstack')
+                        : get_string('pluginname', 'local_nexstack');
+                },
+                'capability' => 'local/nexstack:view',
+            ],
+            [
                 'key' => 'interview',
                 'component' => 'local_nexinterview',
                 'url' => '/local/nexinterview/index.php',

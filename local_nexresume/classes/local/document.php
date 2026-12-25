@@ -11,8 +11,9 @@
  *  2. normalize() always returns every key with a fixed type. A false boolean is
  *     never dropped, so `!empty()` in the renderer and the editor checkbox always
  *     agree.
- *  3. Platform (NexPortfolio) data is only pulled in two places: when a user has
- *     no saved document at all, and when the user explicitly clicks Refresh.
+ *  3. Platform (NexPortfolio) data is only pulled into the document when a user
+ *     has no saved document at all, when the user explicitly clicks Refresh, or
+ *     when the user picks something from a NexPortfolio picker in the editor.
  *
  * @package    local_nexresume
  * @copyright  2026 Nex Academy
@@ -63,9 +64,9 @@ class document {
         }
 
         $doc = self::normalize($saved);
-        // Keep the project catalogue in step with NexPortfolio without touching
-        // any student edit: new repositories appear unticked, nothing is removed.
-        $doc['projects'] = self::sync_project_catalogue($userid, $doc['projects']);
+        if (empty($doc['meta']['projectpicker'])) {
+            $doc['projects'] = self::drop_untouched_catalogue_rows($userid, $doc['projects']);
+        }
         $doc['sources'] = aggregator::sources_for($userid);
         $doc['meta']['completeness'] = self::completeness($doc);
 
@@ -86,8 +87,11 @@ class document {
         $doc['sources'] = aggregator::sources_for($userid);
         $doc['meta']['completeness'] = self::completeness($doc);
         $doc['meta']['saved'] = true;
+        // Projects are now hand-picked, so never prune this document again.
+        $doc['meta']['projectpicker'] = 1;
 
-        $json = json_encode($doc, JSON_UNESCAPED_UNICODE);
+        // README-derived bullets can carry broken UTF-8; never let that fail a save.
+        $json = json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
         if ($json === false) {
             throw new \invalid_parameter_exception('Could not encode resume JSON');
         }
@@ -126,6 +130,9 @@ class document {
         }
 
         $doc = self::normalize($saved);
+        if (empty($doc['meta']['projectpicker'])) {
+            $doc['projects'] = self::drop_untouched_catalogue_rows($userid, $doc['projects']);
+        }
         $fresh = self::normalize(aggregator::collect($userid));
 
         // Contact: fill blanks only (never overwrite something the student typed).
@@ -142,32 +149,81 @@ class document {
             }
         }
 
-        // Competitive programming lines are wholly platform-derived.
-        if ($fresh['platforms']) {
-            $doc['platforms'] = $fresh['platforms'];
-        }
+        $doc['platforms'] = self::refresh_platform_lines($doc['platforms'], aggregator::competitive_entries($userid));
 
         // Education: only replace a completely blank single row.
         if (count($doc['education']) === 1 && !self::education_row_has_content($doc['education'][0])) {
             $doc['education'] = $fresh['education'];
         }
 
-        $doc['projects'] = self::sync_project_catalogue($userid, $doc['projects'], $fresh['projects']);
-
-        // If nothing is ticked yet, pre-select the strongest few so Refresh is useful.
-        $ticked = 0;
-        foreach ($doc['projects'] as $project) {
-            if ($project['included']) {
-                $ticked++;
+        // Projects are hand-picked: only fill blanks on the ones already chosen,
+        // and seed the default picks when the student has none at all.
+        if (!$doc['projects']) {
+            $doc['projects'] = $fresh['projects'];
+        } else {
+            $catalogue = [];
+            foreach (aggregator::project_catalogue($userid) as $entry) {
+                $catalogue[$entry['id']] = $entry;
             }
-        }
-        if ($ticked === 0) {
-            foreach ($doc['projects'] as $i => $unused) {
-                $doc['projects'][$i]['included'] = $i < aggregator::MAX_RESUME_PROJECTS;
+            foreach ($doc['projects'] as $i => $project) {
+                $entry = $catalogue[$project['id']] ?? null;
+                if (!$entry) {
+                    continue;
+                }
+                foreach (['name', 'url', 'stack', 'date'] as $key) {
+                    if ($project[$key] === '') {
+                        $doc['projects'][$i][$key] = (string) $entry[$key];
+                    }
+                }
+                if (!$project['bullets']) {
+                    $doc['projects'][$i]['bullets'] = $entry['bullets'];
+                }
             }
         }
 
         return self::save($userid, $doc);
+    }
+
+    /**
+     * Update each platform's line in place; append platforms not on the resume
+     * only when the student has no competitive lines yet.
+     *
+     * Lines are matched by their "Label:" prefix, so hand-written lines and
+     * lines for platforms the student removed are left alone.
+     *
+     * @param string[] $current
+     * @param array $entries aggregator::competitive_entries()
+     * @return string[]
+     */
+    private static function refresh_platform_lines(array $current, array $entries): array {
+        $fresh = [];
+        $total = 0;
+        foreach ($entries as $entry) {
+            if ($entry['line'] !== '') {
+                $fresh[$entry['label']] = $entry['line'];
+                $total += (int) $entry['solved'];
+            }
+        }
+        if (!$fresh) {
+            return $current;
+        }
+        if (!$current) {
+            $lines = array_values($fresh);
+            if ($total > 0 && count($lines) > 1) {
+                $lines[] = 'Solved ' . $total . '+ total algorithmic problems across platforms.';
+            }
+            return $lines;
+        }
+
+        foreach ($current as $i => $line) {
+            foreach ($fresh as $label => $replacement) {
+                if (stripos($line, $label . ':') === 0) {
+                    $current[$i] = $replacement;
+                    break;
+                }
+            }
+        }
+        return $current;
     }
 
     /**
@@ -386,38 +442,61 @@ class document {
     }
 
     /**
-     * Append newly imported NexPortfolio repositories, unticked. Never removes or
-     * reorders what the student already has.
+     * One-time cleanup for documents from before the project picker existed.
+     *
+     * Those documents carried every NexPortfolio repository as an unticked row.
+     * Drop the unticked rows the student never touched; they are still one click
+     * away in the picker. Anything ticked, hand-written or edited is kept.
      *
      * @param int $userid
-     * @param array $current
-     * @param array|null $fresh Pre-collected platform projects, if already loaded.
+     * @param array $projects Normalized project rows.
      * @return array
      */
-    private static function sync_project_catalogue(int $userid, array $current, ?array $fresh = null): array {
-        if ($fresh === null) {
-            $collected = aggregator::projects_for($userid);
-            $fresh = self::normalize_projects($collected);
-        }
-        if (!$fresh) {
-            return $current;
-        }
-
-        $known = [];
-        foreach ($current as $project) {
-            if ($project['id'] > 0) {
-                $known[$project['id']] = true;
+    private static function drop_untouched_catalogue_rows(int $userid, array $projects): array {
+        $hasunticked = false;
+        foreach ($projects as $project) {
+            if (!$project['included'] && $project['id'] > 0) {
+                $hasunticked = true;
+                break;
             }
         }
-
-        foreach ($fresh as $project) {
-            if ($project['id'] > 0 && !isset($known[$project['id']])) {
-                $project['included'] = false;
-                $current[] = $project;
-            }
+        if (!$hasunticked) {
+            return $projects;
         }
 
-        return $current;
+        $catalogue = [];
+        foreach (aggregator::project_catalogue($userid) as $entry) {
+            $catalogue[$entry['id']] = $entry;
+        }
+
+        $out = [];
+        foreach ($projects as $project) {
+            if (!$project['included'] && $project['id'] > 0) {
+                $entry = $catalogue[$project['id']] ?? null;
+                // Gone from NexPortfolio, or an auto-filled row with no edits.
+                if (!$entry || self::matches_legacy_autofill($project, $entry)) {
+                    continue;
+                }
+            }
+            $out[] = $project;
+        }
+        return $out;
+    }
+
+    /**
+     * Legacy rows used the repo's "owner/name" and README bullets; treat the row
+     * as untouched when its URL and bullets still match the catalogue.
+     *
+     * @param array $project
+     * @param array $entry
+     * @return bool
+     */
+    private static function matches_legacy_autofill(array $project, array $entry): bool {
+        if ($project['url'] !== (string) $entry['url']) {
+            return false;
+        }
+        $bullets = array_values(array_map('trim', (array) $entry['bullets']));
+        return $project['bullets'] === $bullets || !$project['bullets'];
     }
 
     /**
